@@ -95,19 +95,15 @@ struct Shot{
   near=u;
   if(cosI>0){
    c=metal(x+y*.43,.36+glow((x+y*.6-1.4)*2)*.45);
-   c=vinyl(c,x,y,yaw);
+   c=vinyl(c,x,y,yaw,t);
    return c+ice*(.65*glow(rim*130));
   }
   if(rim<.045)return metal(x,.13+1.45*glow((rim-.008)*210))+ice*(.26*glow(rim*65));
   if(rim<.074||y<.105)return V{6,9,14};
-  // Recessed upper strip, reserved for the live mascot.
-  if(y>1.60){
-   float bar=edge(x,y-1.767,1.493,.139,.06);
-   c=V{0,0,0};
-   if(bar<0)c=V{10,16,24};
-   if(abs(bar)<.006)c=c+ice*.18;
-   if(abs(y-1.767)<.012&&(abs(abs(x)-1.33)<.019||abs(abs(x)-1.21)<.019||abs(abs(x)-1.09)<.019))c=ice*.54;
-   return c;
+  // Short camera recess. The live face stays at its original screen coordinates.
+  if(y>1.61 && abs(x)<.42){
+   float bar=edge(x,y-1.79,.365,.157,.105);
+   if(bar>=0) return V{1,2,4};
   }
   float r=hypotf(x,y-.91),v=y-.91;
   float wave=v+.4+.105*cos(3*x+t*1.7)+.073*sin(5*x-2*t);
@@ -134,7 +130,7 @@ struct Shot{
    }
   }
   float lidY=(eye+d*near-hinge).dot(lid);
-  bool strip=!sky&&lidY>1.605&&near<999;
+  bool strip=!sky&&lidY>1.61&&edge(eye.x+d.x*near,lidY-1.79,.365,.157,.105)>=0;
   if(on>0&&(!strip||burst>.01)){
 
    float ang=atan2f(dy,dx);

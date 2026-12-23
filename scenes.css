@@ -781,7 +781,7 @@ body:has(dialog[open]) {
 }
 .reach .channels {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: clamp(2rem, 5vw, 5rem) 0 2rem;
   gap: clamp(1rem, 3vw, 4rem);
 }
@@ -795,7 +795,7 @@ body:has(dialog[open]) {
 }
 .channels strong {
   font:
-    600 clamp(2rem, 4.1vw, 4.8rem)/1 Barlow,
+    600 clamp(1.75rem, 3.4vw, 4.4rem)/1 Barlow,
     sans-serif;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -845,20 +845,6 @@ body:has(dialog[open]) {
   gap: 1rem;
   justify-content: space-between;
 }
-#goodbye {
-  border: 0;
-  background: black;
-  border-radius: 100px;
-  width: clamp(86px, 10vw, 145px);
-  height: clamp(45px, 5.5vw, 72px);
-  padding: 6px;
-  flex: none;
-  z-index: 5;
-  position: relative;
-}
-#goodbye.visible .hop {
-  animation: peek 0.62s var(--ease-scene);
-}
 .quiet .mochi * {
   animation: none !important;
 }
@@ -879,9 +865,6 @@ body:has(dialog[open]) {
   .signoff {
     flex-wrap: wrap;
   }
-  #goodbye {
-    margin-left: auto;
-  }
   .email {
     font-size: clamp(0.85rem, 3.4vw, 1rem);
   }
@@ -900,11 +883,70 @@ body:has(dialog[open]) {
     grid-template-rows: 1fr auto;
   }
   .channels strong {
-    max-width: 14ch;
+    max-width: min(86%, 13ch);
   }
 }
 @media (min-width: 851px) {
   .story h2 i {
     font-size: 1.44em;
+  }
+}
+
+#to-top {
+  position: fixed;
+  z-index: 29;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  right: clamp(12px, calc(3vw - 22px), 38px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--light);
+  color: var(--text);
+  background: var(--depth);
+  border-radius: 50%;
+  box-shadow: 0 4px 20px #0003;
+}
+#to-top::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 28px;
+  bottom: 100%;
+  background: linear-gradient(transparent, var(--light));
+  pointer-events: none;
+}
+#to-top svg {
+  transition: transform 0.28s var(--ease-scene);
+}
+#to-top:is(:hover, :focus-visible) svg {
+  transform: translateY(-3px);
+  color: var(--light);
+}
+#inicio:focus {
+  outline: none;
+}
+.channels a[download]:is(:hover, :focus-visible) b {
+  transform: translateY(6px);
+}
+@media (max-width: 760px) {
+  .reach .channels a {
+    padding-right: 1.8rem;
+  }
+  .channels b {
+    right: 1.1rem;
+  }
+  .signoff {
+    padding-right: 2.4rem;
+  }
+}
+@media (max-width: 850px) {
+  .story p,
+  .caption p,
+  .bottom-line details p {
+    padding-inline-end: max(0px, 58px - var(--pad));
+  }
+  #to-top {
+    right: 7px;
   }
 }

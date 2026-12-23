@@ -5,6 +5,7 @@
   const chapters = links.map((link) => document.querySelector(link.hash));
   const wire = document.querySelector("#wire"),
     pulse = document.querySelector("#pulse");
+  const toTop = document.querySelector("#to-top");
   const bar = document.querySelector("#reading");
   const stage = document.querySelector("main");
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -36,10 +37,10 @@
     limits = chapters.map((item) => item.getBoundingClientRect().top + scrollY);
     const about = limits[1] - stage.offsetTop,
       work = limits[2] - stage.offsetTop,
-      end = document.querySelector("#goodbye").getBoundingClientRect(),
+      end = document.querySelector(".signoff").getBoundingClientRect(),
       rootBox = stage.getBoundingClientRect(),
       endY = end.bottom - rootBox.top + 17,
-      endX = end.left - rootBox.left + end.width / 2;
+      endX = right;
     range = Math.max(1, root.scrollHeight - innerHeight);
     marks = links.map(
       (a) =>
@@ -60,7 +61,7 @@
       `V ${about - gap} C ${right} ${about + gap} ${edge} ${about - gap} ${edge} ${about + gap}`,
       `V ${work - gap} C ${edge} ${work + gap} ${right} ${work - gap} ${right} ${work + gap}`,
       `V ${seam - radius} Q ${right} ${seam} ${right - radius} ${seam}`,
-      `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${endY - radius} Q ${edge} ${endY} ${edge + radius} ${endY} H ${endX - 18} Q ${endX} ${endY} ${endX} ${endY - 18} V ${endY - 23}`,
+      `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${endY - radius} Q ${edge} ${endY} ${edge + radius} ${endY} H ${endX}`,
     ].join(" ");
     if (wire.getAttribute("d") !== d) {
       wire.setAttribute("d", d);
@@ -94,6 +95,7 @@
       nav.querySelector("span").style.transform = marks[index];
       active = index;
     }
+    toTop.hidden = scrollY < innerHeight * 0.62;
     root.classList.toggle("compact", scrollY > 55);
     bar.style.transform = "scaleX(" + progress + ")";
     if (root.classList.contains("quiet")) return;

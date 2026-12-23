@@ -233,29 +233,20 @@
         color: var(--accent);
       }
       .bolt {
-        display: block;
         width: 23px;
-        height: 31px;
-        background: linear-gradient(
-          135deg,
-          #fff0af 5%,
-          #e9bd60 50%,
-          #aa782c 84%
-        );
-        clip-path: polygon(61% 0, 4% 55%, 45% 55%, 32% 100%, 98% 35%, 58% 35%);
-        filter: drop-shadow(0 0 6px #f1ba54);
-        animation: gold 4s infinite;
+        height: 34px;
+        overflow: visible;
+        filter: drop-shadow(0 0 4px #ffbd2480);
       }
-      @keyframes gold {
-        0%,
-        90%,
-        100% {
-          filter: drop-shadow(0 0 5px #eabd60);
-        }
-        92%,
-        96% {
-          filter: drop-shadow(0 0 12px #ffe3a7) brightness(1.65);
-        }
+      .bolt-aura {animation: breathe 4.8s ease-in-out infinite}
+      .current {stroke-dasharray: 20 160;animation: charge 4.8s ease-in-out infinite}
+      .arcs {animation: sparks 4.8s ease-out infinite;opacity:0}
+      @keyframes breathe {0%,100%{opacity:.26}50%{opacity:.74}}
+      @keyframes charge {0%,22%{stroke-dashoffset:22}58%,100%{stroke-dashoffset:-145}}
+      @keyframes sparks {
+        0%,31%,60%,100%{opacity:0;stroke-dashoffset:46}
+        39%{opacity:.9;stroke-dashoffset:20}
+        52%{opacity:.25;stroke-dashoffset:0}
       }
       .header-actions {
         display: flex;
@@ -501,21 +492,32 @@
         font-size: clamp(1.2rem, 4.3cqw, 2.1rem);
         line-height: 1.32;
         letter-spacing: -0.028em;
-        margin: 0;
-        max-width: 31ch;
+        margin: 0 0 1.65rem;
         text-wrap: balance;
       }
-      .dynamic {
-        display: flex;
-        gap: 0.45rem;
-        margin: 1rem 0 2rem;
-        color: var(--muted);
-        font-size: 1.06rem;
+      .word-window {
+        display: grid;
+        overflow: clip;
+        color: #4ca3ff;
+        font-weight: 650;
       }
-      #word {
-        color: var(--accent);
-        font-weight: 600;
-        display: block;
+      [data-theme="light"] .word-window {color: #0857d2}
+      .word-window span {
+        grid-area: 1 / 1;
+        opacity: 0;
+      }
+      .word-window span:first-child {opacity: 1}
+      @media (prefers-reduced-motion: no-preference) {
+        .experience:not(.running,.still) .word-window span {
+          animation: rotate-word 16s cubic-bezier(.32,.02,.22,1) infinite;
+          animation-delay: var(--phase);
+        }
+      }
+      @keyframes rotate-word {
+        0%,21% {transform: translateY(0); opacity:1}
+        25%,95% {transform: translateY(-75%); opacity:0}
+        96% {transform: translateY(75%); opacity:0}
+        100% {transform: translateY(0); opacity:1}
       }
       .calls a {
         font-size: 0.95rem;
@@ -592,8 +594,8 @@
         .name {
           margin-bottom: 1.15rem;
         }
-        .dynamic {
-          margin: 0.7rem 0 1.25rem;
+        .role {
+          margin-bottom: 1.25rem;
         }
         .social {
           margin-top: 1rem;
@@ -813,7 +815,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <path id="wire"/><use href="#wire" stroke-width="6" opacity=".1"/>
       <g id="pulse"><circle r="25" fill="url(#spark)"/><circle r="4" fill="white" stroke="currentColor"/></g>
     </svg>
-    <div class="sequence" id="inicio">
+    <div class="sequence" id="inicio" tabindex="-1">
       <div class="experience">
         <div class="ambient" aria-hidden="true"></div>
         <canvas id="grain" width="160" height="160" hidden></canvas>
@@ -830,7 +832,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             class="brand"
             href="#inicio"
             aria-label="felipebarbosa. Início"
-            ><span class="bolt" aria-hidden="true"></span
+            ><svg class="bolt" viewBox="0 0 60 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="energy" x2=".86" y2="1">
+                  <stop stop-color="#ffe481"/><stop offset=".26" stop-color="#ffbd12"/>
+                  <stop offset=".5" stop-color="#fff387"/><stop offset=".64" stop-color="#ffb700"/><stop offset="1" stop-color="#ffe68c"/>
+                </linearGradient>
+                <path id="strike" d="M53 1 12 40H23L3 62 28 55 12 99 57 43 35 47 48 31 32 34Z"/>
+              </defs>
+              <use href="#strike" class="bolt-aura" stroke="#ffbc23" stroke-width="5" stroke-linejoin="round"/>
+              <use href="#strike" fill="url(#energy)" stroke="#ffdc59" stroke-width="2"/>
+              <g fill="none" stroke-linecap="round">
+                <path class="current" d="M51 4 23 38 31 37 18 54 39 49 15 94" stroke="#fffde1" stroke-width="4"/>
+                <path d="M51 5 23 38 32 37 15 56 37 49 15 94" stroke="#fffbd3" stroke-width="1.5"/>
+                <path class="arcs" d="M23 38 12 30 9 32 -2 19 -7 20 -13 12 M44 48 53 54 57 51 66 62 M19 59 7 68 1 66 -9 79" stroke="#ffda54" stroke-width="1.9" stroke-dasharray="46"/>
+              </g>
+            </svg
             ><span
               >felipe<span class="brand-muted">barbosa</span
               ><span class="brand-dot">.</span></span
@@ -905,11 +922,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span>Felipe Barbosa</span> <span>Franceliano</span>
             </h1>
             <p class="launch role">
-              Analista de dados e desenvolvedor de produtos digitais
-            </p>
-            <p class="launch dynamic" aria-hidden="true">
-              <span class="dynamic-prefix">Atuo em</span
-              ><span class="word-window"><span id="word">dados</span></span>
+              Analista de dados e desenvolvedor de
+              <span class="word-window">
+                <span style="--phase:0s">produtos digitais</span>
+                <span style="--phase:-12s" aria-hidden="true">sites</span>
+                <span style="--phase:-8s" aria-hidden="true">páginas</span>
+                <span style="--phase:-4s" aria-hidden="true">portfólios</span>
+              </span>
             </p>
             <div class="launch calls">
               <a
@@ -1033,13 +1052,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <span class="screen-core"></span>
 <button id="activate" class="mochi" aria-label="Brincar com Mochi" type="button">
   <svg viewBox="0 0 180 120" aria-hidden="true">
-    <g class="hop"><g class="sway">
+    <g class="hop"><g class="head"><g class="sway">
       <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
       <g class="features"><g class="eyes" fill="#080808">
         <ellipse cx="73" cy="55" rx="7" ry="8"/>
         <ellipse cx="119" cy="55" rx="7" ry="8"/>
-      </g></g>
-    </g></g>
+      </g>
+      <ellipse class="yawn" cx="96" cy="78" rx="8" ry="10" fill="#080808"/>
+      </g>
+    </g></g></g>
+    <path class="twinkle" fill="#ffdc66" d="M158 7l3 14 12 3-12 3-3 14-3-14-12-3 12-3z"/>
   </svg>
 </button>
 
@@ -1060,9 +1082,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="story">
       <h2 id="bio-heading"><i aria-hidden="true">Sobre mim</i><span>Sobre mim</span></h2>
       <p class="place">Rio Grande da Serra, SP</p>
-      <p>Sou o Felipe e estou em busca de uma vaga de analista de dados júnior. Também faço sites para negócios locais.</p>
-      <p>Uso SQL e Python para organizar e analisar dados. No Excel e no Power BI, monto relatórios para comparar os números e acompanhar o que mudou de um período para outro.</p>
-      <p>Em JavaScript, criei o Checklist CCXP para reunir o mapa e a lista de atrações no mesmo lugar.</p>
+      <p>Sou Felipe Barbosa Franceliano, formado em Informática para Negócios pela FATEC Mauá. Trabalho com análise de dados e desenvolvo sites, páginas e portfólios para negócios.</p>
+      <p>Uso SQL e Python para juntar dados de fontes diferentes e corrigir inconsistências. No Excel e no Power BI, comparo períodos e detalho os indicadores para entender o que mudou e decidir onde agir primeiro.</p>
+      <p>No Checklist CCXP, reuni o mapa e o roteiro do evento. No site da MaraMária, conectei a descrição das massagens ao agendamento pelo WhatsApp. Também desenvolvo o Zipy, um conversor de arquivos.</p>
       <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano" rel="noopener noreferrer">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -1168,23 +1190,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     d="M8.4 7.7c-.7.6-.9 1.2-.6 2 .8 2.7 2.7 4.6 5.4 5.5.8.3 1.7 0 2.5-.8l.3-.9-2.3-1.3-.9 1c-1.5-.7-2.7-1.8-3.3-3.3l.9-.9-1.1-2.1z"
                   /></svg>Pedir orçamento pelo WhatsApp</span><b aria-hidden="true">↗</b>
     </a>
+    <a href="assets/curriculo-felipe-franceliano.pdf" download="Felipe-Franceliano-Analista-de-Dados.pdf">
+      <strong>Currículo em PDF</strong>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M5 2h10l5 5v15H5zM15 2v6h5M8 12h9M8 16h7"/>
+      </svg>Baixar currículo</span><b aria-hidden="true">↓</b>
+    </a>
   </div>
   <div class="signoff">
     <a class="editor-link email" href="mailto:felipefranceliano@gmail.com" rel="noopener">felipefranceliano@gmail.com</a>
-    <button id="goodbye" class="mochi" aria-label="Brincar com Mochi" type="button">
-  <svg viewBox="0 0 180 120" aria-hidden="true">
-    <g class="hop"><g class="sway">
-      <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
-      <g class="features"><g class="eyes" fill="#080808">
-        <ellipse cx="73" cy="55" rx="7" ry="8"/>
-        <ellipse cx="119" cy="55" rx="7" ry="8"/>
-      </g></g>
-    </g></g>
-  </svg>
-</button>
   </div>
  </div>
 </section>
+<a id="to-top" href="#inicio" aria-label="Voltar ao início" title="Voltar ao início" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 20V4M5 11l7-7 7 7"/>
+  </svg>
+</a>
 </main>
 <dialog id="viewer" aria-labelledby="doc-title">
  <header><h2 id="doc-title" aria-live="polite"></h2><form method="dialog"><button aria-label="Fechar certificado" autofocus>×</button></form></header>

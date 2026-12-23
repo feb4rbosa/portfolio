@@ -62,14 +62,10 @@ themeButton.onclick = () => {
   if (!document.startViewTransition || stopped()) return toggleTheme();
   document.startViewTransition(toggleTheme);
 };
-const words = ["dados", "BI", "sites", "produtos digitais"];
-let wi = 0;
-const word = document.getElementById("word");
 const motion = document.getElementById("motion");
 const replayButton = document.getElementById("replay");
 
 let paused = false,
-  wordTimer,
   reaction,
   frame = 0,
   pointer;
@@ -83,19 +79,13 @@ function wake() {
 const stopped = () => reduced.matches || paused;
 
 function track(event) {
-  if (stopped() || (scrollY > hero.offsetHeight && !atContact)) return;
+  if (stopped() || !inView) return;
   pointer = [event.clientX, event.clientY];
   wake();
 }
 const mochi = document.getElementById("activate");
-const goodbye = document.querySelector("#goodbye");
-let atContact = false;
-new IntersectionObserver(([entry]) => {
-  atContact = entry.isIntersecting;
-  goodbye.classList.toggle("visible", atContact);
-}).observe(goodbye);
 const band = document.querySelector("#tools-toggle");
-band.addEventListener("pointerenter", event => {
+band.addEventListener("pointerenter", (event) => {
   if (event.pointerType === "mouse") band.dataset.hover = "";
 });
 band.addEventListener("pointerleave", () => delete band.dataset.hover);
@@ -107,30 +97,118 @@ band.onclick = () => {
     (hold ? "Retomar" : "Pausar") + " faixa de competências",
   );
 };
+// A pointer target and an idle gesture never drive the face simultaneously.
+const head = mochi.querySelector(".head");
+const eyes = mochi.querySelector(".eyes");
+const yawn = mochi.querySelector(".yawn");
+const twinkle = mochi.querySelector(".twinkle");
+let inView = false,
+  idleTimer,
+  resetLook,
+  idleIndex = 0;
+const gestures = new Set();
+function gesture(node, frames, duration) {
+  const animation = node.animate(frames, { duration, easing: "ease-in-out" });
+  gestures.add(animation);
+  animation.onfinish = animation.oncancel = () => gestures.delete(animation);
+}
+function gaze(dx, dy) {
+  mochi.style.setProperty("--gaze-x", dx * 19 + "px");
+  mochi.style.setProperty("--gaze-y", dy * 12 + "px");
+  mochi.style.setProperty("--head-x", dx * 9 + "px");
+  mochi.style.setProperty("--head-y", dy * 4 + "px");
+  mochi.style.setProperty("--tilt", dx * 4 + "deg");
+}
+function relax() {
+  clearTimeout(resetLook);
+  gaze(0, 0);
+  studio.aim(0, 0);
+}
+function idle() {
+  if (
+    !inView ||
+    stopped() ||
+    document.hidden ||
+    hero.classList.contains("running")
+  )
+    return;
+  relax();
+  const action = idleIndex++ % 3;
+  if (action === 0) {
+    gesture(
+      head,
+      [0, -12, -12, 12, 12, 0].map((x) => ({
+        translate: x + "px 0",
+        rotate: x * 0.32 + "deg",
+      })),
+      2250,
+    );
+    gesture(
+      mochi.querySelector(".features"),
+      [0, -21, -21, 18, 18, 0].map((x) => ({
+        transform: "translateX(" + x + "px)",
+      })),
+      2250,
+    );
+  } else {
+    const yawning = action === 1;
+    gesture(
+      eyes,
+      [1, 0.08, 0.08, 1].map((y) => ({ transform: "scaleY(" + y + ")" })),
+      yawning ? 1660 : 810,
+    );
+    if (yawning) {
+      gesture(
+        yawn,
+        [0, 0.25, 1, 0.85, 0].map((k) => ({
+          transform: "scale(" + k + ")",
+          opacity: k ? 1 : 0,
+        })),
+        1620,
+      );
+      gesture(
+        head,
+        [
+          { rotate: "0deg" },
+          { rotate: "-5deg", translate: "0 -4px" },
+          { rotate: "0deg" },
+        ],
+        1700,
+      );
+    }
+  }
+  idleTimer = setTimeout(idle, 5300);
+}
+function interrupt() {
+  clearTimeout(idleTimer);
+  clearTimeout(resetLook);
+  for (const animation of gestures) animation.cancel();
+  gestures.clear();
+  if (
+    inView &&
+    !stopped() &&
+    !document.hidden &&
+    !hero.classList.contains("running")
+  )
+    idleTimer = setTimeout(idle, 4200);
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  interrupt();
+  if (!inView) relax();
+}).observe(mochi);
 function look([x, y]) {
-  const face = atContact ? goodbye : mochi;
-  const box = face.getBoundingClientRect();
+  interrupt();
+  const box = mochi.getBoundingClientRect();
   const dx = Math.tanh((x - box.left - box.width * 0.5) / (box.width * 1.1));
   const dy = Math.tanh((y - box.top - box.height * 0.45) / (box.height * 1.25));
-  if (!atContact) studio.aim(dx, dy);
-  face.style.setProperty("--gaze-x", dx * 21 + "px");
-  face.style.setProperty("--gaze-y", dy * 11 + "px");
+  studio.aim(dx, dy);
+  gaze(dx, dy);
 }
 window.addEventListener("pointermove", track, { passive: true });
 window.addEventListener("pointerdown", track, { passive: true });
-let resetLook, resetScroll;
-function relax() {
-  for (const face of [mochi, goodbye]) {
-    face.style.removeProperty("--gaze-x");
-    face.style.removeProperty("--gaze-y");
-  }
-  studio.aim(0, 0);
-}
-document.documentElement.addEventListener("pointerleave", relax);
-window.addEventListener("pointerup", (e) => {
-  if (e.pointerType === "mouse") return;
-  clearTimeout(resetLook);
-  resetLook = setTimeout(relax, 1200);
+document.documentElement.addEventListener("pointerleave", (e) => {
+  if (e.pointerType === "mouse") relax();
 });
 let previousY = scrollY;
 addEventListener(
@@ -138,18 +216,28 @@ addEventListener(
   () => {
     const delta = scrollY - previousY;
     previousY = scrollY;
-    if (stopped() || scrollY > innerHeight) return;
-    mochi.style.setProperty(
-      "--nod",
-      Math.max(-12, Math.min(12, delta * 0.8)) + "deg",
-    );
-    clearTimeout(resetScroll);
-    resetScroll = setTimeout(() => mochi.style.removeProperty("--nod"), 180);
+    if (stopped() || !inView || !delta) return;
+    interrupt();
+    pointer = null;
+    gaze(0, Math.sign(delta));
+    resetLook = setTimeout(relax, 560);
   },
   { passive: true },
 );
-mochi.onclick = goodbye.onclick = (event) => {
+mochi.onclick = (event) => {
   if (stopped()) return;
+  pointer = null;
+  interrupt();
+  relax();
+  gesture(
+    twinkle,
+    [
+      { opacity: 0, transform: "scale(.15)" },
+      { opacity: 1, transform: "translateY(-3px) scale(1)" },
+      { opacity: 0, transform: "translateY(-10px) scale(.3)" },
+    ],
+    670,
+  );
   reaction?.cancel();
   reaction = event.currentTarget.querySelector(".hop").animate(
     [
@@ -190,38 +278,17 @@ function rand(i) {
   const n = Math.sin(i * 127.1 + 31.7) * 43758.5453;
   return n - Math.floor(n);
 }
-function scheduleWord(delay) {
-  clearTimeout(wordTimer);
-  wordTimer = setTimeout(() => {
-    if (stopped() || document.hidden) return;
-    wi = (wi + 1) % words.length;
-    word.textContent = words[wi];
-    word.animate?.(
-      [
-        { opacity: 0, translate: "0 25%" },
-        { opacity: 1, translate: "0 0" },
-      ],
-      { duration: 270 },
-    );
-    scheduleWord(3100);
-  }, delay);
-}
 function syncMotion() {
   cancelAnimationFrame(frame);
   frame = 0;
   pointer = null;
-  clearTimeout(wordTimer);
   studio.aim(0, 0);
   reaction?.cancel();
   relax();
   finish();
   hero.classList.toggle("still", stopped());
   motion.hidden = reduced.matches;
-  replayButton.disabled =
-    mochi.disabled =
-    goodbye.disabled =
-    band.disabled =
-      stopped();
+  replayButton.disabled = mochi.disabled = band.disabled = stopped();
   motion.title = paused ? "Retomar animações" : "Pausar animações";
   motion.setAttribute("aria-label", motion.title);
   motion
@@ -230,9 +297,6 @@ function syncMotion() {
       "d",
       paused ? "M6 4L20 12L6 20Z" : "M6 5h4v14H6zm8 0h4v14h-4z",
     );
-  if (!stopped() && !document.hidden) {
-    scheduleWord(3100);
-  }
 }
 motion.onclick = () => {
   paused = !paused;
@@ -257,7 +321,7 @@ function finish() {
   flights = [];
   film.pause();
   hero.classList.remove("running");
-  if (!stopped() && !document.hidden) scheduleWord(3100);
+  interrupt();
 }
 // Sample the rendered camera path once. The compositor interpolates
 // transform and opacity independently of main-thread work during playback.
@@ -314,9 +378,9 @@ function replay() {
   if (stopped()) return;
   finish();
   const id = run;
-  clearTimeout(wordTimer);
   hero.classList.remove("arrived");
   hero.classList.add("running");
+  interrupt();
   const src = phone.matches ? "assets/take1.mp4" : "assets/take0.mp4";
   film.preload = "auto";
   if (film.getAttribute("src") !== src) film.src = src;
