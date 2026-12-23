@@ -39,8 +39,7 @@
       work = limits[2] - stage.offsetTop,
       end = document.querySelector(".signoff").getBoundingClientRect(),
       rootBox = stage.getBoundingClientRect(),
-      endY = end.bottom - rootBox.top + 17,
-      endX = right;
+      endY = end.bottom - rootBox.top + 17;
     range = Math.max(1, root.scrollHeight - innerHeight);
     marks = links.map(
       (a) =>
@@ -50,19 +49,32 @@
         Math.max(18, a.offsetWidth - 8) +
         ")",
     );
-    const gap = Math.min(80, w * 0.09);
-    const turn = Math.min(100, (right - x) * 0.55);
-    // Pass through the gutter above the project image, clear of its controls.
-    const gallery = document.querySelector("#rail");
-    const seam = work + gallery.offsetParent.offsetTop + gallery.offsetTop - 9;
-    const radius = Math.min(38, edge);
-    const d = [
-      `M ${x} ${y} C ${x + turn * 0.25} ${y - turn} ${right} ${y - turn} ${right} ${y + turn}`,
-      `V ${about - gap} C ${right} ${about + gap} ${edge} ${about - gap} ${edge} ${about + gap}`,
-      `V ${work - gap} C ${edge} ${work + gap} ${right} ${work - gap} ${right} ${work + gap}`,
-      `V ${seam - radius} Q ${right} ${seam} ${right - radius} ${seam}`,
-      `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${endY - radius} Q ${edge} ${endY} ${edge + radius} ${endY} H ${endX}`,
-    ].join(" ");
+
+    // Cross in the whitespace between chapters. Alternate two lobes in each gutter.
+    const radius = Math.min(w * 0.08, 76);
+    const stops = [
+      about + radius + 4,
+      work,
+      limits[3] - stage.offsetTop,
+      limits[4] - stage.offsetTop + radius + 4,
+    ];
+    let side = right,
+      start = y + radius;
+    let d = `M ${x} ${y} C ${x + radius} ${y - radius} ${side} ${y - radius} ${side} ${start}`;
+    for (const seam of [...stops, endY + radius]) {
+      const bottom = seam - radius,
+        mid = (start + bottom) / 2;
+      const outward = side === right ? edge : -edge;
+      const dy = (bottom - start) / 6;
+      const bend = outward * 1.14;
+      d += ` C ${side} ${start + dy} ${side + bend} ${mid - dy} ${side} ${mid}`;
+      d += ` C ${side - bend} ${mid + dy} ${side} ${bottom - dy} ${side} ${bottom}`;
+      if (bottom >= endY - 0.5) break;
+      const next = w - side;
+      start = seam + radius;
+      d += ` C ${side} ${seam + radius * 0.22} ${next} ${seam - radius * 0.22} ${next} ${start}`;
+      side = next;
+    }
     if (wire.getAttribute("d") !== d) {
       wire.setAttribute("d", d);
       points = new Array(481);

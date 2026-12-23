@@ -38,7 +38,7 @@
     <meta property="og:type" content="website" />
     <link
       rel="icon"
-      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI2VlYzQ2YSIgZD0iTTQwIDIgOSAzN2gyM2wtOSAyNSAzMy0zOEgzM3oiLz48L3N2Zz4K"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iYmxhY2siIHJ4PSIzOCIvPjxyZWN0IHg9IjM5IiB5PSI2NSIgd2lkdGg9IjEyMiIgaGVpZ2h0PSI5MyIgcng9IjQyIiBmaWxsPSJ3aGl0ZSIvPjxlbGxpcHNlIGN4PSI4MiIgY3k9IjEwOSIgcng9IjYiIHJ5PSI3Ii8+PGVsbGlwc2UgY3g9IjEyMiIgY3k9IjEwOSIgcng9IjYiIHJ5PSI3Ii8+PHBhdGggY2xhc3M9ImFyY2giIGQ9Ik0zNSAxMDZDMzAgNCAxNzAgNCAxNjUgMTA2IiBzdHJva2U9IiNhZGI5Y2EiIHN0cm9rZS13aWR0aD0iMTMiIGZpbGw9Im5vbmUiLz48cmVjdCBjbGFzcz0iY3VwIiB4PSIyMyIgeT0iODYiIHdpZHRoPSIyNyIgaGVpZ2h0PSI1NSIgcng9IjE0IiBmaWxsPSIjMDYwNzA5IiBzdHJva2U9IiM0MzQ5NTMiIHN0cm9rZS13aWR0aD0iNSIvPjxyZWN0IGNsYXNzPSJjdXAiIHg9IjE1MCIgeT0iODYiIHdpZHRoPSIyNyIgaGVpZ2h0PSI1NSIgcng9IjE0IiBmaWxsPSIjMDYwNzA5IiBzdHJva2U9IiM0MzQ5NTMiIHN0cm9rZS13aWR0aD0iNSIvPjwvc3ZnPg=="
       type="image/svg+xml"
     />
 
@@ -391,7 +391,7 @@
         overflow: clip;
         min-height: 100svh;
         display: grid;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: 1fr;
         background: var(--bg);
       }
       .ambient,
@@ -800,34 +800,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <link rel="stylesheet" href="motion.css">
   </head>
   <body>
-    <nav class="chapters" aria-label="Seções">
-      <a href="#inicio" aria-current="location">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#certificados">Certificados</a>
-      <a href="#contato">Contato</a>
-      <span aria-hidden="true"></span>
-    </nav>
-    <div id="reading" aria-hidden="true"></div>
-    <main>
-    <svg class="thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <defs><radialGradient id="spark"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
-      <path id="wire"/><use href="#wire" stroke-width="6" opacity=".1"/>
-      <g id="pulse"><circle r="25" fill="url(#spark)"/><circle r="4" fill="white" stroke="currentColor"/></g>
-    </svg>
-    <div class="sequence" id="inicio" tabindex="-1">
-      <div class="experience">
-        <div class="ambient" aria-hidden="true"></div>
-        <canvas id="grain" width="160" height="160" hidden></canvas>
-        <div class="texture" aria-hidden="true"></div>
-        <svg
-          id="traces"
-          viewBox="0 0 1000 600"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        ></svg>
-        <div id="snow" aria-hidden="true"></div>
-        <header class="toolbar">
+    <header class="toolbar">
           <a
             class="brand"
             href="#inicio"
@@ -838,13 +811,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   <stop stop-color="#ffe481"/><stop offset=".26" stop-color="#ffbd12"/>
                   <stop offset=".5" stop-color="#fff387"/><stop offset=".64" stop-color="#ffb700"/><stop offset="1" stop-color="#ffe68c"/>
                 </linearGradient>
-                <path id="strike" d="M53 1 12 40H23L3 62 28 55 12 99 57 43 35 47 48 31 32 34Z"/>
+                <path id="strike" d="M49 1 4 56H29L11 99 56 44H31Z"/>
               </defs>
-              <use href="#strike" class="bolt-aura" stroke="#ffbc23" stroke-width="5" stroke-linejoin="round"/>
+              <use href="#strike" fill="#ffb400" class="bolt-aura" stroke="#ffbc23" stroke-width="5" stroke-linejoin="round"/>
               <use href="#strike" fill="url(#energy)" stroke="#ffdc59" stroke-width="2"/>
+              <path d="M49 1 17 50H43L11 99 56 44H31Z" fill="#ad5700" opacity=".33"/>
               <g fill="none" stroke-linecap="round">
-                <path class="current" d="M51 4 23 38 31 37 18 54 39 49 15 94" stroke="#fffde1" stroke-width="4"/>
-                <path d="M51 5 23 38 32 37 15 56 37 49 15 94" stroke="#fffbd3" stroke-width="1.5"/>
+                <path class="current" d="M47 5 17 50H43L13 95" stroke="#fffde1" stroke-width="4"/>
+                <path d="M47 5 17 50H43L13 95" stroke="#fffbd3" stroke-width="1.5"/>
                 <path class="arcs" d="M23 38 12 30 9 32 -2 19 -7 20 -13 12 M44 48 53 54 57 51 66 62 M19 59 7 68 1 66 -9 79" stroke="#ffda54" stroke-width="1.9" stroke-dasharray="46"/>
               </g>
             </svg
@@ -853,6 +827,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               ><span class="brand-dot">.</span></span
             ></a
           >
+          <nav class="chapters" aria-label="Seções">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#certificados">Certificados</a>
+      <a href="#contato">Contato</a>
+      <span aria-hidden="true"></span>
+    </nav>
           <div class="header-actions">
             <button
               class="replay control"
@@ -916,6 +898,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </button>
           </div>
         </header>
+    <div id="reading" aria-hidden="true"></div>
+    <main>
+    <svg class="thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="spark"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+      <path id="wire"/><use href="#wire" stroke-width="6" opacity=".1"/>
+      <g id="pulse"><circle r="25" fill="url(#spark)"/><circle r="4" fill="white" stroke="currentColor"/></g>
+    </svg>
+    <div class="sequence" id="inicio" tabindex="-1">
+      <div class="experience">
+        <div class="ambient" aria-hidden="true"></div>
+        <canvas id="grain" width="160" height="160" hidden></canvas>
+        <div class="texture" aria-hidden="true"></div>
+        <svg
+          id="traces"
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div id="snow" aria-hidden="true"></div>
+
         <div class="hero">
           <div class="hero-copy">
             <h1 class="launch name">
@@ -1049,6 +1051,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <img src="assets/frame0.webp" alt="" fetchpriority="high">
               </picture>
               <video muted playsinline aria-hidden="true" disablepictureinpicture></video>
+<button id="emblem" type="button" aria-label="Tocar no fone do Mochi" hidden>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="porcelain" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f2f6fa"/><stop offset="1" stop-color="#b3bdcc"/></linearGradient></defs>
+<g class="beat"><g class="breath"><rect x="39" y="65" width="122" height="93" rx="42" fill="url(#porcelain)"/>
+<g class="look"><g class="wink"><ellipse cx="82" cy="109" rx="6" ry="7"/><ellipse cx="122" cy="109" rx="6" ry="7"/></g></g>
+<g class="headphones"><path transform="translate(0 -2)" class="arch" d="M35 106C30 4 170 4 165 106" stroke="#626c79" stroke-width="13" fill="none"/><path class="arch" d="M35 106C30 4 170 4 165 106" stroke="#050609" stroke-width="13" fill="none"/><rect class="cup" x="23" y="86" width="27" height="55" rx="14" fill="#060709" stroke="#434953" stroke-width="2"/><rect class="cup" x="150" y="86" width="27" height="55" rx="14" fill="#060709" stroke="#434953" stroke-width="2"/></g></g></g>
+<g stroke="#67e4ff" stroke-width="4" stroke-linecap="round" fill="none">
+<path class="echo" d="M13 96Q5 112 13 128M187 96Q195 112 187 128"/>
+<path class="accent-wave" d="M13 96Q5 112 13 128M187 96Q195 112 187 128"/>
+</g></svg></button>
               <span class="screen-core"></span>
 <button id="activate" class="mochi" aria-label="Brincar com Mochi" type="button">
   <svg viewBox="0 0 180 120" aria-hidden="true">
@@ -1157,6 +1169,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </div>
 </section>
+<div class="tools-band services">
+<button id="services-toggle" type="button" aria-pressed="false" title="Pausar faixa de serviços">
+<span class="tools-track"><span><span>Sites</span> <span>Páginas</span> <span>Portfólios</span> <span>Dashboards</span> <span>Relatórios</span> <span>Automação</span> <span>Análise de dados</span></span><span aria-hidden="true"><span>Sites</span> <span>Páginas</span> <span>Portfólios</span> <span>Dashboards</span> <span>Relatórios</span> <span>Automação</span> <span>Análise de dados</span></span></span>
+</button>
+</div>
 <section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
  <div class="archive">
   <h2 id="reach-heading"><i aria-hidden="true">Contato</i><span>Contato</span></h2>
@@ -1223,6 +1240,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         >© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados.</span
       >
     </footer>
+  <script src="camera.js"></script>
   <script src="opening.js"></script>
   <script src="scenes.js"></script>
   <script src="certificates.js"></script>

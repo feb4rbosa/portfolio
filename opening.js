@@ -84,19 +84,24 @@ function track(event) {
   wake();
 }
 const mochi = document.getElementById("activate");
-const band = document.querySelector("#tools-toggle");
-band.addEventListener("pointerenter", (event) => {
-  if (event.pointerType === "mouse") band.dataset.hover = "";
-});
-band.addEventListener("pointerleave", () => delete band.dataset.hover);
-band.onclick = () => {
-  const hold = band.getAttribute("aria-pressed") !== "true";
-  band.setAttribute("aria-pressed", String(hold));
-  band.setAttribute(
-    "title",
-    (hold ? "Retomar" : "Pausar") + " faixa de competências",
-  );
-};
+const bands = document.querySelectorAll(".tools-band button");
+for (const band of bands) {
+  band.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") band.dataset.hover = "";
+  });
+  band.addEventListener("pointerleave", () => delete band.dataset.hover);
+  band.onclick = () => {
+    const hold = band.getAttribute("aria-pressed") !== "true";
+    band.setAttribute("aria-pressed", String(hold));
+    band.setAttribute(
+      "title",
+      (hold ? "Retomar" : "Pausar") +
+        (band.id === "tools-toggle"
+          ? " faixa de competências"
+          : " faixa de serviços"),
+    );
+  };
+}
 // A pointer target and an idle gesture never drive the face simultaneously.
 const head = mochi.querySelector(".head");
 const eyes = mochi.querySelector(".eyes");
@@ -288,7 +293,8 @@ function syncMotion() {
   finish();
   hero.classList.toggle("still", stopped());
   motion.hidden = reduced.matches;
-  replayButton.disabled = mochi.disabled = band.disabled = stopped();
+  replayButton.disabled = mochi.disabled = stopped();
+  for (const band of bands) band.disabled = stopped();
   motion.title = paused ? "Retomar animações" : "Pausar animações";
   motion.setAttribute("aria-label", motion.title);
   motion
@@ -306,6 +312,111 @@ motion.onclick = () => {
 const film = scene.querySelector("video");
 const phone = matchMedia("(max-width:850px)");
 const labels = Array.from(hero.querySelectorAll(".launch"));
+const emblem = document.querySelector("#emblem");
+let hold, projectionFrame;
+function stamp() {
+  const frames = lidFrames[Number(phone.matches)];
+  const width = film.getBoundingClientRect().width;
+  emblem.hidden = false;
+  function place(time) {
+    const pose = frames[Math.round(time * 60)];
+    if (!pose) {
+      emblem.hidden = true;
+      return;
+    }
+    const [a, b, c, d, e, f, g, h, i, angle] = pose;
+    emblem.style.transform =
+      "matrix3d(" +
+      [
+        a * width,
+        b * width,
+        0,
+        c,
+        d * width,
+        e * width,
+        0,
+        f,
+        0,
+        0,
+        1,
+        0,
+        g * width,
+        h * width,
+        0,
+        i,
+      ].join(",") +
+      ")";
+    emblem.querySelector("#porcelain").setAttribute("x2", 0.6 + angle * 3);
+  }
+  place(0);
+  function follow() {
+    place(film.currentTime);
+    if (!emblem.hidden) projectionFrame = requestAnimationFrame(follow);
+  }
+  projectionFrame = requestAnimationFrame(follow);
+}
+function followEyes(e) {
+  if (emblem.hidden || stopped()) return;
+  const b = emblem.getBoundingClientRect();
+  emblem.style.setProperty(
+    "--x",
+    Math.tanh((e.clientX - b.left - b.width / 2) / b.width) * 13 + "px",
+  );
+  emblem.style.setProperty(
+    "--y",
+    Math.tanh((e.clientY - b.top - b.height / 2) / b.height) * 8 + "px",
+  );
+}
+for (const event of ["pointermove", "pointerdown"])
+  window.addEventListener(event, followEyes, { passive: true });
+function respond(node, action) {
+  node.onpointerenter = (e) => {
+    if (e.pointerType === "mouse" && !stopped()) action();
+  };
+  node.onpointerdown = () => {
+    if (!stopped()) action();
+  };
+  node.addEventListener("click", (e) => {
+    if (!e.detail && !stopped()) action();
+  });
+}
+respond(emblem, () => {
+  emblem
+    .querySelector(".beat")
+    .animate(
+      { transform: ["none", "scale(1.08,.89)", "scale(.96,1.05)", "none"] },
+      { duration: 560, easing: "ease-out" },
+    );
+  emblem
+    .querySelector(".accent-wave")
+    .animate(
+      { transform: ["none", "scale(1.54,2)"], opacity: [0, 1, 0.5, 0] },
+      720,
+    );
+});
+const brand = document.querySelector(".brand");
+respond(brand, () => {
+  brand
+    .querySelector(".bolt")
+    .animate(
+      {
+        transform: ["none", "scale(1.17)", "none"],
+        filter: [
+          "drop-shadow(0 0 3px #ffc63780)",
+          "drop-shadow(0 0 9px #ffbd24)",
+          "drop-shadow(0 0 4px #ffbd2480)",
+        ],
+      },
+      640,
+    );
+  brand
+    .querySelector(".arcs")
+    .animate({ opacity: [0, 1, 0], strokeDashoffset: [46, 0] }, 750);
+  brand
+    .querySelector(".current")
+    .animate({ strokeDashoffset: [22, -145] }, 630);
+});
+
 let watchdog,
   preparation,
   readyTimer,
@@ -313,6 +424,9 @@ let watchdog,
   run = 0;
 function finish() {
   run++;
+  clearTimeout(hold);
+  cancelAnimationFrame(projectionFrame);
+  emblem.hidden = true;
   clearTimeout(watchdog);
   clearTimeout(readyTimer);
   film.oncanplay = null;
@@ -377,16 +491,24 @@ film.onplaying = () => {
 function replay() {
   if (stopped()) return;
   finish();
+  window.scrollTo({ top: 0, behavior: "instant" });
   const id = run;
   hero.classList.remove("arrived");
   hero.classList.add("running");
   interrupt();
-  const src = phone.matches ? "assets/take1.mp4" : "assets/take0.mp4";
+  const src =
+    document.documentElement.dataset.theme === "light"
+      ? phone.matches
+        ? "assets/daylight1.mp4"
+        : "assets/daylight0.mp4"
+      : phone.matches
+        ? "assets/take1.mp4"
+        : "assets/take0.mp4";
   film.preload = "auto";
   if (film.getAttribute("src") !== src) film.src = src;
   else film.currentTime = 0;
   film.muted = true;
-  watchdog = setTimeout(finish, 8500);
+  watchdog = setTimeout(finish, 11500);
   // Allow layout and the first buffered frame to paint before starting playback.
   function prepare() {
     if (id !== run) return;
@@ -394,11 +516,12 @@ function replay() {
     film.oncanplay = null;
     preparation = requestAnimationFrame(() => {
       flights = project();
-      preparation = requestAnimationFrame(() => {
+      stamp();
+      hold = setTimeout(() => {
         film.play().catch(() => {
           if (id === run) finish();
         });
-      });
+      }, 1600);
     });
   }
   if (!film.seeking && film.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)

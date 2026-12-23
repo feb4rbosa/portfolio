@@ -57,6 +57,21 @@ struct Shot{
    rays[i]=(.12+.33*b+.55*sq(sq(sq(b)))+.14*cos(83*v)+.08*cos(137*v)+.042*cos(369*v))*(.18+.82*sq(cos(theta+(phone?.92f:0.f))));
   }
  }
+ // Perspective transform of the live 200px emblem on the outer lid.
+ bool projection(int frame) const {
+  V center=hinge+lid-normal*.048f-eye;
+  if(center.dot(normal)<.015f)return false;
+  V origin=center-(V{1,0,0}+lid)*.5f;
+  float depth=origin.dot(forward);
+  printf("%s[",frame?",":"");
+  for(V col : {V{.005,0,0},lid*.005f,origin}){
+   float z=col.dot(forward)/depth;
+   printf("%.9g,%.9g,%.9g,",cx*z+focal*col.dot(right)/depth,
+     cy*z-focal*col.dot(up)/depth,z);
+  }
+  printf("%.5f]",yaw);
+  return true;
+ }
  V metal(float x,float s)const{
   float h=.35+.28*cos(2*x+2*yaw)+.9*glow((x+.96+3*yaw)*7)+.64*glow((x-1.35)*15);
   return V{123,155,191}*(s*h);
@@ -95,21 +110,24 @@ struct Shot{
   near=u;
   if(cosI>0){
    c=metal(x+y*.43,.36+glow((x+y*.6-1.4)*2)*.45);
-   c=vinyl(c,x,y,yaw,t);
+   c=vinyl(c,x,y,yaw);
    return c+ice*(.65*glow(rim*130));
   }
   if(rim<.045)return metal(x,.13+1.45*glow((rim-.008)*210))+ice*(.26*glow(rim*65));
-  if(rim<.074||y<.105)return V{6,9,14};
-  // Short camera recess. The live face stays at its original screen coordinates.
-  if(y>1.61 && abs(x)<.42){
-   float bar=edge(x,y-1.79,.365,.157,.105);
-   if(bar>=0) return V{1,2,4};
+
+  // Tapered cutout continuous with the top bezel, with a recessed glass lip.
+  float notch=edge(x,y-1.913,.263,.267,.074);
+  if(y>1.60 && notch>-.007){
+   float rimLight=glow((notch-.001)*410);
+   float reflection=glow((x+.11+.5*(y-1.8)+yaw)*13);
+   return V{1,3,6}+ice*(.19*rimLight+.047*reflection+.095*glow((y-1.92)*90));
   }
+  if(rim<.074||y<.105)return V{6,9,14};
   float r=hypotf(x,y-.91),v=y-.91;
   float wave=v+.4+.105*cos(3*x+t*1.7)+.073*sin(5*x-2*t);
   float bands=0;
   for(int k=0;k<8;k++)bands+=glow((wave+k*(.018+.007*x))*155)*(1-.104*k);
-  return V{3,8,18}+blue*(on*(.9*glow(r*1.9)+.54*glow(wave*8)))+ice*(on*(bands*.35+glow(r*6)));
+  return V{3,8,18}+(blue*(on*(.9*glow(r*1.9)+.54*glow(wave*8)))+ice*(on*(bands*.35+glow(r*6))))*(daylight?.39f:1.f);
  }
  V pixel(float x,float y)const{
   V d=forward*focal+right*(x-cx)+up*(cy-y);
@@ -117,7 +135,21 @@ struct Shot{
   V c=trace(eye,d,near);
   float dx=x-ox,dy=y-oy,r=sqrt(dx*dx+dy*dy);
   bool sky=near==999;
-  if(sky){
+  const V frost{216,233,249};
+  if(daylight&&sky){
+   c=frost;
+   if(d.y<0){
+    V floor=eye-d*(eye.y/d.y);
+    float shadow=glow(max(0.f,abs(floor.x)-1.37f)*3.7)*glow(max(0.f,abs(floor.z)-.95f)*4);
+    c=frost*(1-.34*shadow);
+    float reflectionDistance=999;
+    V reflected=trace({eye.x,-eye.y,eye.z},{d.x,-d.y,d.z},reflectionDistance);
+    if(reflectionDistance<999){
+     float mix=.27*glow((floor.z-1)*1.6);
+     c=c*(1-mix)+reflected*mix;
+    }
+   }
+  }else if(sky){
    c=base+blue*((.12+.36*on)*glow(4*r));
    if(d.y<0){
     V floor=eye-d*(eye.y/d.y);
@@ -130,8 +162,9 @@ struct Shot{
    }
   }
   float lidY=(eye+d*near-hinge).dot(lid);
-  bool strip=!sky&&lidY>1.61&&edge(eye.x+d.x*near,lidY-1.79,.365,.157,.105)>=0;
-  if(on>0&&(!strip||burst>.01)){
+  bool strip=!sky&&lidY>1.61&&edge(eye.x+d.x*near,lidY-1.913,.263,.267,.074)>=-.007;
+  V material=c;
+  if(on>0&&!strip){
 
    float ang=atan2f(dy,dx);
    float shaft=rays[int(ang*651.8986+4096)&4095];
@@ -159,15 +192,26 @@ struct Shot{
     }
    }
   }
-  if(daylight&&sky)c=V{220,236,252}+blue*(.32*glow(r*4));
+  if(daylight){
+    V beams=c-material;
+    float exposure=.13+.32*burst;
+    if(sky)c=material-V{130,61,7}*(burst*sat(beams.z/460));
+    else c=material+V{min(112.f,beams.x*exposure),min(153.f,beams.y*exposure),min(149.f,beams.z*exposure)};
+  }
   if(!daylight&&cx>.52&&dx<0)c=base+(c-base)*(1-ease(cx,.52,.724)*.91*ease(-dx,.18,.39));
-  V bg=daylight?V{220,236,252}:base;
+  V bg=daylight?frost:base;
   return bg+(c-bg)*(ease(min(x,1-x),0,.045)*ease(min(y,(cy>.4f?cy*2+.10f:.5625f)-y),0,.078));
  }
 };
 int main(int argc,char**argv){
  comic.load("comic.rgb",736,736);hand.load("hand.rgb",630,630);fatec.load("fatec.rgb",416,173);
- bool phone=atoi(argv[1]);int w=phone?720:1280,h=phone&&argc==2?1152:720;daylight=argc>3;
+ bool phone=atoi(argv[1]);int w=phone?720:1280,h=phone&&argc==2?1152:720;daylight=getenv("DAY")!=nullptr;
+ if(getenv("POSE")){
+  printf("[");
+  for(int i=0;i<120;i++)if(!Shot(i/60.f-1,phone).projection(i))break;
+  printf("]");
+  return 0;
+ }
  vector<unsigned char> bytes(w*h*3);
  for(int i=argc>2?atoi(argv[2]):0;i<330;++i){
   Shot s(i/60.f-1,phone);

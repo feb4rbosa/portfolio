@@ -15,12 +15,22 @@
     cards.forEach((a, i) => {
       const half = Math.floor(count / 2);
       const d = ((i - index + count + half) % count) - half;
-      a.style.setProperty("--d", d);
+      a.style.setProperty("--sign", Math.sign(d));
       a.style.setProperty("--depth-index", Math.abs(d));
       a.dataset.position =
-        d === 0 ? "front" : Math.abs(d) <= 2 ? "side" : "back";
+        d === 0
+          ? "front"
+          : Math.abs(d) === 1
+            ? "side"
+            : Math.abs(d) === 2
+              ? "outer"
+              : "back";
       a.tabIndex = d === 0 ? 0 : -1;
-      a.setAttribute("aria-label", "Ampliar " + a.dataset.course);
+      a.inert = Math.abs(d) > 2;
+      a.setAttribute(
+        "aria-label",
+        (d === 0 ? "Ampliar " : "Centralizar ") + a.dataset.course,
+      );
     });
     const item = cards[index],
       { course, provider } = item.dataset;
@@ -72,14 +82,26 @@
       swiped = false;
       e.target.setPointerCapture(e.pointerId);
     };
-    area.onpointercancel = () => (down = null);
+    function release() {
+      down = null;
+      fan.classList.remove("dragging");
+      fan.style.removeProperty("--pull");
+    }
+    area.onpointercancel = area.onlostpointercapture = release;
+    area.onpointermove = (e) => {
+      if (!down || !e.isPrimary || area !== fan || stopped()) return;
+      const dx = e.clientX - down[0];
+      if (Math.abs(dx) < 6) return;
+      fan.classList.add("dragging");
+      fan.style.setProperty("--pull", Math.tanh(dx / 135) * 64 + "px");
+    };
     area.onpointerup = (e) => {
       if (!down || !e.isPrimary) return;
       const x = e.clientX - down[0],
         y = e.clientY - down[1];
-      down = null;
+      release();
+      swiped = Math.hypot(x, y) > 10;
       if (Math.abs(x) > Math.max(32, Math.abs(y) * 1.5)) {
-        swiped = true;
         select(index - Math.sign(x));
       }
     };
@@ -87,11 +109,14 @@
       const link = e.target.closest("a");
       if (!link) return;
       e.preventDefault();
-      if (!swiped || !e.detail) open(cards.indexOf(link), link);
+      if (swiped && e.detail) return;
+      const target = cards.indexOf(link);
+      if (target === index) open(index, link);
+      else select(target);
     };
   }
   select(0);
-  fan.classList.add("stacked");
+  fan.classList.add("cylinder");
   controls.hidden = count === 1;
   legend.hidden = false;
 })();
