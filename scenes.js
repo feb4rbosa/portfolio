@@ -40,9 +40,9 @@
     marks = links.map(
       (a) =>
         "translateX(" +
-        (a.offsetLeft + 14) +
+        (a.offsetLeft + 4) +
         "px) scaleX(" +
-        Math.max(18, a.offsetWidth - 28) +
+        Math.max(18, a.offsetWidth - 8) +
         ")",
     );
     const gap = Math.min(80, w * 0.09);
@@ -131,7 +131,9 @@
   addEventListener("scroll", request, { passive: true });
   addEventListener("resize", layout);
   const observer = new ResizeObserver(layout);
-  [stage, nav, ...chapters].forEach((el) => observer.observe(el));
+  [stage, nav, document.querySelector("footer"), ...chapters].forEach((el) =>
+    observer.observe(el),
+  );
   document.fonts.ready.then(layout);
   // One controller for keyboard, buttons and touch. All articles remain readable without JS.
   const rail = document.querySelector("#rail"),

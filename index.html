@@ -14,13 +14,18 @@
     </title>
     <meta
       name="description"
-      content="Felipe Barbosa Franceliano, analista de dados e desenvolvedor de produtos digitais. Dados, BI, sites e produtos digitais."
+      content="Felipe Barbosa Franceliano, analista de dados e desenvolvedor de produtos digitais. Veja o Checklist CCXP, o Zipy e o site da MaraMária."
     />
     <meta property="og:title" content="Felipe Barbosa Franceliano" />
     <meta
       property="og:description"
       content="Analista de dados e desenvolvedor de produtos digitais."
     />
+    <meta property="og:image" content="https://feb4rbosa.github.io/portfolio/assets/compartilhar.jpg">
+    <meta property="og:image:alt" content="Felipe Barbosa Franceliano, análise de dados e desenvolvimento de produtos digitais">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
     <meta property="og:type" content="website" />
     <link
       rel="icon"
@@ -164,7 +169,7 @@
         animation-play-state: paused !important;
       }
       .running #cracks {
-        animation: fracture 530ms linear 1760ms both;
+        animation: fracture 740ms linear 1930ms both;
       }
       @keyframes fracture {
         from { opacity: 0; }
@@ -254,7 +259,7 @@
           scale: 1 1;
         }
         50% {
-          scale: 1.008 1.017;
+          scale: 1.016 1.032;
         }
       }
       @keyframes eyePulse {
@@ -416,19 +421,19 @@
         animation: launch 0.75s cubic-bezier(0.19, 0.83, 0.26, 1) both;
       }
       .experience.running .name {
-        animation-delay: 2.25s;
+        animation-delay: 3.15s;
       }
       .experience.running .role {
-        animation-delay: 2.45s;
+        animation-delay: 3.29s;
       }
       .experience.running .dynamic {
-        animation-delay: 2.58s;
+        animation-delay: 3.43s;
       }
       .experience.running .calls {
-        animation-delay: 2.73s;
+        animation-delay: 3.57s;
       }
       .experience.running .social {
-        animation-delay: 2.88s;
+        animation-delay: 3.71s;
       }
       @media (max-width: 850px) {
         .scene {
@@ -1111,10 +1116,10 @@
       }
       .running .gauntlet {
         display: block;
-        animation: strike 4.1s both;
+        animation: strike 5.6s both;
       }
       .running .robot-wrap {
-        animation: breakThrough 4.1s both;
+        animation: breakThrough 5.6s both;
       }
       .running .robot-body {
         animation: none;
@@ -1124,7 +1129,7 @@
         animation: hinge 1.25s cubic-bezier(0.25, 0.72, 0.29, 1) both;
       }
       .running #volume {
-        animation: cast 4.1s both;
+        animation: cast 5.6s both;
       }
       .running .screen-core {
         animation: ignite 1.3s both;
@@ -1134,107 +1139,6 @@
         animation-duration: 0.88s;
       }
 
-      @keyframes hinge {
-        0%,
-        7% {
-          transform: rotateX(-89deg);
-        }
-        85% {
-          transform: rotateX(3deg);
-        }
-        100% {
-          transform: none;
-        }
-      }
-      @keyframes ignite {
-        0%,
-        60% {
-          opacity: 0;
-        }
-        100% {
-          opacity: 1;
-        }
-      }
-      @keyframes cast {
-        0%,
-        23% {
-          opacity: 0;
-        }
-        35% {
-          opacity: 0.55;
-        }
-        49% {
-          opacity: 0.3;
-        }
-        53%,
-        69% {
-          opacity: 1;
-        }
-        100% {
-          opacity: 0.73;
-          transform: none;
-        }
-      }
-      @keyframes strike {
-        0%,
-        36%,
-        60%,
-        100% {
-          transform: none;
-          opacity: 1;
-        }
-        43% {
-          opacity: 1;
-          transform: rotate(14deg) scale(0.96);
-        }
-        51% {
-          opacity: 1;
-          transform: translate(-17%, 7%) rotate(-25deg) scale(1.75);
-        }
-        56% {
-          opacity: 1;
-          transform: translate(-7%, 4%) rotate(-9deg) scale(1.2);
-        }
-      }
-      @keyframes breakThrough {
-        0%,
-        25% {
-          opacity: 0;
-          transform: translate(-29%, -59%) scale(0.36);
-        }
-        33% {
-          opacity: 0.65;
-          transform: translate(-29%, -59%) scale(0.43);
-        }
-        40% {
-          opacity: 0.84;
-          transform: translate(-29%, -59%) scale(0.51) rotate(-3deg);
-        }
-        46% {
-          opacity: 0.82;
-          transform: translate(-32%, -61%) scale(0.45) rotate(7deg);
-        }
-        51% {
-          opacity: 1;
-          transform: translate(-24%, -53%) scale(0.69) rotate(-5deg);
-        }
-        58% {
-          transform: translate(-22%, -45%) scale(0.78);
-        }
-        64% {
-          transform: translate(-31%, -39%) scale(0.84) rotate(-9deg);
-        }
-        79% {
-          transform: translate(0, -10%) scale(1.035);
-        }
-        91% {
-          transform: translate(0, 2%) scale(0.99);
-        }
-        100% {
-          transform: none;
-          opacity: 1;
-        }
-      }
       @keyframes projection {
         from {
           opacity: 0;
@@ -1313,11 +1217,11 @@
         }
       }
       .running .robot-body.ready .robot-art {
-        animation: armCut 4.1s steps(1) both;
+        animation: armCut 5.6s steps(1) both;
       }
       @keyframes armCut {
         0%,
-        60%,
+        76%,
         100% {
           clip-path: polygon(
             0 0,
@@ -1331,7 +1235,7 @@
             0 100%
           );
         }
-        36% {
+        26% {
           clip-path: polygon(
             0 0,
             41% 0,
@@ -1463,12 +1367,15 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
   <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="motion.css">
   </head>
   <body>
     <nav class="chapters" aria-label="Seções">
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#sobre">Sobre</a>
       <a href="#projetos">Projetos</a>
+      <a href="#certificados">Certificados</a>
+      <a href="#contato">Contato</a>
       <span aria-hidden="true"></span>
     </nav>
     <div id="reading" aria-hidden="true"></div>
@@ -1494,7 +1401,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <a
             class="brand"
             href="#inicio"
-            aria-label="Felipe Barbosa Franceliano, início"
+            aria-label="felipebarbosa. Início"
             ><span class="bolt" aria-hidden="true"></span
             ><span
               >felipe<span class="brand-muted">barbosa</span
@@ -1564,8 +1471,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </button>
           </div>
         </header>
+        <svg id="beams" aria-hidden="true"></svg>
         <div class="hero">
-          <span class="echo" aria-hidden="true">Felipe</span>
           <div class="hero-copy">
             <h1 class="launch name">
               <span>Felipe Barbosa</span> <span>Franceliano</span>
@@ -1702,7 +1609,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   <div class="screen-bottom"></div>
                 </div>
               </div>
-              <canvas id="deck"></canvas>
+              <canvas id="deck"></canvas><div class="shell"></div>
             </div>
             <canvas id="volume" aria-hidden="true"></canvas>
             <canvas id="electric" aria-hidden="true"></canvas>
@@ -1730,21 +1637,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
 <section class="chapter bio" id="sobre" aria-labelledby="bio-heading" tabindex="-1">
-  <span class="echo" aria-hidden="true">Sobre</span>
   <div class="spread">
     <div class="portrait"><img src="assets/felipe.webp" alt="Retrato de Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
     <div class="story">
       <h2 id="bio-heading"><span>Sobre mim</span></h2>
       <p class="place">Rio Grande da Serra, SP</p>
-      <p>Sou o Felipe. Antes de montar um painel ou criar um site, procuro entender qual decisão está em jogo. Na CCXP, por exemplo, era como escolher quais atrações visitar em um único dia.</p>
-      <p>Uso Python e SQL para investigar dados, Excel e Power BI para apresentar os resultados e JavaScript para criar sites e ferramentas interativas.</p>
-      <p>Busco uma oportunidade como analista de dados júnior e também desenvolvo projetos para negócios locais.</p>
+      <p>Sou o Felipe e estou em busca de uma vaga de analista de dados júnior. Também faço sites para negócios locais.</p>
+      <p>Uso SQL e Python para organizar e analisar dados. No Excel e no Power BI, monto relatórios para comparar os números e acompanhar o que mudou de um período para outro.</p>
+      <p>Em JavaScript, criei o Checklist CCXP para reunir o mapa e a lista de atrações no mesmo lugar.</p>
       <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 <section class="chapter work" id="projetos" aria-labelledby="work-heading" tabindex="-1">
-  <span class="echo" aria-hidden="true">Projetos</span>
   <div class="work-inner">
     <div class="work-top">
       <h2 id="work-heading"><span>Projetos</span></h2>
@@ -1758,21 +1663,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <article>
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/ccxp.webp" alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa"></div>
         <div class="caption"><p class="status">Publicado</p><h3>Checklist CCXP</h3>
-          <p>Para montar o roteiro da CCXP, reuni a lista de atrações, os brindes e o mapa oficial em um aplicativo que pode ser instalado no celular.</p>
+          <p>Você escolhe o dia do evento, monta seu roteiro e consulta o mapa oficial e os pontos de distribuição de brindes. Dá para instalar o checklist no celular.</p>
           <a class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/">Abrir o checklist <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/zipy.webp" alt="Tela do Zipy com seleção de formatos e área para soltar arquivos"></div>
         <div class="caption"><p class="status">Em desenvolvimento</p><h3>Zipy</h3>
-          <p>Um conversor para quem alterna entre documentos e planilhas. O Zipy ajuda a escolher a conversão entre PDF, Word, Excel e CSV a partir do arquivo recebido.</p>
+          <p>Arraste um documento para o Zipy e escolha o formato de saída. Estou desenvolvendo conversões entre PDF, Word, Excel e CSV.</p>
           <a class="editor-link" href="https://zipyapp.lovable.app/">Conhecer o Zipy <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/maramaria.webp" alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento"></div>
         <div class="caption"><p class="status">Publicado</p><h3>MaraMária</h3>
-          <p>Criei o site de uma massoterapeuta autônoma para apresentar as terapias e facilitar o agendamento pelo WhatsApp.</p>
+          <p>Fiz o site da MaraMária para que as pessoas possam conhecer cada tipo de massagem e marcar um horário direto pelo WhatsApp.</p>
           <a class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta">Visitar o site <span aria-hidden="true">↗</span></a>
         </div>
       </article>
@@ -1786,9 +1691,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a class="editor-link inquiry" href="https://wa.me/5511959007251">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
   </div>
 </section>
-    </main>
+<section class="chapter training" id="certificados" aria-labelledby="training-heading" tabindex="-1">
+ <div class="archive">
+  <div class="work-top">
+    <h2 id="training-heading"><span>Certificados</span></h2>
+    <div class="pager cert-controls" hidden>
+     <output aria-live="polite"></output>
+     <button aria-controls="fan" aria-label="Certificado anterior">←</button>
+     <button aria-controls="fan" aria-label="Próximo certificado">→</button>
+    </div>
+  </div>
+  <div id="fan"><a href="assets/cursos/dados.webp" data-provider="Santander" data-course="Introdução à Ciência de Dados"><img src="assets/cursos/dados.webp" alt="Introdução à Ciência de Dados, Santander" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/python.webp" data-provider="Cisco" data-course="Python Essentials 1"><img src="assets/cursos/python.webp" alt="Python Essentials 1, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/js1.webp" data-provider="Cisco" data-course="JavaScript Essentials 1"><img src="assets/cursos/js1.webp" alt="JavaScript Essentials 1, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/js2.webp" data-provider="Cisco" data-course="JavaScript Essentials 2"><img src="assets/cursos/js2.webp" alt="JavaScript Essentials 2, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/endpoint.webp" data-provider="Cisco" data-course="Endpoint Security"><img src="assets/cursos/endpoint.webp" alt="Endpoint Security, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/github.webp" data-provider="DataCamp" data-course="GitHub Foundations"><img src="assets/cursos/github.webp" alt="GitHub Foundations, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/git.webp" data-provider="DataCamp" data-course="Intermediate Git"><img src="assets/cursos/git.webp" alt="Intermediate Git, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/ia.webp" data-provider="Hashtag" data-course="Imersão Agentes IA"><img src="assets/cursos/ia.webp" alt="Imersão Agentes IA, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/claude.webp" data-provider="Hashtag" data-course="Intensivão de Claude"><img src="assets/cursos/claude.webp" alt="Intensivão de Claude, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a></div>
+  <div class="legend" hidden>
+   <div aria-live="polite"><strong></strong><span></span></div>
+   <button class="editor-link" id="zoom">Ampliar <span aria-hidden="true">⤢</span></button>
+  </div>
+  <p class="extra">Também concluí Qualidade no Atendimento ao Cliente pelo Sebrae (3 horas).</p>
+ </div>
+</section>
+<section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
+ <div class="archive">
+  <h2 id="reach-heading"><span>Contato</span></h2>
+  <div class="channels">
+   <div><p>Vagas em análise de dados</p><a class="editor-link" href="https://www.linkedin.com/in/felipe-barbosa-franceliano/">Falar pelo LinkedIn ↗</a></div>
+   <div><p>Sites, relatórios e painéis</p><a class="editor-link" href="https://wa.me/5511959007251">Chamar no WhatsApp ↗</a></div>
+  </div>
+  <a class="editor-link email" href="mailto:felipefranceliano@gmail.com">felipefranceliano@gmail.com</a>
+ </div>
+</section>
+</main>
+<dialog id="viewer" aria-labelledby="doc-title">
+ <header><h2 id="doc-title" aria-live="polite"></h2><form method="dialog"><button aria-label="Fechar certificado" autofocus>×</button></form></header>
+ <img alt="">
+ <div class="pager"><button aria-label="Ver certificado anterior">←</button><output></output><button aria-label="Ver próximo certificado">→</button></div>
+</dialog>
     <footer class="bottom-line">
-      <span class="copyright"
+      <details><summary>Privacidade e termos de uso</summary>
+ <p>Este portfólio não usa cookies de publicidade, ferramentas de análise nem formulários. Quando você acessa a versão instalada ou hospedada, o navegador pode guardar os arquivos do site para leitura offline. Para removê-los, limpe os dados deste site no navegador.</p>
+ <p>O serviço de hospedagem pode registrar dados técnicos de acesso. Sites externos, como LinkedIn e WhatsApp, têm suas próprias políticas. Se você me enviar uma mensagem, usarei os dados enviados para responder ao seu contato.</p>
+ <p>Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para <a href="mailto:felipefranceliano@gmail.com">felipefranceliano@gmail.com</a>.</p>
+ </details>
+ <span class="copyright"
         >© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados.</span
       >
     </footer>
@@ -1971,7 +1922,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           y = source.top + source.height * 0.52;
         const targets = Array.from(document.querySelectorAll(".launch"), node =>
           [node, node.getBoundingClientRect()]);
-        for (const [node, rect] of targets) {
+        const rays=document.querySelector("#beams");
+        const surface=rays.getBoundingClientRect();
+        rays.replaceChildren();
+        for (const [i, [node, rect]] of targets.entries()) {
+          const endX=rect.left + rect.width*.5, endY=rect.top+rect.height*.5;
+          const ray=document.createElementNS(rays.namespaceURI,"path");
+          ray.setAttribute("d",`M${x-surface.x},${y-surface.y} L${endX-surface.x},${endY-surface.y}`);
+          ray.setAttribute("pathLength","1");
+          ray.style.setProperty("--delay", (3.04 + i*.14)+"s");
+          rays.append(ray);
           node.style.setProperty(
             "--from-x",
             x - rect.left - rect.width / 2 + "px",
@@ -2070,22 +2030,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         for (const [key, value] of Object.entries({
           ry: dx * 9 + "deg",
           rx: -dy * 6 + "deg",
-          "head-x": dx * 2 + "px",
-          "head-y": dy * 1.5 + "px",
-          "look-x": dx + "px",
-          "look-y": dy + "px",
+          "head-x": dx * 4 + "px",
+          "head-y": dy * 3 + "px",
+          "look-x": dx * 1.8 + "px",
+          "look-y": dy * 1.5 + "px",
         }))
           bodyLayer.style.setProperty("--" + key, value);
       }
       window.addEventListener("pointermove", track, { passive: true });
       window.addEventListener("pointerdown", track, { passive: true });
-      let previousTilt;
+      let previousTilt, previousScroll = scrollY;
       window.addEventListener(
         "scroll",
         () => {
           const tilt = Math.min(4, scrollY * 0.03);
           if (!stopped() && previousTilt !== tilt) {
             previousTilt = tilt;
+            const pitch = Math.max(-6, Math.min(6, (scrollY-previousScroll)*.25));
+            previousScroll=scrollY;
+            bodyLayer.style.setProperty("--nod",pitch+"deg");
             scene.style.setProperty("--robot-tilt", tilt + "deg");
           }
         },
@@ -2094,6 +2057,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       activate.onclick = () => {
         if (stopped()) return;
         reaction?.cancel();
+        robot.querySelector(".head-layer").animate([{rotate:"0deg"},{rotate:"-10deg",translate:"0 2%"},{rotate:"5deg"},{rotate:"0deg"}],{duration:640});
         reaction = robot.animate(
           [
             { translate: "0 0" },
@@ -2238,7 +2202,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const { w, h } = electric;
         const ox = w * 0.59,
           oy = h * 0.435;
-        shards = Array.from({ length: 30 }, (_, i) => {
+        shards = Array.from({ length: 49 }, (_, i) => {
           const a = rand(i + 72) * Math.PI * 2,
             sp = 80 + rand(i + 101) * 480;
           return {
@@ -2246,7 +2210,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             y: oy,
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
-            r: 3 + rand(i + 19) * 12,
+            r: 3 + rand(i + 19) * 17,
             rot: rand(i + 39) * 6,
             spin: rand(i + 3) * 8 - 4,
             life: 1.1 + rand(i + 52) * 0.9,
@@ -2258,15 +2222,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const { ctx, w, h } = electric;
         const isRunning = hero.classList.contains("running");
         if (!shards.length && !electric.dirty && t - pulse >= 600 &&
-            (!isRunning || elapsed < 1760 || (elapsed >= 3400 && hadShards))) return;
+            (!isRunning || elapsed < 1130 || (elapsed >= 3920 && hadShards))) return;
         ctx.clearRect(0, 0, w, h);
-        electric.dirty = t - pulse < 600 || shards.length > 0 || isRunning && elapsed < 3400;
+        electric.dirty = t - pulse < 600 || shards.length > 0 || isRunning && elapsed < 3920;
         const ox = w * 0.59,
           oy = h * 0.435;
-        const strike = isRunning && elapsed > 1760 && elapsed < 2600;
-        const after = isRunning && elapsed >= 2600 && elapsed < 3400;
+        const strike = isRunning && elapsed > 1130 && elapsed < 2930;
+        const after = isRunning && elapsed >= 2930 && elapsed < 3920;
         const touch = t - pulse < 600;
-        if (isRunning && elapsed >= 2070 && !hadShards) {
+        if (isRunning && elapsed >= 2570 && !hadShards) {
           launchShards();
           hadShards = true;
         }
@@ -2274,10 +2238,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const alpha = strike
             ? Math.max(
                 0.35,
-                Math.sin(((elapsed - 1760) * Math.PI) / 840) * 0.65 + 0.25,
+                Math.sin(((elapsed - 1130) * Math.PI * 3) / 1800) * 0.65 + 0.25,
               )
             : after
-              ? 0.72 * (1 - (elapsed - 2600) / 800)
+              ? 0.72 * (1 - (elapsed - 2930) / 990)
               : 1 - (t - pulse) / 600;
           const frame = Math.floor(t / 150);
           for (let i = 0; i < 6; i++) {
@@ -2300,7 +2264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           if (s.life <= 0) continue;
           s.x += s.vx * dt;
           s.y += s.vy * dt;
-          s.vy += 150 * dt;
+          s.vy += 350 * dt;
           s.rot += s.spin * dt;
           ctx.save();
           ctx.translate(s.x, s.y);
@@ -2349,7 +2313,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         lastFrame = t;
         const elapsed = t - start;
         drawElectric(t, dt, elapsed);
-        if (hero.classList.contains("running") && elapsed >= 4350) finish();
+        if (hero.classList.contains("running") && elapsed >= 5750) finish();
         if ((hero.classList.contains("running") && !impactTimer) ||
             electric.dirty || shards.length) wake();
       }
@@ -2364,14 +2328,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function startSequence() {
         hero.classList.remove("preparing");
         start = lastFrame = performance.now();
-        scheduleWord(5100);
+        scheduleWord(6700);
         hadShards = false;
         hero.classList.add("running");
         // The hinge and ignition are entirely CSS until the impact.
         impactTimer = setTimeout(() => {
           impactTimer = 0;
           wake();
-        }, 1750);
+        }, 1120);
       }
       function replay() {
         if (stopped()) return;
@@ -2413,7 +2377,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         finish();
       });
       reduced.addEventListener("change", syncMotion);
-      document.addEventListener("visibilitychange", syncMotion);
+      let resumeOpening = document.hidden;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) resumeOpening = hero.classList.contains("running");
+        syncMotion();
+        if (!document.hidden && resumeOpening && scrollY < innerHeight/2) replay();
+      });
       new ResizeObserver(resize).observe(scene);
       resize();
       syncMotion();
@@ -2450,5 +2419,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       );
     </script>
   <script src="scenes.js"></script>
+  <script src="certificates.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js")
+        .then(() => navigator.serviceWorker.ready)
+        .then(registration => {
+          const urls = [...document.images].filter(img => img.naturalWidth && img.src.endsWith(".webp")).map(img => img.src);
+          registration.active.postMessage({type:"loaded-images", urls});
+        })
+        .catch(error => console.warn("Modo offline indisponível", error)));
+    }
+  </script>
   </body>
 </html>
