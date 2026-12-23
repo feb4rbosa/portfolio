@@ -5,7 +5,8 @@ function createStudio(root) {
   const noise = ctx.createImageData(grain.width, grain.height);
   for (let i = 0; i < noise.data.length; i += 4) {
     const level = Math.random() * 255;
-    noise.data.set([level, level, level, 255], i);
+    noise.data[i] = noise.data[i + 1] = noise.data[i + 2] = level;
+    noise.data[i + 3] = 255;
   }
   ctx.putImageData(noise, 0, 0);
   root.querySelector(".texture").style.backgroundImage =
@@ -228,52 +229,64 @@ const film = scene.querySelector("video");
 const phone = matchMedia("(max-width:850px)");
 const labels = Array.from(hero.querySelectorAll(".launch"));
 let watchdog,
-  timeline,
+  preparation,
+  readyTimer,
+  flights = [],
   run = 0;
 function finish() {
   run++;
   clearTimeout(watchdog);
-  cancelAnimationFrame(timeline);
+  clearTimeout(readyTimer);
+  film.oncanplay = null;
+  cancelAnimationFrame(preparation);
+  for (const flight of flights) flight.cancel();
+  flights = [];
   film.pause();
   hero.classList.remove("running");
-  for (const node of labels) {
-    node.style.removeProperty("transform");
-    node.style.removeProperty("opacity");
-  }
   if (!stopped() && !document.hidden) scheduleWord(3100);
 }
-// The optical centre follows the same cubic pan as the offline camera.
-// Read geometry once, then project each label using the decoder's clock.
+// Sample the rendered camera path once. The compositor interpolates
+// transform and opacity independently of main-thread work during playback.
 function project() {
   const box = film.getBoundingClientRect();
   const mobile = phone.matches;
   const targets = labels.map((node) => node.getBoundingClientRect());
-  function draw() {
-    const time = film.currentTime;
-    const u = Math.min(1, Math.max(0, (time - 2.02) / 2.43));
-    const pan = u * u * (3 - 2 * u);
-    const x = box.left + box.width * (mobile ? 0.5 : 0.5 + 0.224 * pan);
-    const y =
-      box.top +
-      (mobile ? box.width * (0.455 + 0.3 * (1 - pan)) : box.height * 0.506);
-    labels.forEach((node, i) => {
-      const b = targets[i];
-      const age = (time - 2.14 - (mobile ? 4 - i : i) * 0.24) / 1.36;
-      const p = Math.max(0, Math.min(1, age));
+  const duration = 1360;
+  return labels.map((node, i) => {
+    const b = targets[i];
+    const delay = 2140 + (mobile ? labels.length - 1 - i : i) * 240;
+    const keyframes = Array.from({ length: 42 }, (_, step) => {
+      const p = step / 41;
+      const time = delay + p * duration;
+      const u = Math.min(1, Math.max(0, (time - 2020) / 2430));
+      const pan = u * u * (3 - 2 * u);
+      const x = box.left + box.width * (mobile ? 0.5 : 0.5 + 0.224 * pan);
+      const y =
+        box.top +
+        (mobile ? box.width * (0.455 + 0.3 * (1 - pan)) : box.height * 0.506);
       const depth = (1 - p) ** 2;
       const dx = (x - b.x - b.width / 2) * depth;
       const dy = (y - b.y - b.height / 2) * depth;
-      const scale = 0.055 + 0.945 * (1 - depth);
-      node.style.opacity = Math.min(1, Math.max(0, (p - 0.075) * 2.4));
-      node.style.transform =
-        p >= 1
-          ? "none"
-          : `translate3d(${dx}px,${dy}px,0) scale(${scale}) rotateY(${mobile ? 0 : 48 * depth}deg) rotateX(${mobile ? 55 * depth : 0}deg)`;
+      const scale = 1 - 0.945 * depth;
+      return {
+        opacity: Math.min(1, Math.max(0, (p - 0.075) * 2.4)),
+        transform: `translate3d(${dx}px,${dy}px,0) scale(${scale}) rotateY(${mobile ? 0 : 48 * depth}deg) rotateX(${mobile ? 55 * depth : 0}deg)`,
+      };
     });
-    timeline = requestAnimationFrame(draw);
-  }
-  draw();
+    const flight = node.animate(keyframes, { delay, duration, fill: "both" });
+    flight.pause();
+    return flight;
+  });
 }
+// Re-align only when playback starts or resumes after buffering.
+film.onwaiting = () => flights.forEach((flight) => flight.pause());
+film.onplaying = () => {
+  const position = film.currentTime * 1000;
+  for (const flight of flights) {
+    flight.currentTime = position;
+    flight.play();
+  }
+};
 function replay() {
   if (stopped()) return;
   finish();
@@ -282,14 +295,32 @@ function replay() {
   hero.classList.remove("arrived");
   hero.classList.add("running");
   const src = phone.matches ? "assets/take1.mp4" : "assets/take0.mp4";
+  film.preload = "auto";
   if (film.getAttribute("src") !== src) film.src = src;
-  film.currentTime = 0;
+  else film.currentTime = 0;
   film.muted = true;
   watchdog = setTimeout(finish, 7200);
-  project();
-  film.play().catch(() => {
-    if (id === run) finish();
-  });
+  // Allow layout and the first buffered frame to paint before starting playback.
+  function prepare() {
+    if (id !== run) return;
+    clearTimeout(readyTimer);
+    film.oncanplay = null;
+    preparation = requestAnimationFrame(() => {
+      flights = project();
+      preparation = requestAnimationFrame(() => {
+        film.play().catch(() => {
+          if (id === run) finish();
+        });
+      });
+    });
+  }
+  if (!film.seeking && film.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)
+    prepare();
+  else {
+    film.oncanplay = prepare;
+    // Data saver may defer buffering until play() is called.
+    readyTimer = setTimeout(prepare, 350);
+  }
 }
 film.onerror = finish;
 film.onended = () => {

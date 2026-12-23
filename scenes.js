@@ -11,6 +11,7 @@
   let limits,
     marks,
     points,
+    step,
     range,
     active = -1,
     frame = 0,
@@ -58,14 +59,17 @@
       `V ${seam - radius} Q ${right} ${seam} ${right - radius} ${seam}`,
       `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${end}`,
     ].join(" ");
-    wire.setAttribute("d", d);
-    // Cache arc samples only on layout changes. No path measurements on scroll.
-    const length = wire.getTotalLength();
-    points = Array.from({ length: 481 }, (_, i) =>
-      wire.getPointAtLength((i * length) / 480),
-    );
+    if (wire.getAttribute("d") !== d) {
+      wire.setAttribute("d", d);
+      points = new Array(481);
+      step = wire.getTotalLength() / (points.length - 1);
+    }
     active = -1;
     dirty = false;
+  }
+  // At startup only the first two samples are needed. Cache the rest on demand.
+  function point(index) {
+    return (points[index] ??= wire.getPointAtLength(index * step));
   }
   function paint() {
     frame = 0;
@@ -92,8 +96,8 @@
     if (root.classList.contains("quiet")) return;
     const cursor = progress * (points.length - 1),
       i = Math.min(points.length - 2, Math.floor(cursor)),
-      a = points[i],
-      b = points[i + 1];
+      a = point(i),
+      b = point(i + 1);
     pulse.style.transform =
       "translate(" +
       (a.x + (b.x - a.x) * (cursor - i)) +
