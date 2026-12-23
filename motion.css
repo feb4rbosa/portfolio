@@ -188,14 +188,18 @@ html[data-theme="light"] .ambient {
 html[data-theme="light"] .ambient::after {
   background: none;
 }
+/* Desktop daylight frames already fade into the ice background in the render. */
+@media (min-width: 851px) {
+  [data-theme="light"] .film video {
+    mask-image: none;
+  }
+}
 [data-theme="light"] .running :is(.role, .name) {
   text-shadow: none;
 }
 [data-theme="light"] #snow span {
-  color: #3770a4;
-}
-[data-theme="light"] #snow {
-  opacity: 0.46;
+  /* Keep the original flake alpha without a viewport-sized blending layer. */
+  color: rgb(55 112 164 / 46%);
 }
 [data-theme="light"] #traces {
   opacity: 0.42;
