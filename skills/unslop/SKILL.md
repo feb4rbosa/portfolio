@@ -32,7 +32,7 @@ No modo auditoria, entregue achados em ordem de impacto. Quando houver pedido de
 
 ## Roteiro do portfólio
 
-Confira se a neve termina na abertura, o robô não cobre o nome e os botões continuam disponíveis. Quando existirem trilhos, percorra todos os itens nos dois sentidos, arraste uma vez e confirme avanço de um item. Amplie o último certificado, navegue, feche com Escape e confira a devolução do foco. Verifique arquivos e destinos reais sem enviar mensagens.
+Confira se a neve termina na abertura, Mochi permanece na barra da tela e os botões continuam disponíveis. Quando existirem trilhos, percorra todos os itens nos dois sentidos, arraste uma vez e confirme avanço de um item. Amplie o último certificado, navegue, feche com Escape e confira a devolução do foco. Verifique arquivos e destinos reais sem enviar mensagens.
 
 Registre cada achado com local, condição de reprodução, evidência, impacto, ajuste e resultado do reteste. Separe falhas observadas de hipóteses. Uma pontuação automática isolada não comprova aprovação visual.
 
