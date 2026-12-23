@@ -21,7 +21,7 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 - Direcione vagas ao LinkedIn ou currículo e projetos a [WhatsApp](https://wa.me/5511959007251). Nunca invente dados, resultados, clientes ou links. Empregadores e histórico profissional ficam exclusivamente no PDF. Cidade apenas em Sobre.
 - Mostre projetos com telas reais e situação correta. Mantenha o Dashboard Analytics em construção até haver entrega verificável. Evite certificados duplicados e imagens com CPF. Não inclua documentos pessoais em commits de diretrizes.
 - Tema inicial escuro, alternativa clara. Use marinho, gelo, azul elétrico e ciano. Mantenha as cores originais em fotos, telas de projetos e certificados. A paleta se aplica apenas à interface. Reserve dourado para o raio da marca. Exclua verde, laranja, violeta e magenta. Reserve o rosa para as bochechas de Mochi. Preserve a legibilidade em ambos os temas.
-- Na abertura, mantenha Mochi sentado na borda superior do notebook, sincronize os textos aos feixes azuis e limite a neve branca e azul-gelo à cena. Mantenha o conteúdo acessível se a animação falhar ou estiver reduzida.
+- Na abertura, mantenha Mochi dentro da barra da tela do notebook em uma cena 3D pré-renderizada, sincronize os textos aos feixes azuis e limite a neve branca e azul-gelo à cena. Mantenha o conteúdo acessível se a animação falhar ou estiver reduzida.
 - Mantenha dados editáveis separados da apresentação. Preserve caminhos relativos para GitHub Pages. Não introduza rastreadores, bibliotecas ou serviços sem necessidade demonstrada.
 
 ## Implementação e revisão
@@ -42,5 +42,12 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 - Em Sobre, use o retrato com enquadramento responsivo. Em Projetos, mostre um trabalho por vez, com captura real, estado, setas, teclado e gesto lateral. Diferencie projetos em desenvolvimento e não simule interfaces indisponíveis.
 - Use o [Reel de referência](https://www.instagram.com/reel/DgOMVyzN6uZ/) apenas para avaliar qualidade, ritmo e continuidade. Não copie código ou conteúdo.
 
-- Exiba os nove certificados selecionados sem duplicatas. Cite o curso do Sebrae apenas em texto. Não publique o documento que contém parte do CPF.
-- Ao alterar arquivos do aplicativo, atualize a versão do cache em `sw.js`. Valide o escopo relativo e teste o recarregamento offline.
+- Exiba os nove certificados selecionados sem duplicatas. Inclua um décimo cartão autoral do Sebrae com curso e carga horária. Não publique o documento que contém parte do CPF.
+
+## Revisão de produção
+
+- Entregue um site estático sem manifesto de instalação, service worker ou botão de instalação. Teste a versão hospedada por HTTPS.
+- Não versione segredos. Se houver exposição, revogue e rotacione a credencial, investigue o uso e remova a origem do vazamento. Use HTTPS, rel="noopener" em links externos, textContent para texto dinâmico e validação de destinos. Revise a política de segurança de conteúdo ao mudar os scripts.
+- Descreva o tratamento real de dados. Sem rastreadores, dispense o banner. Se houver análise de uso no futuro, condicione o carregamento ao consentimento prévio, permita recusar e revogar e atualize a política.
+- Confira title, descrição, Open Graph, imagem, favicon e Person. Com o endereço de produção confirmado, alinhe canonical, og:url, og:image e sitemap.xml com o domínio definitivo. Não publique métricas sem medição.
+- Carregue apenas o clipe do formato atual. Preserve os quadros estáticos para movimento reduzido e falha de mídia. Confira imagens leves, carregamento tardio depois da abertura, teclado, zoom, contraste e todos os controles em múltiplas larguras.

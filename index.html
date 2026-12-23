@@ -11,6 +11,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8ElyvxMntJ83dgLy8Rcbpb/zFA9fQ3Dv5Vt25loUZo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#050b18" />
     <title>
@@ -21,16 +23,18 @@
       name="description"
       content="Felipe Barbosa Franceliano, analista de dados e desenvolvedor de produtos digitais. Veja o Checklist CCXP, o Zipy e o site da MaraMária."
     />
-    <meta property="og:title" content="Felipe Barbosa Franceliano" />
+    <meta property="og:title" content="Felipe Barbosa Franceliano | Dados e produtos digitais">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta
       property="og:description"
-      content="Analista de dados e desenvolvedor de produtos digitais."
+      content="Conheça meus projetos de dados, sites, páginas e portfólios para negócios."
     />
     <meta property="og:image" content="https://feb4rbosa.github.io/portfolio/assets/compartilhar.jpg">
     <meta property="og:image:alt" content="Felipe Barbosa Franceliano, análise de dados e desenvolvimento de produtos digitais">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="apple-touch-icon" href="./assets/icon-192.png">
     <meta property="og:type" content="website" />
     <link
       rel="icon"
@@ -40,161 +44,6 @@
 
     <style>
       .scene {
-        width: 100%;
-        height: min(67vw, 690px);
-        max-height: calc(100svh - 140px);
-        min-height: 490px;
-        position: relative;
-        isolation: isolate;
-        z-index: 2;
-        perspective: 1400px;
-        pointer-events: none;
-        margin-left: 1%;
-
-      }
-      .halo {
-        position: absolute;
-        inset: 4% -18% 0 -11%;
-        background: radial-gradient(
-          ellipse at 56% 50%,
-          #167bff4a 0,
-          #216be725 34%,
-          transparent 67%
-        );
-        filter: blur(30px);
-        opacity: 0.82;
-        z-index: -1;
-        transition: opacity 0.3s;
-      }
-      .floor {
-        position: absolute;
-        width: 120%;
-        height: 29%;
-        bottom: 4%;
-        left: -10%;
-        background: radial-gradient(ellipse, #356eff37 0%, transparent 65%);
-        transform: scaleY(0.34);
-        filter: blur(13px);
-      }
-      .laptop {
-        position: absolute;
-        left: 1%;
-        right: 1%;
-        height: 65%;
-        top: 14%;
-        transform-style: preserve-3d;
-        transform: rotateY(-7deg) rotateX(1deg);
-        filter: drop-shadow(0 30px 25px #010611a0);
-      }
-      .lid {
-        position: absolute;
-        width: 91%;
-        height: 83%;
-        left: 4.5%;
-        top: 1%;
-        padding: 8px;
-        border-radius: 16px 16px 9px 9px;
-        background: linear-gradient(
-          130deg,
-          #697b8c,
-          #263542 21%,
-          #111d2a 46%,
-          #5a7187 69%,
-          #172834
-        );
-        transform-style: preserve-3d;
-        transform-origin: bottom center;
-        box-shadow:
-          0 2px 0 #9eb3c33a inset,
-          0 -2px 0 #080e19 inset,
-          0 0 25px #0a50bd63;
-        z-index: 2;
-      }
-      .screen {
-        height: 100%;
-        width: 100%;
-        border-radius: 10px 10px 4px 4px;
-        padding: 12px 7px 13px;
-        background: #080c13;
-        position: relative;
-        overflow: hidden;
-        box-shadow: inset 0 0 0 1px #94acc72c;
-      }
-      .screen-camera {
-        position: absolute;
-        top: 4.5px;
-        left: 50%;
-        width: 4px;
-        height: 4px;
-        background: #4a6b93;
-        border-radius: 50%;
-        box-shadow: 0 0 3px #88a5ff;
-      }
-      .screen-core {
-        position: relative;
-        overflow: hidden;
-        border-radius: 4px 4px 0 0;
-        width: 100%;
-        height: 100%;
-        background: radial-gradient(
-          ellipse at 65% 49%,
-          #1b8cfc99,
-          #0b3166 32%,
-          #06162d 60%,
-          #07111d 95%
-        );
-        box-shadow: 0 0 35px #338dff5c inset;
-      }
-      .screen-light {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          ellipse at 63% 50%,
-          #c3eeff9c 0,
-          #288cff65 20%,
-          transparent 61%
-        );
-        mix-blend-mode: screen;
-      }
-      .screen-bottom {
-        position: absolute;
-        width: 20%;
-        height: 2px;
-        background: #27333e;
-        bottom: 5px;
-        left: 40%;
-        border-radius: 5px;
-      }
-      /* Keep the closed pose while the browser paints the first frame. */
-      .experience.preparing * {
-        animation-play-state: paused !important;
-      }
-
-      #electric {
-        position: absolute;
-        inset: -10% -10%;
-        width: 120%;
-        height: 120%;
-        pointer-events: none;
-        z-index: 4;
-      }
-
-      [data-theme="light"] .light-field {
-        mix-blend-mode: normal;
-        opacity: 0.65;
-      }
-      [data-theme="light"] .laptop {
-        filter: drop-shadow(0 24px 24px #375e8b55);
-      }
-      [data-theme="light"] .halo {
-        background: radial-gradient(
-          ellipse at 56% 50%,
-          #63afff75,
-          transparent 70%
-        );
-      }
-
-      .scene {
         height: auto;
         aspect-ratio: 1.06;
         max-height: none;
@@ -203,37 +52,6 @@
         max-width: 80svh;
         margin: 0;
       }
-      .laptop {
-        transform: perspective(1500px) rotateY(-3deg);
-        filter: drop-shadow(0 25px 21px #000a);
-      }
-      .lid {
-        border: 1px solid #9bcbff80;
-        padding: 5px;
-        background: linear-gradient(
-          120deg,
-          #87aac8,
-          #192536 24%,
-          #111722 60%,
-          #526883
-        );
-      }
-      .screen-core {
-        background: radial-gradient(
-          ellipse at 63% 52%,
-          #9ddfff,
-          #1379ed 9%,
-          #083574 32%,
-          #041125 70%,
-          #020914
-        );
-      }
-      .screen-light {
-        background:
-          radial-gradient(ellipse 75% 3% at 63% 52%, #e6fcff, transparent),
-          radial-gradient(ellipse at 63% 52%, #beefff9a, transparent 41%);
-      }
-
       @media (max-width: 850px) {
         .scene {
           max-width: 30rem;
@@ -300,9 +118,6 @@
         #snow {
           display: none;
         }
-      }
-      .halo {
-        transition: translate 320ms ease-out;
       }
       #traces {
         transition: transform 360ms cubic-bezier(.22,.61,.36,1);
@@ -835,65 +650,6 @@
       html[data-theme="light"] .ambient:after {
         opacity: 0.38;
       }
-    </style>
-    <style>
-      #deck {
-        position: absolute;
-        left: -1%;
-        width: 102%;
-        height: 19%;
-        top: 82%;
-        z-index: 3;
-      }
-      #volume {
-        position: absolute;
-        width: 146%;
-        height: 126%;
-        left: -17%;
-        top: -17%;
-        opacity: 0.73;
-        z-index: 3;
-      }
-      .laptop,
-      [data-theme="light"] .laptop,
-
-      .halo, .floor {
-        filter: none;
-      }
-      .laptop {
-        transform: none;
-        perspective: 1250px;
-      }
-      .halo {
-        background: radial-gradient(ellipse, #166cff45, transparent 66%);
-      }
-      .lid {
-        padding: 3px;
-        border-radius: 2.5% 2.5% 1% 1%;
-      }
-      .screen {
-        padding: 2.1% 1.2% 2.3%;
-      }
-      .screen-light {
-        mix-blend-mode: normal;
-      }
-      .screen-core {
-        box-shadow: inset 0 0 26px #1360bf55;
-      }
-
-      @keyframes projection {
-        from {
-          opacity: 0;
-          transform: translate(var(--from-x), var(--from-y)) scale(0.025);
-        }
-        28% {
-          opacity: 0.88;
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
       #snow {
         overflow: hidden;
       }
@@ -917,17 +673,6 @@
         z-index: -2;
         opacity: 0.036;
       }
-      @media (prefers-reduced-motion: reduce) {
-        #volume {
-          opacity: 0.68;
-        }
-      }
-      #volume,
-      #electric {
-        pointer-events: none;
-        contain: strict;
-      }
-
       @media (max-width: 850px) {
         .experience #traces {
           height: 52%;
@@ -1154,7 +899,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </button>
           </div>
         </header>
-        <canvas id="beams" aria-hidden="true"></canvas>
         <div class="hero">
           <div class="hero-copy">
             <h1 class="launch name">
@@ -1260,7 +1004,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   /></svg
               ></a>
               <a href="mailto:felipefranceliano@gmail.com" aria-label="E-mail"
-                ><svg
+                 rel="noopener noreferrer"><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1276,28 +1020,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div
             class="scene"
             id="scene"
-            aria-label="Notebook iluminado com Mochi sentado na borda superior"
+            aria-label="Notebook iluminado com Mochi na barra da tela"
             role="group"
           >
-            <div class="halo" aria-hidden="true"></div>
-            <div class="floor" aria-hidden="true"></div>
-            <div class="laptop" aria-hidden="true">
-              <div class="lid">
-                <div class="screen">
-                  <span class="screen-camera"></span>
-                  <div class="screen-core">
-                    <div class="screen-light"></div>
 
-                  </div>
-                  <div class="screen-bottom"></div>
-                </div>
-              </div>
-              <canvas id="deck"></canvas><div class="shell"></div>
-            </div>
-            <canvas id="volume" aria-hidden="true"></canvas>
-            <canvas id="electric" aria-hidden="true"></canvas>
+            <div class="film">
+              <picture>
+                <source media="(max-width: 850px)" srcset="assets/frame1.webp">
+                <img src="assets/frame0.webp" alt="" fetchpriority="high">
+              </picture>
+              <video muted playsinline aria-hidden="true" disablepictureinpicture></video>
+              <span class="screen-core"></span>
 <button id="activate" aria-label="Brincar com Mochi" type="button">
- <svg viewBox="0 0 180 128" aria-hidden="true">
+ <svg viewBox="-6 -8 192 120" aria-hidden="true">
   <defs>
    <radialGradient id="cotton" cx=".36" cy=".2" r=".89"><stop stop-color="#fff"/><stop offset=".6" stop-color="#ecf3ff"/><stop offset=".88" stop-color="#b8d0f3"/><stop offset="1" stop-color="#6584b7"/></radialGradient>
    <linearGradient id="cream" x2=".2" y2="1"><stop stop-color="#fffefb"/><stop offset=".85" stop-color="#f1f0f2"/><stop offset="1" stop-color="#e4deea"/></linearGradient>
@@ -1305,11 +1040,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <radialGradient id="cheek"><stop stop-color="#ff98ac"/><stop offset="1" stop-color="#ffb8c3" stop-opacity="0"/></radialGradient>
    <g id="eye"><ellipse rx="6.1" ry="8.7" fill="#111423"/><circle cx="-1.5" cy="-3.7" r="1.75" fill="#fff"/><ellipse cx="1" cy="5" rx="2" ry=".95" fill="#698ab7"/></g>
   </defs>
-  <ellipse cx="90" cy="106" rx="47" ry="5" fill="#020d29" opacity=".56"/>
   <g class="hop">
-   <path d="M53 77Q44 109 74 109H108Q137 108 128 77Z" fill="url(#cotton)"/>
-   <ellipse class="boot boot-l" cx="66" cy="109" rx="11" ry="14" fill="url(#cotton)"/>
-   <ellipse class="boot boot-r" cx="114" cy="109" rx="11" ry="14" fill="url(#cotton)"/>
    <g class="sway">
     <g class="hood">
      <path d="M25 55C24 15 44 6 87 5S153 12 155 51C157 92 140 101 91 101S26 94 25 55Z" fill="url(#cotton)" stroke="#dfedff" stroke-width="1.4"/>
@@ -1327,6 +1058,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </svg>
 </button>
 
+            </div>
+
           </div>
         </div>
       </div>
@@ -1340,7 +1073,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>Sou o Felipe e estou em busca de uma vaga de analista de dados júnior. Também faço sites para negócios locais.</p>
       <p>Uso SQL e Python para organizar e analisar dados. No Excel e no Power BI, monto relatórios para comparar os números e acompanhar o que mudou de um período para outro.</p>
       <p>Em JavaScript, criei o Checklist CCXP para reunir o mapa e a lista de atrações no mesmo lugar.</p>
-      <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano" rel="noopener noreferrer">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
@@ -1359,21 +1092,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/ccxp.webp" alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa"></div>
         <div class="caption"><p class="status">Publicado</p><h3>Checklist CCXP</h3>
           <p>Você escolhe o dia do evento, monta seu roteiro e consulta o mapa oficial e os pontos de distribuição de brindes. Dá para instalar o checklist no celular.</p>
-          <a class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/">Abrir o checklist <span aria-hidden="true">↗</span></a>
+          <a class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/" rel="noopener noreferrer">Abrir o checklist <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/zipy.webp" alt="Tela do Zipy com seleção de formatos e área para soltar arquivos"></div>
         <div class="caption"><p class="status">Em desenvolvimento</p><h3>Zipy</h3>
           <p>Arraste um documento para o Zipy e escolha o formato de saída. Estou desenvolvendo conversões entre PDF, Word, Excel e CSV.</p>
-          <a class="editor-link" href="https://zipyapp.lovable.app/">Conhecer o Zipy <span aria-hidden="true">↗</span></a>
+          <a class="editor-link" href="https://zipyapp.lovable.app/" rel="noopener noreferrer">Conhecer o Zipy <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
         <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/maramaria.webp" alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento"></div>
         <div class="caption"><p class="status">Publicado</p><h3>MaraMária</h3>
           <p>Fiz o site da MaraMária para que as pessoas possam conhecer cada tipo de massagem e marcar um horário direto pelo WhatsApp.</p>
-          <a class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta">Visitar o site <span aria-hidden="true">↗</span></a>
+          <a class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta" rel="noopener noreferrer">Visitar o site <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
@@ -1383,7 +1116,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </article>
     </div>
-    <a class="editor-link inquiry" href="https://wa.me/5511959007251">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+    <a class="editor-link inquiry" href="https://wa.me/5511959007251" rel="noopener noreferrer">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <section class="chapter training" id="certificados" aria-labelledby="training-heading" tabindex="-1">
@@ -1404,22 +1137,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a href="assets/cursos/github.webp" data-provider="DataCamp" data-course="GitHub Foundations"><img src="assets/cursos/github.webp" alt="GitHub Foundations, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
 <a href="assets/cursos/git.webp" data-provider="DataCamp" data-course="Intermediate Git"><img src="assets/cursos/git.webp" alt="Intermediate Git, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
 <a href="assets/cursos/ia.webp" data-provider="Hashtag" data-course="Imersão Agentes IA"><img src="assets/cursos/ia.webp" alt="Imersão Agentes IA, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a>
-<a href="assets/cursos/claude.webp" data-provider="Hashtag" data-course="Intensivão de Claude"><img src="assets/cursos/claude.webp" alt="Intensivão de Claude, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a></div>
+<a href="assets/cursos/claude.webp" data-provider="Hashtag" data-course="Intensivão de Claude"><img src="assets/cursos/claude.webp" alt="Intensivão de Claude, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="assets/cursos/sebrae.svg" data-provider="Sebrae · 3 horas" data-course="Qualidade no Atendimento ao Cliente"><img src="assets/cursos/sebrae.svg" alt="Qualidade no Atendimento ao Cliente, Sebrae, 3 horas" width="1280" height="960" loading="lazy" decoding="async"></a></div>
   <div class="legend" hidden>
    <div aria-live="polite"><strong></strong><span></span></div>
    <button class="editor-link" id="zoom">Ampliar <span aria-hidden="true">⤢</span></button>
   </div>
-  <p class="extra">Também concluí Qualidade no Atendimento ao Cliente pelo Sebrae (3 horas).</p>
  </div>
 </section>
 <section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
  <div class="archive">
   <h2 id="reach-heading"><span>Contato</span></h2>
   <div class="channels">
-   <div><p>Vagas em análise de dados</p><a class="editor-link" href="https://www.linkedin.com/in/felipe-barbosa-franceliano/">Falar pelo LinkedIn ↗</a></div>
-   <div><p>Sites, relatórios e painéis</p><a class="editor-link" href="https://wa.me/5511959007251">Chamar no WhatsApp ↗</a></div>
+   <div><p>Vagas em análise de dados</p><a class="editor-link" href="https://www.linkedin.com/in/felipe-barbosa-franceliano/" rel="noopener noreferrer">Falar pelo LinkedIn ↗</a></div>
+   <div><p>Sites, páginas e portfólios</p><a class="editor-link" href="https://wa.me/5511959007251" rel="noopener noreferrer">Chamar no WhatsApp ↗</a></div>
   </div>
-  <a class="editor-link email" href="mailto:felipefranceliano@gmail.com">felipefranceliano@gmail.com</a>
+  <a class="editor-link email" href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>
  </div>
 </section>
 </main>
@@ -1430,598 +1163,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </dialog>
     <footer class="bottom-line">
       <details><summary>Privacidade e termos de uso</summary>
- <p>Este portfólio não usa cookies de publicidade, ferramentas de análise nem formulários. Quando você acessa a versão instalada ou hospedada, o navegador pode guardar os arquivos do site para leitura offline. Para removê-los, limpe os dados deste site no navegador.</p>
+ <p>Este portfólio não define cookies, não usa ferramentas de análise e não tem formulário de contato. O tema e as animações voltam ao padrão quando você recarrega a página.</p>
  <p>O serviço de hospedagem pode registrar dados técnicos de acesso. Sites externos, como LinkedIn e WhatsApp, têm suas próprias políticas. Se você me enviar uma mensagem, usarei os dados enviados para responder ao seu contato.</p>
- <p>Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para <a href="mailto:felipefranceliano@gmail.com">felipefranceliano@gmail.com</a>.</p>
+ <p>Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para <a href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>.</p>
  </details>
  <span class="copyright"
         >© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados.</span
       >
     </footer>
-    <script>
-      // A geometria é rasterizada uma vez por tamanho. Só a dobradiça se move.
-      function paintHardware() {
-        const { ctx: c, w, h } = canvasFit(document.querySelector("#deck"), 2);
-        c.scale(w / 1200, h / 180);
-        function metal(x, y, endX, endY, ...colors) {
-          const g = c.createLinearGradient(x, y, endX, endY);
-          colors.forEach((color, i) =>
-            g.addColorStop(i / (colors.length - 1), color),
-          );
-          return g;
-        }
-        function shape(points, fill, stroke) {
-          c.beginPath();
-          points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-          c.closePath();
-          c.fillStyle = fill;
-          c.fill();
-          if (stroke) {
-            c.strokeStyle = stroke;
-            c.stroke();
-          }
-        }
-        c.beginPath();
-        c.moveTo(3, 137);
-        c.lineTo(1197, 137);
-        c.quadraticCurveTo(1196, 164, 1150, 166);
-        c.lineTo(50, 166);
-        c.quadraticCurveTo(3, 164, 3, 137);
-        c.fillStyle = metal(
-          0,
-          137,
-          0,
-          166,
-          "#c3d4e8",
-          "#718297",
-          "#354254",
-          "#111b2a",
-          "#060a10",
-        );
-        c.fill();
-        shape(
-          [
-            [61, 6],
-            [1139, 6],
-            [1197, 137],
-            [3, 137],
-          ],
-          metal(
-            0,
-            0,
-            1200,
-            0,
-            "#b1c4d8",
-            "#52687a",
-            "#26364c",
-            "#435973",
-            "#223349",
-            "#7288a0",
-            "#c7defa",
-          ),
-          "#a8c9ee",
-        );
-        shape(
-          [
-            [75, 6],
-            [1125, 6],
-            [1128, 15],
-            [72, 15],
-          ],
-          "#080f18",
-        );
-        shape(
-          [
-            [151, 18],
-            [1049, 18],
-            [1080, 93],
-            [120, 93],
-          ],
-          "#09121e",
-          "#74869c",
-        );
-        const keys = metal(0, 18, 0, 93, "#1c344e", "#0d1b2a", "#22364c");
-        for (let row = 0; row < 6; row++) {
-          const y = 19 + row * 12.4,
-            margin = 154 - row * 5;
-          const unit = (1200 - 2 * margin) / 15;
-          let col = 0;
-          while (col < 15) {
-            const span = row === 5 && col === 4 ? 6 : 1;
-            const x = margin + col * unit,
-              r = x + unit * span - 4;
-            shape(
-              [
-                [x, y],
-                [r, y],
-                [r + 1, y + 9],
-                [x - 1, y + 9],
-              ],
-              keys,
-              "#577b9c",
-            );
-            if (span === 1) {
-              c.fillStyle = "#a8d6ff";
-              c.fillRect(x + unit * 0.4, y + 4, 6, 0.85);
-            }
-            col += span;
-          }
-        }
-        shape(
-          [
-            [458, 96],
-            [742, 96],
-            [747, 132],
-            [453, 132],
-          ],
-          "#41556a",
-          "#172535",
-        );
-        shape(
-          [
-            [490, 137],
-            [710, 137],
-            [701, 144],
-            [499, 144],
-          ],
-          "#202c3a",
-        );
-        for (const left of [76, 1080])
-          for (let i = 0; i < 8; i++)
-            for (let j = 0; j < 15; j++) {
-              c.fillStyle = "#112235";
-              c.fillRect(
-                left + i * 5 + (left < 100 ? -1 : 1) * j * 1.6,
-                20 + j * 4.5,
-                2,
-                2,
-              );
-            }
-      }
-      function paintLight() {
-        const {
-          w,
-          h,
-          ctx: c,
-        } = canvasFit(document.querySelector("#volume"), 1);
-        c.translate(w * 0.54, h * 0.46);
-        c.globalCompositeOperation = "lighter";
-        const radius = w * 0.59;
-        for (let i = 0; i < 115; i++) {
-          c.save();
-          const angle =
-            [-2.99, -2.62, 2.82, -1.13, -0.65, -0.29, 0.15, 0.53][i % 8] +
-            (rand(i) - 0.5) * 0.21;
-          c.rotate(angle);
-          const length = radius * (0.46 + rand(i + 16) * 0.43),
-            half = length * (0.003 + rand(i + 99) * 0.098);
-          const beam = c.createLinearGradient(0, 0, length, 0);
-          beam.addColorStop(0, "rgba(151,223,255,.16)");
-          beam.addColorStop(0.26, "rgba(34,144,255,.065)");
-          beam.addColorStop(1, "rgba(0,76,255,0)");
-          c.fillStyle = beam;
-          c.beginPath();
-          c.moveTo(0, -1);
-          c.lineTo(length, -half);
-          c.lineTo(length, half);
-          c.lineTo(0, 1);
-          c.fill();
-          c.restore();
-        }
-      }
-      function projectText() {
-        const source=document.querySelector(".screen-core").getBoundingClientRect();
-        const layer=document.querySelector("#beams");
-        const surface=layer.getBoundingClientRect();
-        const x=source.left+source.width*.63-surface.left;
-        const y=source.top+source.height*.52-surface.top;
-        const targets=Array.from(hero.querySelectorAll(".launch"),node=>[node,node.getBoundingClientRect()]);
-        const {ctx,w,h}=canvasFit(layer,Math.min(1.5,devicePixelRatio));
-        ctx.translate(x,y);
-        ctx.globalCompositeOperation="lighter";
-        layer.style.transformOrigin=x+"px "+y+"px";
-        for(const [i,[node,rect]] of targets.entries()){
-          const dx=rect.left+rect.width*.5-surface.left-x;
-          const dy=rect.top+rect.height*.5-surface.top-y;
-          node.style.setProperty("--from-x",-dx+"px");
-          node.style.setProperty("--from-y",-dy+"px");
-          // On stacked layouts the lowest block travels first so paths stay clear.
-          const stacked = Math.abs(dy) > Math.abs(dx);
-          const order = stacked ? targets.length - 1 - i : i;
-          node.style.setProperty("--delay", 1.62 + order * .24 + "s");
-          const angle=Math.atan2(dy,dx);
-          const reach=Math.hypot(dx,dy);
-          // A broad shaft and a fine luminous core share the label's trajectory.
-          for(let k=0;k<26;k++){
-            const spread = (rand(i * 70 + k) - .5) * (stacked ? .95 : .16);
-            ctx.save();
-            ctx.rotate(angle+(k?spread:0));
-            const length=reach*(1.12+rand(k+23)*.42);
-            const half=k?length*(.002+.032*rand(k)):1.1;
-            const g=ctx.createLinearGradient(0,0,length,0);
-            g.addColorStop(0,k?"#cbfaff24":"#ffffff");
-            g.addColorStop(.37,k?"#339aff1a":"#91eeffef");
-            g.addColorStop(.78,k?"#146cff08":"#218cff68");
-            g.addColorStop(1,"#135dff00");
-            ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-1);
-            ctx.lineTo(length,-half);ctx.lineTo(length,half);ctx.lineTo(0,1);
-            ctx.fill();ctx.restore();
-          }
-        }
-      }
-    </script>
-    <script>
-      "use strict";
-      function createStudio(root) {
-        const grain = root.querySelector("#grain");
-        const ctx = grain.getContext("2d");
-        const noise = ctx.createImageData(grain.width, grain.height);
-        for (let i = 0; i < noise.data.length; i += 4) {
-          const level = Math.random() * 255;
-          noise.data.set([level, level, level, 255], i);
-        }
-        ctx.putImageData(noise, 0, 0);
-        root.querySelector(".texture").style.backgroundImage =
-          "url(" + grain.toDataURL() + ")";
-        const svg = root.querySelector("#traces");
-        const halo = root.querySelector(".halo");
-        const lines = Array.from({ length: 9 }, (_, i) => {
-          const path = document.createElementNS(svg.namespaceURI, "path");
-          path.setAttribute("vector-effect", "non-scaling-stroke");
-          path.setAttribute("opacity", i === 3 ? ".65" : ".24");
-          svg.append(path);
-          return path;
-        });
-        // Move the rasterized curves together instead of repainting the SVG.
-        lines.forEach((path, i) => {
-          const offset = i * 8;
-          path.setAttribute("d",
-            `M -30 ${474 + offset} C 410 ${690 - offset}, 580 ${250 + offset}, 1050 ${70 + offset * 1.65}`);
-        });
-        function aim(x, y) {
-          svg.style.transform = `translate3d(${x * 24}px, ${y * 19}px, 0) skewY(${y * 1.3}deg)`;
-          halo.style.translate = `${x * 13.2}px ${y * 7.92}px`;
-        }
-        return { aim };
-      }
-    </script>
-    <script>
-      "use strict";
-      const studio = createStudio(document.body);
-      const hero = document.querySelector(".experience");
-      const scene = document.getElementById("scene");
-
-      const themeButton = document.getElementById("theme");
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-      function toggleTheme() {
-        const light = document.documentElement.dataset.theme === "dark";
-        document.documentElement.dataset.theme = light ? "light" : "dark";
-        themeButton.setAttribute(
-          "aria-label",
-          light ? "Ativar tema escuro" : "Ativar tema claro",
-        );
-        document.querySelector('meta[name="theme-color"]').content = light
-          ? "#e5effa"
-          : "#050b18";
-      }
-      themeButton.onclick = () => {
-        if (!document.startViewTransition || stopped()) return toggleTheme();
-        document.startViewTransition(toggleTheme);
-      };
-      const words = ["dados", "BI", "sites", "produtos digitais"];
-      let wi = 0;
-      const word = document.getElementById("word");
-      const motion = document.getElementById("motion");
-      const replayButton = document.getElementById("replay");
-
-      let paused = false,
-        frame = 0,
-        pointer,
-        flashTimer,
-        wordTimer,
-        reaction;
-      const stopped = () => reduced.matches || paused;
-
-      function track(event) {
-        if (stopped() || scrollY > hero.offsetHeight) return;
-        pointer = [event.clientX, event.clientY];
-        wake();
-      }
-      const mochi = document.getElementById("activate");
-      const wave = mochi.querySelector(".wave");
-      function look([x,y]) {
-        const box=mochi.getBoundingClientRect();
-        const dx=Math.tanh((x-box.left-box.width*.5)/(box.width*1.1));
-        const dy=Math.tanh((y-box.top-box.height*.45)/(box.height*1.25));
-        studio.aim(dx,dy);
-        mochi.style.setProperty("--gaze-x",dx*9+"px");
-        mochi.style.setProperty("--gaze-y",dy*5+"px");
-        mochi.style.setProperty("--lean",dx*6+"deg");
-      }
-      window.addEventListener("pointermove",track,{passive:true});
-      window.addEventListener("pointerdown",track,{passive:true});
-      let resetLook, resetScroll;
-      function relax(){
-        mochi.style.removeProperty("--gaze-x");
-        mochi.style.removeProperty("--gaze-y");
-        mochi.style.removeProperty("--lean");
-        studio.aim(0,0);
-      }
-      document.documentElement.addEventListener("pointerleave",relax);
-      window.addEventListener("pointerup",e=>{
-        if(e.pointerType==="mouse")return;
-        clearTimeout(resetLook);
-        resetLook=setTimeout(relax,1200);
-      });
-      let previousY=scrollY;
-      addEventListener("scroll",()=>{
-        const delta=scrollY-previousY;
-        previousY=scrollY;
-        if(stopped() || scrollY>innerHeight)return;
-        mochi.style.setProperty("--nod",Math.max(-12,Math.min(12,delta*.8))+"deg");
-        clearTimeout(resetScroll);
-        resetScroll=setTimeout(()=>mochi.style.removeProperty("--nod"),180);
-      },{passive:true});
-      let greeting;
-      mochi.onclick=()=>{
-        if(stopped())return;
-        reaction?.cancel();
-        greeting?.cancel();
-        reaction=mochi.querySelector(".hop").animate([
-          {transform:"scale(1)"},{transform:"scale(1.09,.83)",offset:.14},
-          {transform:"translateY(-24px) scale(.96,1.04) rotate(-6deg)",offset:.41},
-          {transform:"translateY(-20px) rotate(4deg)",offset:.54},
-          {transform:"scale(1.08,.88)",offset:.77},{transform:"scale(1)"}
-        ],{duration:710,easing:"ease-in-out"});
-        greeting=wave.animate([0,-42,23,-36,17,0].map(angle=>({transform:"rotate("+angle+"deg)"})),{duration:940});
-        pulse=performance.now();
-        wake();
-      };
-
-      function canvasFit(c, scale = Math.min(devicePixelRatio || 1, 1.6)) {
-        const rect = { width: c.clientWidth, height: c.clientHeight };
-        c.width = Math.round(rect.width * scale);
-        c.height = Math.round(rect.height * scale);
-        const ctx = c.getContext("2d");
-        ctx.setTransform(scale, 0, 0, scale, 0, 0);
-        return { ctx, w: rect.width, h: rect.height };
-      }
-
-      let electric, previousSize;
-      let start = 0,
-        pulse = -1000,
-        lastFrame = 0;
-      function resize() {
-        const size = [scene.clientWidth, scene.clientHeight, devicePixelRatio].join("/");
-        if (size === previousSize) return;
-        previousSize = size;
-        paintHardware();
-        paintLight();
-        electric = canvasFit(document.getElementById("electric"));
-
-      }
-      function snowfield() {
-        const layer = document.getElementById("snow");
-        for (let i = 0; i < 20; i++) {
-          const flake = document.createElement("span");
-          flake.textContent = ["❄", "❅", "❆"][i % 3];
-          flake.style.cssText =
-            "left:" +
-            rand(i) * 100 +
-            "%;font-size:" +
-            (8 + rand(i + 4) * 10) +
-            "px;animation-duration:" +
-            (16 + rand(i + 6) * 23) +
-            "s;animation-delay:-" +
-            rand(i + 8) * 39 +
-            "s;opacity:" +
-            (0.64 * (0.28 + rand(i + 2) * 0.64));
-          layer.append(flake);
-        }
-      }
-      snowfield();
-      function rand(i) {
-        const n = Math.sin(i * 127.1 + 31.7) * 43758.5453;
-        return n - Math.floor(n);
-      }
-
-      function crackLightning(ctx, x1, y1, x2, y2, seed, alpha) {
-        const pts = [[x1, y1]];
-        const length = Math.hypot(x2 - x1, y2 - y1);
-        const n = Math.max(4, Math.round(length / 27)),
-          a = Math.atan2(y2 - y1, x2 - x1);
-        for (let i = 1; i < n; i++) {
-          let t = i / n,
-            j =
-              (rand(seed + i * 5) - 0.5) *
-              Math.min(45, length * 0.17) *
-              Math.sin(t * Math.PI);
-          pts.push([
-            x1 + (x2 - x1) * t + Math.sin(a) * j,
-            y1 + (y2 - y1) * t - Math.cos(a) * j,
-          ]);
-        }
-        pts.push([x2, y2]);
-        ctx.beginPath();
-        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-        ctx.strokeStyle = "rgba(29,139,255," + alpha * 0.25 + ")";
-        ctx.lineWidth = 9;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(84,184,255," + alpha * 0.65 + ")";
-        ctx.lineWidth = 3;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(225,249,255," + alpha + ")";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-      function drawElectric(t,elapsed) {
-        const {ctx,w,h}=electric;
-        const time=t-pulse<550?t-pulse:elapsed-1080;
-        const flash=t-pulse<550;
-        const duration=flash?550:2410;
-        const live=(flash||hero.classList.contains("running"))&&time>=0&&time<duration;
-        if(!live&&!electric.dirty)return;
-        ctx.clearRect(0,0,w,h);
-        electric.dirty=live;
-        if(!live)return;
-        const ox=w*.59,oy=h*.435,frame=Math.floor(time/100);
-        const strength=Math.min(1,time/135,(duration-time)/660);
-        for(let i=0;i<9;i++){
-          const theta=(i+.25)*Math.PI*2/9+(rand(i+frame)-.5)*.48;
-          const r=w*(.125+rand(i*12+frame)*.36)*Math.min(1,time/230);
-          const x=ox+Math.cos(theta)*r,y=oy+Math.sin(theta)*r*.86;
-          const alpha=strength*(.36+.61*rand(i*7+frame));
-          crackLightning(ctx,ox,oy,x,y,i*51+frame,alpha);
-          if(i%2===0)crackLightning(ctx,(ox+x)/2,(oy+y)/2,x-r*.19,y+r*.21,frame+i,alpha*.45);
-        }
-        const light=ctx.createRadialGradient(ox,oy,0,ox,oy,w*.27);
-        light.addColorStop(0,"#fff");
-        light.addColorStop(.16,"#6cd5ffc0");
-        light.addColorStop(1,"#126bff00");
-        ctx.globalAlpha=strength;
-        ctx.fillStyle=light;
-        ctx.fillRect(0,0,w,h);
-        ctx.globalAlpha=1;
-      }
-      // Idle animation runs in CSS. JS wakes for input, impact and word changes.
-      function wake() {
-        if (!frame && !stopped() && !document.hidden)
-          frame = requestAnimationFrame(tick);
-      }
-      function scheduleWord(delay) {
-        clearTimeout(wordTimer);
-        wordTimer = setTimeout(() => {
-          if (stopped() || document.hidden) return;
-          wi = (wi + 1) % words.length;
-          word.textContent = words[wi];
-          word.animate?.(
-            [{ opacity: 0, translate: "0 25%" }, { opacity: 1, translate: "0 0" }],
-            { duration: 270 },
-          );
-          scheduleWord(3100);
-        }, delay);
-      }
-      function tick(t) {
-        frame = 0;
-        if (hero.classList.contains("preparing")) return;
-        if (pointer) {
-          look(pointer);
-          pointer = null;
-        }
-
-        lastFrame = t;
-        const elapsed = t - start;
-        drawElectric(t, elapsed);
-        if (hero.classList.contains("running") && elapsed >= 4550) finish();
-        if ((hero.classList.contains("running") && !flashTimer) ||
-            electric.dirty) wake();
-      }
-      function finish() {
-        clearTimeout(flashTimer);
-        hero.classList.remove("preparing", "running");
-
-        if (electric.dirty) electric.ctx.clearRect(0, 0, electric.w, electric.h);
-        electric.dirty = false;
-        pulse = -1000;
-      }
-      function startSequence() {
-        hero.classList.remove("preparing");
-        start = lastFrame = performance.now();
-        scheduleWord(5500);
-
-        hero.classList.add("running");
-        // The hinge and ignition are entirely CSS until ignition.
-        flashTimer = setTimeout(() => {
-          flashTimer = 0;
-          wake();
-        }, 1120);
-      }
-      function replay() {
-        if (stopped()) return;
-        finish();
-        projectText();
-        startSequence();
-      }
-      function syncMotion() {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        pointer = null;
-        clearTimeout(wordTimer);
-        studio.aim(0, 0);
-        reaction?.cancel();
-        greeting?.cancel();
-        relax();
-        finish();
-        hero.classList.toggle("still", stopped());
-        motion.hidden = reduced.matches;
-        replayButton.disabled = mochi.disabled = stopped();
-        motion.title = paused ? "Retomar animações" : "Pausar animações";
-        motion.setAttribute("aria-label", motion.title);
-        motion
-          .querySelector("path")
-          .setAttribute(
-            "d",
-            paused ? "M6 4L20 12L6 20Z" : "M6 5h4v14H6zm8 0h4v14h-4z",
-          );
-        if (!stopped() && !document.hidden) {
-          lastFrame = performance.now();
-          scheduleWord(3100);
-        }
-      }
-      motion.onclick = () => {
-        paused = !paused;
-        syncMotion();
-      };
-      replayButton.onclick = replay;
-      hero.querySelector(".hero-copy").addEventListener("focusin", () => {
-        if (hero.classList.contains("preparing")) scheduleWord(3100);
-        finish();
-      });
-      reduced.addEventListener("change", syncMotion);
-      let resumeOpening = document.hidden;
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) resumeOpening = hero.classList.contains("running");
-        syncMotion();
-        if (!document.hidden && resumeOpening && scrollY < innerHeight/2) replay();
-      });
-      new ResizeObserver(resize).observe(scene);
-      resize();
-      syncMotion();
-      if (!stopped() && !document.hidden) {
-        clearTimeout(wordTimer);
-        projectText();
-        hero.classList.add("preparing", "running");
-        // Wait for the first stable paint, with a bound for slower displays.
-        const deadline = performance.now() + 250;
-        let previous = -Infinity;
-        function prepare(now) {
-          if (!hero.classList.contains("preparing")) return;
-          if(now>=deadline || (now-previous<24 && document.fonts.status==="loaded")) {
-            startSequence();
-            return;
-          }
-          previous = now;
-          requestAnimationFrame(prepare);
-        }
-        requestAnimationFrame(prepare);
-      }
-      document.documentElement.classList.remove("loading-scene");
-
-    </script>
+  <script src="opening.js"></script>
   <script src="scenes.js"></script>
   <script src="certificates.js"></script>
-  <script>
-    if ("serviceWorker" in navigator && location.protocol !== "file:") {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js")
-        .then(() => navigator.serviceWorker.ready)
-        .then(registration => {
-          const urls = [...document.images].filter(img => img.naturalWidth && img.src.endsWith(".webp")).map(img => img.src);
-          registration.active.postMessage({type:"loaded-images", urls});
-        })
-        .catch(error => console.warn("Modo offline indisponível", error)));
-    }
-  </script>
   </body>
 </html>

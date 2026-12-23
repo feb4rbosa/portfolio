@@ -15,11 +15,11 @@
     active = -1,
     frame = 0,
     dirty = true;
-  // The screen light sits at 63% × 52%. Layout offsets ignore the opening hinge.
+  // Anchor the wire at the rendered light, independent of scroll transforms.
   function origin() {
     let node = document.querySelector(".screen-core"),
-      x = node.offsetWidth * 0.63,
-      y = node.offsetHeight * 0.52;
+      x = 0,
+      y = -node.offsetParent.offsetHeight / 2;
     while (node && node !== stage) {
       x += node.offsetLeft + node.clientLeft;
       y += node.offsetTop + node.clientTop;

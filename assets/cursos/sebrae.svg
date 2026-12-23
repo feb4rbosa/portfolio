@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" role="img" aria-labelledby="course">
+ <title id="course">Qualidade no Atendimento ao Cliente, Sebrae, 3 horas</title>
+ <rect width="1280" height="960" fill="#fff"/>
+ <path fill="#204890" d="M0 0h1280v32H0zM0 0h64v960H0z"/>
+ <path stroke="#b6ccdf" stroke-width="2" d="M154 236H1186M154 688H1186"/>
+ <g font-family="Arial,sans-serif" fill="#123362">
+  <text x="154" y="172" fill="#214e9b" font-size="66" font-weight="700">Sebrae</text>
+  <text x="1186" y="169" text-anchor="end" font-size="27" letter-spacing="5">FORMAÇÃO COMPLEMENTAR</text>
+  <g font-size="84" font-weight="700" letter-spacing="-2">
+   <text x="150" y="432">Qualidade no</text>
+   <text x="150" y="532">Atendimento ao Cliente</text>
+  </g>
+  <g font-size="30" fill="#496085"><text x="154" y="778">Carga horária</text><text x="785" y="778">Conclusão</text></g>
+  <g font-size="42"><text x="154" y="841">3 horas</text><text x="785" y="841">19 de janeiro de 2026</text></g>
+ </g>
+</svg>

@@ -83,16 +83,9 @@ main {
   fill: none;
 }
 main:has(.running) .thread {
-  animation: connect 1s var(--ease-scene) 1.65s both;
+  opacity: 0;
 }
-@keyframes connect {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+.thread {transition: opacity .55s var(--ease-scene)}
 .chapter {
   position: relative;
   display: grid;
@@ -504,8 +497,7 @@ main:has(.running) .thread {
   font-size: clamp(1.05rem, 2vw, 1.6rem);
   margin-bottom: 0.4rem;
 }
-.legend div span,
-.extra {
+.legend div span {
   color: var(--muted);
 }
 #zoom {
@@ -515,13 +507,6 @@ main:has(.running) .thread {
   border-bottom: 1px solid var(--light);
   flex: none;
   gap: 0.45rem;
-}
-.training .extra {
-  font-size: 0.95rem;
-  max-width: 1000px;
-  margin: 1.5rem auto 0;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
 }
 #viewer {
   width: min(96vw, 1250px);

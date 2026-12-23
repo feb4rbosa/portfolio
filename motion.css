@@ -1,178 +1,106 @@
-/* Notebook, light and mascot choreography. */
-.running .lid {
-  z-index: 5;
-  animation: hinge 1.44s cubic-bezier(0.32, 0.08, 0.22, 1) both;
+.scene {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
-.running .shell {
+.film {
+  --cx: 72.4%;
+  --cy: 50.37%;
+  --strip: 32%;
+  width: 214%;
+  aspect-ratio: 16/9;
   position: absolute;
-  inset: 82% -1% 1%;
-  z-index: 6;
-  clip-path: polygon(6% 0, 94% 0, 100% 96%, 99% 100%, 1% 100%, 0 96%);
-  background: linear-gradient(156deg, #99afc9, #405468 48%, #1a2b3c 88%);
-  transform-origin: 50% 0;
-  animation: cover 0.64s both;
+  left: -105%;
+  top: 50%;
+  translate: 0 -50%;
 }
-@keyframes cover {
-  0%,
-  48% {
-    transform: scaleY(1);
-  }
-  93% {
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.01);
-    opacity: 0;
-  }
-}
-@keyframes hinge {
-  0%,
-  22% {
-    opacity: 0;
-    transform: rotateX(-90deg);
-  }
-  29% {
-    opacity: 1;
-    transform: rotateX(-84deg);
-  }
-  78% {
-    transform: rotateX(5deg);
-  }
-  100% {
-    transform: rotateX(0);
-  }
-}
-@keyframes ignite {
-  0%,
-  63% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.running .laptop {
-  perspective: 4500px;
-}
-.running .screen-core {
-  animation: ignite 1.38s both;
-}
-.running .screen-light {
-  animation: burst 4.45s both;
-}
-@keyframes burst {
-  0%,
-  21% {
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-    transform: scale(2.4);
-  }
-  47% {
-    opacity: 0.76;
-    transform: scale(1.18);
-  }
-  64% {
-    opacity: 1;
-    transform: scale(1.6);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-#volume {
-  transform-origin: 54% 46%;
-}
-.running #volume {
-  animation: fan 4.45s both;
-}
-@keyframes fan {
-  0%,
-  22% {
-    opacity: 0;
-    transform: scale(0.1);
-  }
-  32% {
-    opacity: 1;
-    transform: scale(1.39);
-  }
-  51% {
-    opacity: 0.87;
-    transform: scale(1.06);
-  }
-  67% {
-    opacity: 1;
-    transform: scale(1.23);
-  }
-  100% {
-    opacity: 0.73;
-    transform: none;
-  }
-}
-#beams {
+.film img,
+.film video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 3;
-  opacity: 0;
-  pointer-events: none;
+  mask-image:
+    linear-gradient(transparent, black 12% 88%, transparent),
+    linear-gradient(90deg, transparent, black 6% 96%, transparent);
+  mask-composite: intersect;
 }
-.running #beams {
-  animation: cast 4.42s both;
+.film video,
+.running .film img,
+.running #activate {
+  visibility: hidden;
 }
-@keyframes cast {
-  0%,
-  23% {
-    opacity: 0;
-    transform: scale(0.04);
-  }
-  37% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  48% {
-    opacity: 0.83;
-    transform: scale(0.98);
-  }
-  59% {
-    opacity: 0.7;
-    transform: scale(1.04);
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: scale(1.12);
-  }
+.running video {
+  visibility: visible;
+}
+.screen-core {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+}
+[data-theme="light"] .running .film video {
+  mask-image: radial-gradient(ellipse 65% 64%, black 65%, transparent);
 }
 .running .launch {
-  animation: projection 1.06s cubic-bezier(0.22, 0.58, 0.19, 1) var(--delay)
-    both;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.running .hero-copy {
+  perspective: 920px;
+}
+.running .name,
+.running .role,
+.running .dynamic {
+  text-shadow: 0 2px 12px #031939;
 }
 #activate {
   position: absolute;
-  z-index: 7;
-  left: 61%;
-  top: 14.75%;
-  width: 23%;
-  aspect-ratio: 180/128;
-  translate: 0 -83%;
-  transform-origin: 50% 83%;
+  left: var(--cx);
+  top: var(--strip);
+  translate: -50% -50%;
+  width: 7%;
+  height: 5.5%;
+  background: none;
   border: none;
-  background: transparent;
   padding: 0;
   pointer-events: auto;
   touch-action: manipulation;
-  border-radius: 40%;
+}
+#activate:before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  height: max(100%, 44px);
 }
 #activate svg {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  overflow: hidden;
   rotate: var(--nod, 0deg);
   transition: rotate 0.24s ease-out;
+}
+@media (max-width: 850px) {
+  .film {
+    width: 116%;
+    aspect-ratio: 1;
+    left: -8%;
+    --cx: 50%;
+    --cy: 45.38%;
+    --strip: 26.9%;
+  }
+  #activate {
+    width: 19%;
+    height: 7%;
+  }
+  .hero {
+    padding-top: 1.5rem;
+  }
+  .film video {
+    height: 160%;
+  }
 }
 #activate .hop,
 #activate .sway {
@@ -201,36 +129,6 @@
 }
 .paw {
   animation: bob 2.7s ease-in-out infinite;
-}
-.boot {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: kick 2s ease-in-out infinite alternate;
-}
-.boot-r {
-  animation-delay: -2s;
-}
-.running #activate {
-  animation: sit 0.94s 1.18s both;
-}
-@keyframes sit {
-  0% {
-    opacity: 0;
-    transform: scale(0.2, 0.05);
-  }
-  31% {
-    opacity: 1;
-    transform: translateY(-10%) scale(0.96, 1.08);
-  }
-  58% {
-    transform: scale(1.07, 0.86);
-  }
-  82% {
-    transform: scale(0.98, 1.04);
-  }
-  100% {
-    transform: none;
-  }
 }
 @keyframes rock {
   0%,
@@ -284,25 +182,17 @@
     transform: translateY(-6px);
   }
 }
-@keyframes kick {
+.arrived #activate .hop {
+  animation: peek 0.55s var(--ease-scene);
+}
+@keyframes peek {
   from {
-    transform: rotate(-13deg);
+    transform: translateY(95%);
+  }
+  66% {
+    transform: translateY(-5%);
   }
   to {
-    transform: rotate(13deg);
-  }
-}
-@media (max-width: 850px) {
-  #activate {
-    width: 24%;
-    left: 60%;
-  }
-  .hero {
-    padding-top: 1.5rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #beams {
-    display: none;
+    transform: translateY(0);
   }
 }
