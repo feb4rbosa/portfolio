@@ -83,28 +83,47 @@ function wake() {
 const stopped = () => reduced.matches || paused;
 
 function track(event) {
-  if (stopped() || scrollY > hero.offsetHeight) return;
+  if (stopped() || (scrollY > hero.offsetHeight && !atContact)) return;
   pointer = [event.clientX, event.clientY];
   wake();
 }
 const mochi = document.getElementById("activate");
-const wave = mochi.querySelector(".wave");
+const goodbye = document.querySelector("#goodbye");
+let atContact = false;
+new IntersectionObserver(([entry]) => {
+  atContact = entry.isIntersecting;
+  goodbye.classList.toggle("visible", atContact);
+}).observe(goodbye);
+const band = document.querySelector("#tools-toggle");
+band.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") band.dataset.hover = "";
+});
+band.addEventListener("pointerleave", () => delete band.dataset.hover);
+band.onclick = () => {
+  const hold = band.getAttribute("aria-pressed") !== "true";
+  band.setAttribute("aria-pressed", String(hold));
+  band.setAttribute(
+    "title",
+    (hold ? "Retomar" : "Pausar") + " faixa de competências",
+  );
+};
 function look([x, y]) {
-  const box = mochi.getBoundingClientRect();
+  const face = atContact ? goodbye : mochi;
+  const box = face.getBoundingClientRect();
   const dx = Math.tanh((x - box.left - box.width * 0.5) / (box.width * 1.1));
   const dy = Math.tanh((y - box.top - box.height * 0.45) / (box.height * 1.25));
-  studio.aim(dx, dy);
-  mochi.style.setProperty("--gaze-x", dx * 9 + "px");
-  mochi.style.setProperty("--gaze-y", dy * 5 + "px");
-  mochi.style.setProperty("--lean", dx * 6 + "deg");
+  if (!atContact) studio.aim(dx, dy);
+  face.style.setProperty("--gaze-x", dx * 21 + "px");
+  face.style.setProperty("--gaze-y", dy * 11 + "px");
 }
 window.addEventListener("pointermove", track, { passive: true });
 window.addEventListener("pointerdown", track, { passive: true });
 let resetLook, resetScroll;
 function relax() {
-  mochi.style.removeProperty("--gaze-x");
-  mochi.style.removeProperty("--gaze-y");
-  mochi.style.removeProperty("--lean");
+  for (const face of [mochi, goodbye]) {
+    face.style.removeProperty("--gaze-x");
+    face.style.removeProperty("--gaze-y");
+  }
   studio.aim(0, 0);
 }
 document.documentElement.addEventListener("pointerleave", relax);
@@ -129,30 +148,22 @@ addEventListener(
   },
   { passive: true },
 );
-let greeting;
-mochi.onclick = () => {
+mochi.onclick = goodbye.onclick = (event) => {
   if (stopped()) return;
   reaction?.cancel();
-  greeting?.cancel();
-  reaction = mochi.querySelector(".hop").animate(
+  reaction = event.currentTarget.querySelector(".hop").animate(
     [
       { transform: "scale(1)" },
       { transform: "scale(1.09,.83)", offset: 0.14 },
       {
-        transform: "translateY(-24px) scale(.96,1.04) rotate(-6deg)",
+        transform: "translateY(-9px) scale(.96,1.04) rotate(-6deg)",
         offset: 0.41,
       },
-      { transform: "translateY(-20px) rotate(4deg)", offset: 0.54 },
+      { transform: "translateY(-6px) rotate(4deg)", offset: 0.54 },
       { transform: "scale(1.08,.88)", offset: 0.77 },
       { transform: "scale(1)" },
     ],
     { duration: 710, easing: "ease-in-out" },
-  );
-  greeting = wave.animate(
-    [0, -42, 23, -36, 17, 0].map((angle) => ({
-      transform: "rotate(" + angle + "deg)",
-    })),
-    { duration: 940 },
   );
 };
 function snowfield() {
@@ -202,12 +213,15 @@ function syncMotion() {
   clearTimeout(wordTimer);
   studio.aim(0, 0);
   reaction?.cancel();
-  greeting?.cancel();
   relax();
   finish();
   hero.classList.toggle("still", stopped());
   motion.hidden = reduced.matches;
-  replayButton.disabled = mochi.disabled = stopped();
+  replayButton.disabled =
+    mochi.disabled =
+    goodbye.disabled =
+    band.disabled =
+      stopped();
   motion.title = paused ? "Retomar animações" : "Pausar animações";
   motion.setAttribute("aria-label", motion.title);
   motion
@@ -251,26 +265,35 @@ function project() {
   const box = film.getBoundingClientRect();
   const mobile = phone.matches;
   const targets = labels.map((node) => node.getBoundingClientRect());
-  const duration = 1360;
+  const duration = 1550;
   return labels.map((node, i) => {
     const b = targets[i];
-    const delay = 2140 + (mobile ? labels.length - 1 - i : i) * 240;
+    const delay = 2980 + (mobile ? labels.length - 1 - i : i) * 230;
     const keyframes = Array.from({ length: 42 }, (_, step) => {
       const p = step / 41;
       const time = delay + p * duration;
-      const u = Math.min(1, Math.max(0, (time - 2020) / 2430));
+      const u = Math.min(1, Math.max(0, (time - 3020) / 2430));
       const pan = u * u * (3 - 2 * u);
       const x = box.left + box.width * (mobile ? 0.5 : 0.5 + 0.224 * pan);
       const y =
         box.top +
         (mobile ? box.width * (0.455 + 0.3 * (1 - pan)) : box.height * 0.506);
-      const depth = (1 - p) ** 2;
-      const dx = (x - b.x - b.width / 2) * depth;
-      const dy = (y - b.y - b.height / 2) * depth;
-      const scale = 1 - 0.945 * depth;
+      // Each plane starts deep in the screen, passes the focal plane and settles.
+      const remaining = (1 - p) ** 3;
+      const overshoot = Math.sin(Math.PI * p) ** 2 * p;
+      const z = -(3400 + i * 260) * remaining + 450 * overshoot;
+      const depth = remaining / (1 - z / 920);
+      const travel = (1 - p) ** 2.4;
+      const drift = Math.sin(p * Math.PI) * travel;
+      const dx =
+        (x - b.x - b.width / 2) * travel + (mobile ? (i - 2) * 24 * drift : 0);
+      const dy =
+        (y - b.y - b.height / 2) * travel +
+        (mobile ? 0 : (i - 2) * box.height * 0.13 * drift);
+      const tilt = 65 * remaining;
       return {
-        opacity: Math.min(1, Math.max(0, (p - 0.075) * 2.4)),
-        transform: `translate3d(${dx}px,${dy}px,0) scale(${scale}) rotateY(${mobile ? 0 : 48 * depth}deg) rotateX(${mobile ? 55 * depth : 0}deg)`,
+        opacity: Math.min(1, p * 3.8),
+        transform: `translate3d(${dx}px,${dy}px,0) perspective(920px) translateZ(${z}px) rotateY(${mobile ? 0 : tilt}deg) rotateX(${mobile ? tilt : 0}deg) scale(${1 - depth})`,
       };
     });
     const flight = node.animate(keyframes, { delay, duration, fill: "both" });
@@ -299,7 +322,7 @@ function replay() {
   if (film.getAttribute("src") !== src) film.src = src;
   else film.currentTime = 0;
   film.muted = true;
-  watchdog = setTimeout(finish, 7200);
+  watchdog = setTimeout(finish, 8500);
   // Allow layout and the first buffered frame to paint before starting playback.
   function prepare() {
     if (id !== run) return;

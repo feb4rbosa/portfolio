@@ -1031,31 +1031,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               </picture>
               <video muted playsinline aria-hidden="true" disablepictureinpicture></video>
               <span class="screen-core"></span>
-<button id="activate" aria-label="Brincar com Mochi" type="button">
- <svg viewBox="-6 -8 192 120" aria-hidden="true">
-  <defs>
-   <radialGradient id="cotton" cx=".36" cy=".2" r=".89"><stop stop-color="#fff"/><stop offset=".6" stop-color="#ecf3ff"/><stop offset=".88" stop-color="#b8d0f3"/><stop offset="1" stop-color="#6584b7"/></radialGradient>
-   <linearGradient id="cream" x2=".2" y2="1"><stop stop-color="#fffefb"/><stop offset=".85" stop-color="#f1f0f2"/><stop offset="1" stop-color="#e4deea"/></linearGradient>
-   <linearGradient id="cuff" x2="0" y2="1"><stop stop-color="#6586b6"/><stop offset=".54" stop-color="#b8cde8"/><stop offset="1" stop-color="#fff"/></linearGradient>
-   <radialGradient id="cheek"><stop stop-color="#ff98ac"/><stop offset="1" stop-color="#ffb8c3" stop-opacity="0"/></radialGradient>
-   <g id="eye"><ellipse rx="6.1" ry="8.7" fill="#111423"/><circle cx="-1.5" cy="-3.7" r="1.75" fill="#fff"/><ellipse cx="1" cy="5" rx="2" ry=".95" fill="#698ab7"/></g>
-  </defs>
-  <g class="hop">
-   <g class="sway">
-    <g class="hood">
-     <path d="M25 55C24 15 44 6 87 5S153 12 155 51C157 92 140 101 91 101S26 94 25 55Z" fill="url(#cotton)" stroke="#dfedff" stroke-width="1.4"/>
-     <rect x="33" y="17" width="114" height="78" rx="32" fill="url(#cuff)"/>
-     <path d="M36 56Q35 21 72 21H109Q145 20 144 57T110 92H72Q36 93 36 56Z" fill="url(#cream)"/>
-     <g class="features">
-      <ellipse cx="60" cy="67" rx="13" ry="7" fill="url(#cheek)"/><ellipse cx="120" cy="67" rx="13" ry="7" fill="url(#cheek)"/>
-      <g class="eyes"><use href="#eye" x="73" y="54"/><use href="#eye" x="107" y="54"/></g>
-     </g>
-    </g>
-    <circle class="paw" cx="18" cy="83" r="12" fill="url(#cotton)"/>
-    <g class="wave"><rect x="152" y="40" width="21" height="34" rx="11" transform="rotate(36 162 57)" fill="url(#cotton)"/></g>
-   </g>
-  </g>
- </svg>
+<button id="activate" class="mochi" aria-label="Brincar com Mochi" type="button">
+  <svg viewBox="0 0 180 120" aria-hidden="true">
+    <g class="hop"><g class="sway">
+      <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
+      <g class="features"><g class="eyes" fill="#080808">
+        <ellipse cx="73" cy="55" rx="7" ry="8"/>
+        <ellipse cx="119" cy="55" rx="7" ry="8"/>
+      </g></g>
+    </g></g>
+  </svg>
 </button>
 
             </div>
@@ -1064,11 +1049,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </div>
+<div class="tools-band">
+  <button id="tools-toggle" type="button" aria-pressed="false" title="Pausar faixa de competências">
+    <span class="tools-track"><span><span>Python</span> <span>SQL</span> <span>Power BI</span> <span>Excel</span> <span>JavaScript</span> <span>Git</span> <span>GitHub</span> <span>Jira</span></span><span aria-hidden="true"><span>Python</span> <span>SQL</span> <span>Power BI</span> <span>Excel</span> <span>JavaScript</span> <span>Git</span> <span>GitHub</span> <span>Jira</span></span></span>
+  </button>
+</div>
 <section class="chapter bio" id="sobre" aria-labelledby="bio-heading" tabindex="-1">
   <div class="spread">
     <div class="portrait"><img src="assets/felipe.webp" alt="Retrato de Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
     <div class="story">
-      <h2 id="bio-heading"><span>Sobre mim</span></h2>
+      <h2 id="bio-heading"><i aria-hidden="true">Sobre mim</i><span>Sobre mim</span></h2>
       <p class="place">Rio Grande da Serra, SP</p>
       <p>Sou o Felipe e estou em busca de uma vaga de analista de dados júnior. Também faço sites para negócios locais.</p>
       <p>Uso SQL e Python para organizar e analisar dados. No Excel e no Power BI, monto relatórios para comparar os números e acompanhar o que mudou de um período para outro.</p>
@@ -1080,7 +1070,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="chapter work" id="projetos" aria-labelledby="work-heading" tabindex="-1">
   <div class="work-inner">
     <div class="work-top">
-      <h2 id="work-heading"><span>Projetos</span></h2>
+      <h2 id="work-heading"><i aria-hidden="true">Projetos</i><span>Projetos</span></h2>
       <div class="pager" hidden>
         <output aria-atomic="true"></output>
         <button type="button" aria-label="Projeto anterior" aria-controls="rail">←</button>
@@ -1122,7 +1112,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="chapter training" id="certificados" aria-labelledby="training-heading" tabindex="-1">
  <div class="archive">
   <div class="work-top">
-    <h2 id="training-heading"><span>Certificados</span></h2>
+    <h2 id="training-heading"><i aria-hidden="true">Certificados</i><span>Certificados</span></h2>
     <div class="pager cert-controls" hidden>
      <output aria-live="polite"></output>
      <button aria-controls="fan" aria-label="Certificado anterior">←</button>
@@ -1147,12 +1137,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 <section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
  <div class="archive">
-  <h2 id="reach-heading"><span>Contato</span></h2>
+  <h2 id="reach-heading"><i aria-hidden="true">Contato</i><span>Contato</span></h2>
   <div class="channels">
-   <div><p>Vagas em análise de dados</p><a class="editor-link" href="https://www.linkedin.com/in/felipe-barbosa-franceliano/" rel="noopener noreferrer">Falar pelo LinkedIn ↗</a></div>
-   <div><p>Sites, páginas e portfólios</p><a class="editor-link" href="https://wa.me/5511959007251" rel="noopener noreferrer">Chamar no WhatsApp ↗</a></div>
+    <a href="https://www.linkedin.com/in/felipe-barbosa-franceliano/" rel="noopener noreferrer">
+      <strong>Vagas em análise de dados</strong>
+      <span><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M5.3 7.7a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.5 9h3.6v11.5H3.5zm5.9 0h3.45v1.57h.05a3.78 3.78 0 0 1 3.4-1.87c3.64 0 4.31 2.4 4.31 5.52v6.28H17v-5.56c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.66H9.4z"
+                  /></svg>Falar pelo LinkedIn</span><b aria-hidden="true">↗</b>
+    </a>
+    <a href="https://wa.me/5511959007251" rel="noopener noreferrer">
+      <strong>Sites, páginas e portfólios</strong>
+      <span><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.7 11.8a8.7 8.7 0 0 1-12.8 7.7L3 21l1.5-4.7A8.7 8.7 0 1 1 20.7 11.8Z"
+                  />
+                  <path
+                    d="M8.4 7.7c-.7.6-.9 1.2-.6 2 .8 2.7 2.7 4.6 5.4 5.5.8.3 1.7 0 2.5-.8l.3-.9-2.3-1.3-.9 1c-1.5-.7-2.7-1.8-3.3-3.3l.9-.9-1.1-2.1z"
+                  /></svg>Pedir orçamento pelo WhatsApp</span><b aria-hidden="true">↗</b>
+    </a>
   </div>
-  <a class="editor-link email" href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>
+  <div class="signoff">
+    <a class="editor-link email" href="mailto:felipefranceliano@gmail.com" rel="noopener">felipefranceliano@gmail.com</a>
+    <button id="goodbye" class="mochi" aria-label="Brincar com Mochi" type="button">
+  <svg viewBox="0 0 180 120" aria-hidden="true">
+    <g class="hop"><g class="sway">
+      <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
+      <g class="features"><g class="eyes" fill="#080808">
+        <ellipse cx="73" cy="55" rx="7" ry="8"/>
+        <ellipse cx="119" cy="55" rx="7" ry="8"/>
+      </g></g>
+    </g></g>
+  </svg>
+</button>
+  </div>
  </div>
 </section>
 </main>

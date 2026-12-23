@@ -36,7 +36,10 @@
     limits = chapters.map((item) => item.getBoundingClientRect().top + scrollY);
     const about = limits[1] - stage.offsetTop,
       work = limits[2] - stage.offsetTop,
-      end = stage.offsetHeight - 15;
+      end = document.querySelector("#goodbye").getBoundingClientRect(),
+      rootBox = stage.getBoundingClientRect(),
+      endY = end.bottom - rootBox.top + 17,
+      endX = end.left - rootBox.left + end.width / 2;
     range = Math.max(1, root.scrollHeight - innerHeight);
     marks = links.map(
       (a) =>
@@ -57,7 +60,7 @@
       `V ${about - gap} C ${right} ${about + gap} ${edge} ${about - gap} ${edge} ${about + gap}`,
       `V ${work - gap} C ${edge} ${work + gap} ${right} ${work - gap} ${right} ${work + gap}`,
       `V ${seam - radius} Q ${right} ${seam} ${right - radius} ${seam}`,
-      `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${end}`,
+      `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${endY - radius} Q ${edge} ${endY} ${edge + radius} ${endY} H ${endX - 18} Q ${endX} ${endY} ${endX} ${endY - 18} V ${endY - 23}`,
     ].join(" ");
     if (wire.getAttribute("d") !== d) {
       wire.setAttribute("d", d);

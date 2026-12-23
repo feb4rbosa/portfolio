@@ -47,9 +47,7 @@
   pointer-events: none;
   will-change: opacity, transform;
 }
-.running .hero-copy {
-  perspective: 920px;
-}
+
 .running .name,
 .running .role,
 .running .dynamic {
@@ -75,7 +73,7 @@
   translate: 0 -50%;
   height: max(100%, 44px);
 }
-#activate svg {
+.mochi svg {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -102,42 +100,20 @@
     height: 160%;
   }
 }
-#activate .hop,
-#activate .sway {
-  transform-origin: 90px 106px;
+.mochi .hop,
+.mochi .sway {
+  transform-origin: 90px 60px;
 }
-#activate .sway {
-  animation: rock 4.9s ease-in-out infinite;
-}
-#activate .hood {
-  transform-origin: 90px 98px;
-  rotate: var(--lean, 0deg);
-  transition: rotate 0.24s ease-out;
+.mochi .sway {
   animation: inhale 3.1s ease-in-out infinite;
 }
-#activate .features {
+.mochi .features {
   transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px));
   transition: transform 0.16s ease-out;
 }
 .eyes {
   transform-origin: 90px 54px;
   animation: blink 5s infinite;
-}
-.wave {
-  transform-origin: 152px 73px;
-  animation: hello 5.7s ease-in-out infinite;
-}
-.paw {
-  animation: bob 2.7s ease-in-out infinite;
-}
-@keyframes rock {
-  0%,
-  100% {
-    transform: rotate(-3deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
 }
 @keyframes inhale {
   0%,
@@ -160,26 +136,6 @@
   22%,
   83% {
     transform: scaleY(0.065);
-  }
-}
-@keyframes hello {
-  0%,
-  32%,
-  66%,
-  100% {
-    transform: rotate(9deg);
-  }
-  43%,
-  58% {
-    transform: rotate(-21deg);
-  }
-  50% {
-    transform: rotate(15deg);
-  }
-}
-@keyframes bob {
-  50% {
-    transform: translateY(-6px);
   }
 }
 .arrived #activate .hop {

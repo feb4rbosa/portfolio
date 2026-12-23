@@ -1,4 +1,4 @@
-// Offline camera and light pass. Output is RGB24 at 60 fps, frames 0..269.
+// Offline camera and light pass. Output is RGB24 at 60 fps, frames 0..329.
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -21,6 +21,7 @@ float edge(float x,float y,float w,float h,float r){
  return r-min(0.f,max(x,y))-sqrt(sq(max(x,0.f))+sq(max(y,0.f)));
 }
 const V blue{12,103,255},ice{148,229,255},base{5,11,24},hinge{0,.108,-1};
+#include "decals.h"
 bool daylight=false;
 struct Shot{
  float t,ca,sa,on,flash,burst,yaw,pitch,focal,cx,cy,ox,oy;
@@ -34,11 +35,14 @@ struct Shot{
   burst=ease(t,1.36,1.95)*(1-ease(t,2.52,4.26));
   yaw=-.65+.78*push-.13*pull;
   pitch=.48-.425*push+.115*pull;
+  float reveal=1-ease(t,-1,.24);
+  pitch+=.59*reveal; yaw+=.56*reveal;
   forward={-sin(yaw)*cos(pitch),-sin(pitch),-cos(yaw)*cos(pitch)};
   up={-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)};
   right={cos(yaw),0,-sin(yaw)};
   focal=1.29-.26*push+.34*pull;
   float dist=7.25-4.08*push+(phone?3.13:8.27)*pull;
+  dist-=(phone?1.52f:1.74f)*reveal;
   V target{0,.12f+.93f*push,-.98f*push};
   eye=target-forward*dist;
   cx=.5+(phone?0:.224)*pull;
@@ -91,7 +95,7 @@ struct Shot{
   near=u;
   if(cosI>0){
    c=metal(x+y*.43,.36+glow((x+y*.6-1.4)*2)*.45);
-   float b=y-1; if(abs(b)<.29&&abs(x+.58*b-(b>0?.062:-.062))<(.14-.39*abs(b)))c=ice*.93;
+   c=vinyl(c,x,y,yaw);
    return c+ice*(.65*glow(rim*130));
   }
   if(rim<.045)return metal(x,.13+1.45*glow((rim-.008)*210))+ice*(.26*glow(rim*65));
@@ -99,8 +103,8 @@ struct Shot{
   // Recessed upper strip, reserved for the live mascot.
   if(y>1.60){
    float bar=edge(x,y-1.767,1.493,.139,.06);
-   c=V{14,18,26}+ice*(.075*glow((y-1.93)*15));
-   if(bar<0)c=c*.29;
+   c=V{0,0,0};
+   if(bar<0)c=V{10,16,24};
    if(abs(bar)<.006)c=c+ice*.18;
    if(abs(y-1.767)<.012&&(abs(abs(x)-1.33)<.019||abs(abs(x)-1.21)<.019||abs(abs(x)-1.09)<.019))c=ice*.54;
    return c;
@@ -129,13 +133,23 @@ struct Shot{
     if(z<1.1&&z>-1&&abs(floor.x)<1.64)c=c*.14;
    }
   }
-  if(on>0){
+  float lidY=(eye+d*near-hinge).dot(lid);
+  bool strip=!sky&&lidY>1.605&&near<999;
+  if(on>0&&(!strip||burst>.01)){
+
    float ang=atan2f(dy,dx);
    float shaft=rays[int(ang*651.8986+4096)&4095];
    float f=glow(r*(16-12.5*burst));
    float light=on*((.32+burst*1.07)*shaft*f+glow(r*26)*1.6+glow(dy*520)*glow(dx*5)*1.4);
    c=c+blue*(light*1.42+flash*1.7*f)+ice*(light*.65+glow(r*70)*2+flash*f*1.74);
    if(burst>.02){
+    // Moving points on the radial shafts accelerate toward the lens.
+    float layer=ang*13+sin(ang*5);
+    float fan=powf(max(0.f,cos(layer)),24);
+    float sweep=fmodf(1.5f*t+cos(3*ang)+4,1.f);
+    float trail=glow((r-.68f*sq(sweep))*24);
+    c=c+ice*(burst*fan*trail*1.55);
+
     for(int k=0;k<7;k++){
      float a=k*.897f+.23f*sin(k*31+t*2);
      float z=dx*cos(a)+dy*sin(a);
@@ -156,14 +170,21 @@ struct Shot{
  }
 };
 int main(int argc,char**argv){
+ comic.load("comic.rgb",736,736);hand.load("hand.rgb",630,630);fatec.load("fatec.rgb",416,173);
  bool phone=atoi(argv[1]);int w=phone?720:1280,h=phone&&argc==2?1152:720;daylight=argc>3;
  vector<unsigned char> bytes(w*h*3);
- for(int i=argc>2?atoi(argv[2]):0;i<270;++i){
-  Shot s(i/60.f,phone);
+ for(int i=argc>2?atoi(argv[2]):0;i<330;++i){
+  Shot s(i/60.f-1,phone);
   fprintf(stderr,"%d %.6f %.6f\n",i,s.ox,s.oy);
   #pragma omp parallel for schedule(dynamic,8)
   for(int j=0;j<h;j++)for(int k=0;k<w;k++){
    V c=s.pixel((k+.5f)/w,(j+.5f)/w);
+   if(i<98){
+    V sum{};
+    for(float a:{.17f,.5f,.83f})for(float b:{.17f,.5f,.83f})
+      sum=sum+s.pixel((k+a)/w,(j+b)/w);
+    c=sum*(1.f/9);
+   }
    int ix=(j*w+k)*3;
    for(float v:{c.x,c.y,c.z})bytes[ix++]=clamp(v+.5f,0.f,255.f);
   }
