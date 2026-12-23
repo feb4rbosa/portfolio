@@ -23,6 +23,10 @@ float edge(float x,float y,float w,float h,float r){
 const V blue{12,103,255},ice{148,229,255},base{5,11,24},hinge{0,.108,-1};
 #include "decals.h"
 bool daylight=false;
+// Same lens boundary for the glass material and the beam occlusion pass.
+float cameraGlass(float x,float y){
+ return edge(x,y-1.987f,.351f,.313f,.141f);
+}
 struct Shot{
  float t,ca,sa,on,flash,burst,yaw,pitch,focal,cx,cy,ox,oy;
  V eye,right,up,forward,normal,lid;
@@ -115,12 +119,16 @@ struct Shot{
   }
   if(rim<.045)return metal(x,.13+1.45*glow((rim-.008)*210))+ice*(.26*glow(rim*65));
 
-  // Tapered cutout continuous with the top bezel, with a recessed glass lip.
-  float notch=edge(x,y-1.913,.263,.267,.074);
-  if(y>1.60 && notch>-.007){
-   float rimLight=glow((notch-.001)*410);
-   float reflection=glow((x+.11+.5*(y-1.8)+yaw)*13);
-   return V{1,3,6}+ice*(.19*rimLight+.047*reflection+.095*glow((y-1.92)*90));
+  const float glass=cameraGlass(x,y);
+  if(glass>-.009f){
+   float lip=glow((glass-.003f)*224);
+   float occlusion=.60f+.4f*ease(glass,.009f,.059f);
+   float wash=glow((y-1.685f)*12);
+   float sweep=glow((x+.13f+.65f*(y-1.81f)+yaw)*13);
+   float sheen=.08f*sweep+.09f*glow((y-1.932f)*110);
+   float reflected=on*(.12f+.11f*burst)*wash;
+   return V{17,32,51}*occlusion+blue*reflected+
+     ice*(sheen+lip*(.21f+.26f*wash+.06f*on));
   }
   if(rim<.074||y<.105)return V{6,9,14};
   float r=hypotf(x,y-.91),v=y-.91;
@@ -162,7 +170,7 @@ struct Shot{
    }
   }
   float lidY=(eye+d*near-hinge).dot(lid);
-  bool strip=!sky&&lidY>1.61&&edge(eye.x+d.x*near,lidY-1.913,.263,.267,.074)>=-.007;
+  bool strip=!sky&&cameraGlass(eye.x+d.x*near,lidY)>=-.009f;
   V material=c;
   if(on>0&&!strip){
 

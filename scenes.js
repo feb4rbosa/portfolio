@@ -53,7 +53,7 @@
     // Cross in the whitespace between chapters. Alternate two lobes in each gutter.
     const radius = Math.min(w * 0.08, 76);
     const stops = [
-      about + radius + 4,
+      about + radius * 0.54,
       work,
       limits[3] - stage.offsetTop,
       limits[4] - stage.offsetTop + radius + 4,
@@ -61,14 +61,30 @@
     let side = right,
       start = y + radius;
     let d = `M ${x} ${y} C ${x + radius} ${y - radius} ${side} ${y - radius} ${side} ${start}`;
+    const photo = document.querySelector(".portrait");
+    const portraitX =
+      photo.getBoundingClientRect().left + photo.offsetWidth * 0.48;
+    const portraitY =
+      photo.getBoundingClientRect().top -
+      rootBox.top +
+      photo.offsetHeight * 0.49;
     for (const seam of [...stops, endY + radius]) {
       const bottom = seam - radius,
         mid = (start + bottom) / 2;
       const outward = side === right ? edge : -edge;
       const dy = (bottom - start) / 6;
       const bend = outward * 1.14;
-      d += ` C ${side} ${start + dy} ${side + bend} ${mid - dy} ${side} ${mid}`;
-      d += ` C ${side - bend} ${mid + dy} ${side} ${bottom - dy} ${side} ${bottom}`;
+      if (seam === work) {
+        // Pass beneath the portrait, then return to the gutter before its caption.
+        const reach = photo.offsetHeight * 0.34;
+        d += ` C ${side} ${start + reach} ${portraitX} ${portraitY - reach} ${portraitX} ${portraitY}`;
+        d += ` C ${portraitX} ${portraitY + reach} ${side} ${portraitY + reach * 0.55} ${side} ${portraitY + reach * 1.35}`;
+        const rest = bottom - portraitY - reach * 1.35;
+        d += ` C ${side} ${bottom - rest * 0.65} ${side + edge * 1.2} ${bottom - rest * 0.36} ${side} ${bottom}`;
+      } else {
+        d += ` C ${side} ${start + dy} ${side + bend} ${mid - dy} ${side} ${mid}`;
+        d += ` C ${side - bend} ${mid + dy} ${side} ${bottom - dy} ${side} ${bottom}`;
+      }
       if (bottom >= endY - 0.5) break;
       const next = w - side;
       start = seam + radius;
