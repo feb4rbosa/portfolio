@@ -138,21 +138,7 @@ main:has(.running) .thread {
     transparent 94%
   );
 }
-.portrait:before {
-  content: "";
-  position: absolute;
-}
-.portrait:before {
-  inset: 4% 14% auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid var(--light);
-  box-shadow:
-    0 0 16px var(--light),
-    inset 0 0 18px var(--light);
-  opacity: 0.85;
-}
-
+.portrait {background:radial-gradient(ellipse closest-side at 50% 61%,#0005,transparent)}
 .chapter h2,
 .chapter h3 {
   margin: 0;

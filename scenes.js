@@ -46,17 +46,6 @@
         ")",
     );
     const gap = Math.min(80, w * 0.09);
-    const portrait = document.querySelector(".portrait");
-    const rim =
-      portrait.offsetParent.getBoundingClientRect().left +
-      portrait.offsetLeft +
-      portrait.offsetWidth * 0.14;
-    const center =
-      portrait.offsetTop +
-      portrait.offsetParent.offsetTop +
-      about +
-      portrait.offsetWidth * 0.36 +
-      portrait.offsetHeight * 0.04;
     const turn = Math.min(100, (right - x) * 0.55);
     // Pass through the gutter above the project image, clear of its controls.
     const gallery = document.querySelector("#rail");
@@ -65,8 +54,6 @@
     const d = [
       `M ${x} ${y} C ${x + turn * 0.25} ${y - turn} ${right} ${y - turn} ${right} ${y + turn}`,
       `V ${about - gap} C ${right} ${about + gap} ${edge} ${about - gap} ${edge} ${about + gap}`,
-      `C ${edge} ${center - gap} ${rim} ${center - gap} ${rim} ${center}`,
-      `C ${rim} ${center + gap} ${edge} ${center + gap} ${edge} ${center + gap * 2}`,
       `V ${work - gap} C ${edge} ${work + gap} ${right} ${work - gap} ${right} ${work + gap}`,
       `V ${seam - radius} Q ${right} ${seam} ${right - radius} ${seam}`,
       `H ${edge + radius} Q ${edge} ${seam} ${edge} ${seam + radius} V ${end}`,

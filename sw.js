@@ -1,5 +1,5 @@
 const prefix = "felipe-portfolio-";
-const cacheName = prefix + "2026-12-22-1";
+const cacheName = prefix + "2026-12-22-mochi-1";
 const shell = [
   "./",
   "./index.html",

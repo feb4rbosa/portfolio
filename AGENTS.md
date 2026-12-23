@@ -20,8 +20,8 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 - Use português brasileiro direto, sem travessões no texto da interface. Mantenha o título “Analista de dados e desenvolvedor de produtos digitais”. Atenda tanto recrutadores quanto pessoas interessadas em projetos.
 - Direcione vagas ao LinkedIn ou currículo e projetos a [WhatsApp](https://wa.me/5511959007251). Nunca invente dados, resultados, clientes ou links. Empregadores e histórico profissional ficam exclusivamente no PDF. Cidade apenas em Sobre.
 - Mostre projetos com telas reais e situação correta. Mantenha o Dashboard Analytics em construção até haver entrega verificável. Evite certificados duplicados e imagens com CPF. Não inclua documentos pessoais em commits de diretrizes.
-- Tema inicial escuro, alternativa clara. Use marinho, gelo, azul elétrico e ciano. Mantenha as cores originais em fotos, telas de projetos e certificados. A paleta se aplica apenas à interface. Reserve dourado para o raio da marca. Exclua verde, laranja, violeta, magenta e rosa. Preserve a legibilidade em ambos os temas.
-- Na abertura, integre o robô ao notebook, sincronize os textos aos feixes azuis e limite a neve branca e azul-gelo à cena. Mantenha o conteúdo acessível se a animação falhar ou estiver reduzida.
+- Tema inicial escuro, alternativa clara. Use marinho, gelo, azul elétrico e ciano. Mantenha as cores originais em fotos, telas de projetos e certificados. A paleta se aplica apenas à interface. Reserve dourado para o raio da marca. Exclua verde, laranja, violeta e magenta. Reserve o rosa para as bochechas de Mochi. Preserve a legibilidade em ambos os temas.
+- Na abertura, mantenha Mochi sentado na borda superior do notebook, sincronize os textos aos feixes azuis e limite a neve branca e azul-gelo à cena. Mantenha o conteúdo acessível se a animação falhar ou estiver reduzida.
 - Mantenha dados editáveis separados da apresentação. Preserve caminhos relativos para GitHub Pages. Não introduza rastreadores, bibliotecas ou serviços sem necessidade demonstrada.
 
 ## Implementação e revisão
@@ -35,7 +35,7 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 ## Continuidade entre cenas
 
 - Preserve a abertura aprovada. Estenda a composição a partir da luz na tela do notebook. Um único fio azul contínuo acompanha a página, com um pulso que avança e recua conforme a rolagem. Mantenha o traçado longe do texto, do rosto e das ações. Recalcule a origem quando o layout mudar.
-- Planeje cada passagem com um elemento em comum. Da abertura para Sobre, a luz do notebook alcança o retrato. De Sobre para Projetos, o contorno luminoso conduz à tela do trabalho em destaque. Documente a ligação ao acrescentar outra cena.
+- Planeje cada passagem com um elemento em comum. Da abertura para Sobre, a luz passa ao lado do retrato natural, sem anel nem filtro. De Sobre para Projetos, o fio lateral conduz à tela do trabalho em destaque. Documente a ligação ao acrescentar outra cena.
 - Revele os títulos com uma cortina suave. Misture os tons de fundo com discrição. Evite palavras gigantes repetidas, gradientes e brilhos sem função. Oculte a camada decorativa da árvore de acessibilidade.
 - Compartilhe cor de luz, duração e curva de aceleração entre as cenas. Vincule o pulso diretamente à posição de leitura. Preserve a rolagem nativa, a pausa e a preferência por movimento reduzido, com fio estático e títulos visíveis.
 - Use navegação flutuante compacta, âncoras reais, indicador deslizante, aria-current e barra fina de progresso. Deixe a navegação por teclado e o foco livres de sobreposições. Verifique a ida e a volta, a abertura por endereço com fragmento e o fim da página.

@@ -1,4 +1,4 @@
-/* The lid, two impacts and the cast share the same clock. */
+/* Notebook, light and mascot choreography. */
 .running .lid {
   z-index: 5;
   animation: hinge 1.44s cubic-bezier(0.32, 0.08, 0.22, 1) both;
@@ -51,226 +51,64 @@
     opacity: 1;
   }
 }
-@keyframes cast {
+.running .laptop {
+  perspective: 4500px;
+}
+.running .screen-core {
+  animation: ignite 1.38s both;
+}
+.running .screen-light {
+  animation: burst 4.45s both;
+}
+@keyframes burst {
   0%,
-  17% {
+  21% {
     opacity: 0;
-    transform: scale(0.4);
   }
-  24% {
+  30% {
     opacity: 1;
-    transform: scale(1.3);
+    transform: scale(2.4);
   }
-  32%,
-  42% {
-    opacity: 0.3;
-    transform: scale(0.88);
+  47% {
+    opacity: 0.76;
+    transform: scale(1.18);
   }
-  36%,
-  47%,
-  60% {
+  64% {
     opacity: 1;
-    transform: scale(1.36);
+    transform: scale(1.6);
   }
-  73% {
-    opacity: 0.8;
-    transform: scale(1.15);
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+#volume {
+  transform-origin: 54% 46%;
+}
+.running #volume {
+  animation: fan 4.45s both;
+}
+@keyframes fan {
+  0%,
+  22% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  32% {
+    opacity: 1;
+    transform: scale(1.39);
+  }
+  51% {
+    opacity: 0.87;
+    transform: scale(1.06);
+  }
+  67% {
+    opacity: 1;
+    transform: scale(1.23);
   }
   100% {
     opacity: 0.73;
     transform: none;
-  }
-}
-.running .screen-light {
-  animation: flare 5.6s both;
-}
-@keyframes flare {
-  0%,
-  16%,
-  31%,
-  41% {
-    opacity: 0.18;
-  }
-  22%,
-  35%,
-  47%,
-  60% {
-    opacity: 1;
-    scale: 1.5;
-  }
-  100% {
-    scale: 1;
-  }
-}
-.running .laptop {
-  perspective: 4500px;
-  animation: shock 5.6s both;
-}
-@keyframes shock {
-  0%,
-  34%,
-  37%,
-  45%,
-  50%,
-  100% {
-    translate: 0 0;
-  }
-  35%,
-  47% {
-    translate: 0 -1.7%;
-  }
-  36%,
-  48% {
-    translate: 1% 1%;
-  }
-  49% {
-    translate: -0.7% -0.5%;
-  }
-}
-@keyframes strike {
-  0%,
-  26%,
-  76%,
-  100% {
-    transform: none;
-  }
-  31%,
-  41% {
-    transform: rotate(24deg) scale(0.85);
-  }
-  35% {
-    transform: translate(-7%, 4%) rotate(-23deg) scale(1.38);
-  }
-  38% {
-    transform: rotate(9deg);
-  }
-  46% {
-    transform: translate(-10%, 3%) rotate(-25deg) scale(1.86);
-  }
-  53% {
-    transform: rotate(22deg) scale(0.93);
-  }
-  59% {
-    transform: translate(-7%, -2%) rotate(-64deg) scale(1.46);
-  }
-  68% {
-    transform: rotate(-23deg);
-  }
-}
-@keyframes breakThrough {
-  0%,
-  20% {
-    opacity: 0;
-    transform: translate(-14%, -45%) scale(0.34);
-  }
-  27% {
-    opacity: 0.82;
-    transform: translate(-15%, -42%) scale(0.57);
-  }
-  31% {
-    transform: translate(-18%, -43%) scale(0.53) rotate(6deg);
-  }
-  35% {
-    opacity: 1;
-    transform: translate(-17%, -38%) scale(0.64) rotate(-4deg);
-  }
-  41% {
-    transform: translate(-18%, -42%) scale(0.57) rotate(9deg);
-  }
-  46% {
-    transform: translate(-15%, -32%) scale(0.84) rotate(-6deg);
-  }
-  51% {
-    transform: translate(-19%, -29%) scale(0.91);
-  }
-  55% {
-    transform: translate(-10%, -23%) scale(0.95) rotate(8deg);
-  }
-  60% {
-    transform: translate(-32%, -20%) scale(1.05) rotate(-12deg);
-  }
-  68% {
-    transform: translate(-22%, -16%) scale(1.07) rotate(-5deg);
-  }
-  78% {
-    transform: translate(0, -11%) scale(1.04);
-  }
-  87% {
-    transform: translate(0, 3%) scale(1, 0.95);
-  }
-  93% {
-    transform: translate(0, -1.5%);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-.running .robot-body {
-  clip-path: inset(0);
-  animation: emerge 5.6s both;
-}
-@keyframes emerge {
-  0%,
-  41% {
-    clip-path: inset(-20% -30% 30%);
-  }
-  53%,
-  100% {
-    clip-path: inset(-30% -35% -10%);
-  }
-}
-.running .head-layer,
-.running .eye-glow {
-  animation: brace 5.6s both;
-}
-@keyframes brace {
-  0%,
-  25%,
-  40%,
-  54%,
-  76%,
-  100% {
-    rotate: 0deg;
-    translate: 0 0;
-  }
-  31%,
-  44%,
-  87% {
-    rotate: 6deg;
-    translate: 0 1.7%;
-  }
-  59% {
-    rotate: -9deg;
-    translate: -1% 0;
-  }
-}
-.head-layer,
-.eye-glow {
-  transform-origin: 50% 16%;
-  rotate: var(--nod, 0deg);
-  transition:
-    transform 0.16s ease-out,
-    rotate 0.32s ease-out;
-}
-.robot-body.ready .eye-glow:before,
-.robot-body.ready .eye-glow:after {
-  width: 3%;
-  height: 0.65%;
-  animation: blinkVisor 4.6s infinite;
-}
-@keyframes blinkVisor {
-  0%,
-  45%,
-  49%,
-  100% {
-    opacity: 1;
-    scale: 1;
-  }
-  47% {
-    scale: 1.5 1.7;
-    background: #041326;
-    box-shadow: 0 0 2px 1px #061121;
   }
 }
 #beams {
@@ -278,51 +116,193 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
   z-index: 3;
-  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
 }
-.running #beams path {
-  fill: none;
-  stroke: var(--light);
-  stroke-width: 2;
-  stroke-dasharray: 0.72 1.4;
-  filter: drop-shadow(0 0 6px #50bfff);
-  animation: beam 0.86s var(--ease-scene) var(--delay) both;
+.running #beams {
+  animation: cast 4.42s both;
 }
-@keyframes beam {
-  from {
-    stroke-dashoffset: 0.72;
+@keyframes cast {
+  0%,
+  23% {
     opacity: 0;
+    transform: scale(0.04);
   }
-  22% {
+  37% {
     opacity: 1;
+    transform: scale(1);
+  }
+  48% {
+    opacity: 0.83;
+    transform: scale(0.98);
+  }
+  59% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+.running .launch {
+  animation: projection 1.06s cubic-bezier(0.22, 0.58, 0.19, 1) var(--delay)
+    both;
+}
+#activate {
+  position: absolute;
+  z-index: 7;
+  left: 61%;
+  top: 14.75%;
+  width: 23%;
+  aspect-ratio: 180/128;
+  translate: 0 -83%;
+  transform-origin: 50% 83%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: manipulation;
+  border-radius: 40%;
+}
+#activate svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  rotate: var(--nod, 0deg);
+  transition: rotate 0.24s ease-out;
+}
+#activate .hop,
+#activate .sway {
+  transform-origin: 90px 106px;
+}
+#activate .sway {
+  animation: rock 4.9s ease-in-out infinite;
+}
+#activate .hood {
+  transform-origin: 90px 98px;
+  rotate: var(--lean, 0deg);
+  transition: rotate 0.24s ease-out;
+  animation: inhale 3.1s ease-in-out infinite;
+}
+#activate .features {
+  transform: translate(var(--gaze-x, 0px), var(--gaze-y, 0px));
+  transition: transform 0.16s ease-out;
+}
+.eyes {
+  transform-origin: 90px 54px;
+  animation: blink 5s infinite;
+}
+.wave {
+  transform-origin: 152px 73px;
+  animation: hello 5.7s ease-in-out infinite;
+}
+.paw {
+  animation: bob 2.7s ease-in-out infinite;
+}
+.boot {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: kick 2s ease-in-out infinite alternate;
+}
+.boot-r {
+  animation-delay: -2s;
+}
+.running #activate {
+  animation: sit 0.94s 1.18s both;
+}
+@keyframes sit {
+  0% {
+    opacity: 0;
+    transform: scale(0.2, 0.05);
+  }
+  31% {
+    opacity: 1;
+    transform: translateY(-10%) scale(0.96, 1.08);
+  }
+  58% {
+    transform: scale(1.07, 0.86);
+  }
+  82% {
+    transform: scale(0.98, 1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes inhale {
+  0%,
+  100% {
+    transform: scale(1, 0.98);
+  }
+  50% {
+    transform: scale(1.012, 1.034);
+  }
+}
+@keyframes blink {
+  0%,
+  20%,
+  24%,
+  81%,
+  85%,
+  100% {
+    transform: scaleY(1);
+  }
+  22%,
+  83% {
+    transform: scaleY(0.065);
+  }
+}
+@keyframes hello {
+  0%,
+  32%,
+  66%,
+  100% {
+    transform: rotate(9deg);
+  }
+  43%,
+  58% {
+    transform: rotate(-21deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes kick {
+  from {
+    transform: rotate(-13deg);
   }
   to {
-    stroke-dashoffset: -1;
-    opacity: 0;
+    transform: rotate(13deg);
+  }
+}
+@media (max-width: 850px) {
+  #activate {
+    width: 24%;
+    left: 60%;
+  }
+  .hero {
+    padding-top: 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   #beams {
     display: none;
-  }
-}
-.running .robot-body {
-  animation:
-    emerge 5.6s both,
-    inside 5.6s steps(1) both;
-}
-@keyframes inside {
-  0%,
-  41% {
-    mask-image: linear-gradient(black 20%, transparent 53%);
-  }
-  42% {
-    mask-image: linear-gradient(black 45%, transparent 72%);
-  }
-  45%,
-  100% {
-    mask-image: none;
   }
 }
