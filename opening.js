@@ -314,12 +314,17 @@ const phone = matchMedia("(max-width:850px)");
 const labels = Array.from(hero.querySelectorAll(".launch"));
 const emblem = document.querySelector("#emblem");
 let hold, projectionFrame;
-function stamp() {
+function stamp(box) {
   const frames = lidFrames[Number(phone.matches)];
-  const width = film.getBoundingClientRect().width;
+  const width = box.width;
+  const porcelain = emblem.querySelector("#porcelain");
+  let lastFrame = -1;
   emblem.hidden = false;
   function place(time) {
-    const pose = frames[Math.round(time * 60)];
+    const frameIndex = Math.round(time * 60);
+    if (frameIndex === lastFrame) return;
+    lastFrame = frameIndex;
+    const pose = frames[frameIndex];
     if (!pose) {
       emblem.hidden = true;
       return;
@@ -346,7 +351,7 @@ function stamp() {
         i,
       ].join(",") +
       ")";
-    emblem.querySelector("#porcelain").setAttribute("x2", 0.6 + angle * 3);
+    porcelain.setAttribute("x2", 0.6 + angle * 3);
   }
   place(0);
   function follow() {
@@ -439,8 +444,7 @@ function finish() {
 }
 // Sample the rendered camera path once. The compositor interpolates
 // transform and opacity independently of main-thread work during playback.
-function project() {
-  const box = film.getBoundingClientRect();
+function project(box) {
   const mobile = phone.matches;
   const targets = labels.map((node) => node.getBoundingClientRect());
   const duration = 1550;
@@ -515,8 +519,19 @@ function replay() {
     clearTimeout(readyTimer);
     film.oncanplay = null;
     preparation = requestAnimationFrame(() => {
-      flights = project();
-      stamp();
+      const box = film.getBoundingClientRect();
+      if (!phone.matches && document.documentElement.dataset.theme === "dark") {
+        const bounds = hero.getBoundingClientRect();
+        const edge = scene.querySelector(".film-edge .ambient");
+        Object.assign(edge.style, {
+          left: (bounds.left - box.left) + "px",
+          top: (bounds.top - box.top) + "px",
+          width: bounds.width + "px",
+          height: bounds.height + "px",
+        });
+      }
+      flights = project(box);
+      stamp(box);
       hold = setTimeout(() => {
         film.play().catch(() => {
           if (id === run) finish();

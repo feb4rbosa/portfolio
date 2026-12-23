@@ -188,10 +188,29 @@ html[data-theme="light"] .ambient {
 html[data-theme="light"] .ambient::after {
   background: none;
 }
-/* Desktop daylight frames already fade into the ice background in the render. */
+.film-edge {
+  display: none;
+}
+/* Keep decoded frames on their own surface. Only the static backdrop
+   needs feathering, and daylight already has its ice fade baked in. */
 @media (min-width: 851px) {
-  [data-theme="light"] .film video {
+  .film video {
     mask-image: none;
+  }
+  [data-theme="dark"] .running .film-edge {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    mask-image:
+      linear-gradient(black, transparent 12% 88%, black),
+      linear-gradient(90deg, black, transparent 6% 96%, black);
+    pointer-events: none;
+  }
+  .experience.running .film-edge .ambient {
+    animation: none;
+    z-index: auto;
+    background-color: var(--bg);
   }
 }
 [data-theme="light"] .running :is(.role, .name) {
