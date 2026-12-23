@@ -16,7 +16,7 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 
 ## Regras do projeto
 
-- Preserve decisões já aprovadas. A abertura é a primeira etapa. Aguarde a aprovação de Felipe antes de implementar as demais seções.
+- Preserve decisões já aprovadas. A abertura foi aprovada. A etapa atual abrange Sobre, Projetos e a continuidade entre essas cenas. Aguarde autorização para ampliar o escopo.
 - Use português brasileiro direto, sem travessões no texto da interface. Mantenha o título “Analista de dados e desenvolvedor de produtos digitais”. Atenda tanto recrutadores quanto pessoas interessadas em projetos.
 - Direcione vagas ao LinkedIn ou currículo e projetos a [WhatsApp](https://wa.me/5511959007251). Nunca invente dados, resultados, clientes ou links. Empregadores e histórico profissional ficam exclusivamente no PDF. Cidade apenas em Sobre.
 - Mostre projetos com telas reais e situação correta. Mantenha o Dashboard Analytics em construção até haver entrega verificável. Evite certificados duplicados e imagens com CPF. Não inclua documentos pessoais em commits de diretrizes.
@@ -31,3 +31,13 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 3. Para interface, verifique no navegador celular, tablet e desktop, temas claro e escuro, zoom, foco e movimento reduzido. Examine o início, as transições e o estado final. Diferencie emulação de aparelho real. Declare o que não conseguiu testar.
 4. Para documentação, valide caminhos, links relativos, metadados de cada skill e a coerência das instruções. Execute os testes existentes pertinentes ao escopo e `git diff --cached --check` antes do commit local.
 5. Trabalhe em branch própria. Revise a diferença contra a base. Descreva no PR o objetivo, arquivos afetados, testes, limitações e, para mudanças visuais, evidências comparáveis. Não faça merge ou publicação por iniciativa própria.
+
+## Continuidade entre cenas
+
+- Preserve a abertura aprovada. Estenda a composição a partir da luz na tela do notebook. Um único fio azul contínuo acompanha a página, com um pulso que avança e recua conforme a rolagem. Mantenha o traçado longe do texto, do rosto e das ações. Recalcule a origem quando o layout mudar.
+- Planeje cada passagem com um elemento em comum. Da abertura para Sobre, a luz do notebook alcança o retrato. De Sobre para Projetos, o contorno luminoso conduz à tela do trabalho em destaque. Documente a ligação ao acrescentar outra cena.
+- Revele os títulos com uma cortina suave. Misture gradualmente os tons de fundo entre cenas e use uma palavra editorial grande e discreta por seção, com a tipografia da abertura. Oculte a camada decorativa da árvore de acessibilidade.
+- Compartilhe cor de luz, duração e curva de aceleração entre as cenas. Vincule o pulso diretamente à posição de leitura. Preserve a rolagem nativa, a pausa e a preferência por movimento reduzido, com fio estático e títulos visíveis.
+- Use navegação flutuante compacta, âncoras reais, indicador deslizante, aria-current e barra fina de progresso. Deixe a navegação por teclado e o foco livres de sobreposições. Verifique a ida e a volta, a abertura por endereço com fragmento e o fim da página.
+- Em Sobre, use o retrato com enquadramento responsivo. Em Projetos, mostre um trabalho por vez, com captura real, estado, setas, teclado e gesto lateral. Diferencie projetos em desenvolvimento e não simule interfaces indisponíveis.
+- Use o [Reel de referência](https://www.instagram.com/reel/DgOMVyzN6uZ/) apenas para avaliar qualidade, ritmo e continuidade. Não copie código ou conteúdo.

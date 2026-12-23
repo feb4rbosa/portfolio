@@ -1462,10 +1462,24 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
+  <link rel="stylesheet" href="scenes.css">
   </head>
   <body>
-    <div class="sequence">
-      <div class="experience" id="inicio">
+    <nav class="chapters" aria-label="Seções">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <span aria-hidden="true"></span>
+    </nav>
+    <div id="reading" aria-hidden="true"></div>
+    <main>
+    <svg class="thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="spark"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+      <path id="wire"/><use href="#wire" stroke-width="6" opacity=".1"/>
+      <g id="pulse"><circle r="25" fill="url(#spark)"/><circle r="4" fill="white" stroke="currentColor"/></g>
+    </svg>
+    <div class="sequence" id="inicio">
+      <div class="experience">
         <div class="ambient" aria-hidden="true"></div>
         <canvas id="grain" width="160" height="160" hidden></canvas>
         <div class="texture" aria-hidden="true"></div>
@@ -1550,7 +1564,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </button>
           </div>
         </header>
-        <main class="hero">
+        <div class="hero">
+          <span class="echo" aria-hidden="true">Felipe</span>
           <div class="hero-copy">
             <h1 class="launch name">
               <span>Felipe Barbosa</span> <span>Franceliano</span>
@@ -1711,9 +1726,67 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <div class="scene-shadow" aria-hidden="true"></div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
+<section class="chapter bio" id="sobre" aria-labelledby="bio-heading" tabindex="-1">
+  <span class="echo" aria-hidden="true">Sobre</span>
+  <div class="spread">
+    <div class="portrait"><img src="assets/felipe.webp" alt="Retrato de Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
+    <div class="story">
+      <h2 id="bio-heading"><span>Sobre mim</span></h2>
+      <p class="place">Rio Grande da Serra, SP</p>
+      <p>Sou o Felipe. Antes de montar um painel ou criar um site, procuro entender qual decisão está em jogo. Na CCXP, por exemplo, era como escolher quais atrações visitar em um único dia.</p>
+      <p>Uso Python e SQL para investigar dados, Excel e Power BI para apresentar os resultados e JavaScript para criar sites e ferramentas interativas.</p>
+      <p>Busco uma oportunidade como analista de dados júnior e também desenvolvo projetos para negócios locais.</p>
+      <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="chapter work" id="projetos" aria-labelledby="work-heading" tabindex="-1">
+  <span class="echo" aria-hidden="true">Projetos</span>
+  <div class="work-inner">
+    <div class="work-top">
+      <h2 id="work-heading"><span>Projetos</span></h2>
+      <div class="pager" hidden>
+        <output aria-atomic="true"></output>
+        <button type="button" aria-label="Projeto anterior" aria-controls="rail">←</button>
+        <button type="button" aria-label="Próximo projeto" aria-controls="rail">→</button>
+      </div>
+    </div>
+    <div id="rail" tabindex="0" role="group" aria-label="Projetos em destaque">
+      <article>
+        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/ccxp.webp" alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa"></div>
+        <div class="caption"><p class="status">Publicado</p><h3>Checklist CCXP</h3>
+          <p>Para montar o roteiro da CCXP, reuni a lista de atrações, os brindes e o mapa oficial em um aplicativo que pode ser instalado no celular.</p>
+          <a class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/">Abrir o checklist <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/zipy.webp" alt="Tela do Zipy com seleção de formatos e área para soltar arquivos"></div>
+        <div class="caption"><p class="status">Em desenvolvimento</p><h3>Zipy</h3>
+          <p>Um conversor para quem alterna entre documentos e planilhas. O Zipy ajuda a escolher a conversão entre PDF, Word, Excel e CSV a partir do arquivo recebido.</p>
+          <a class="editor-link" href="https://zipyapp.lovable.app/">Conhecer o Zipy <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/maramaria.webp" alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento"></div>
+        <div class="caption"><p class="status">Publicado</p><h3>MaraMária</h3>
+          <p>Criei o site de uma massoterapeuta autônoma para apresentar as terapias e facilitar o agendamento pelo WhatsApp.</p>
+          <a class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta">Visitar o site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article>
+        <div class="blueprint" aria-hidden="true">BI</div>
+        <div class="caption"><p class="status">Em construção</p><h3>Dashboard Analytics</h3>
+          <p>Estou desenvolvendo um painel para pequenas e médias empresas acompanharem seus indicadores. Uso Python e Pandas para tratar os dados, Plotly para os gráficos e Streamlit para a interface.</p>
+        </div>
+      </article>
+    </div>
+    <a class="editor-link inquiry" href="https://wa.me/5511959007251">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+    </main>
     <footer class="bottom-line">
       <span class="copyright"
         >© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados.</span
@@ -1983,7 +2056,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const stopped = () => reduced.matches || paused;
 
       function track(event) {
-        if (stopped()) return;
+        if (stopped() || scrollY > hero.offsetHeight) return;
         pointer = [event.clientX, event.clientY];
         wake();
       }
@@ -2006,14 +2079,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       window.addEventListener("pointermove", track, { passive: true });
       window.addEventListener("pointerdown", track, { passive: true });
+      let previousTilt;
       window.addEventListener(
         "scroll",
         () => {
-          if (!stopped())
-            scene.style.setProperty(
-              "--robot-tilt",
-              Math.min(4, scrollY * 0.03) + "deg",
-            );
+          const tilt = Math.min(4, scrollY * 0.03);
+          if (!stopped() && previousTilt !== tilt) {
+            previousTilt = tilt;
+            scene.style.setProperty("--robot-tilt", tilt + "deg");
+          }
         },
         { passive: true },
       );
@@ -2375,5 +2449,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         studio.aim(0, 0),
       );
     </script>
+  <script src="scenes.js"></script>
   </body>
 </html>
