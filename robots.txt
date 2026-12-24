@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /portfolio/
+
+Sitemap: https://feb4rbosa.github.io/portfolio/sitemap.xml

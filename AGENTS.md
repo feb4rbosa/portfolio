@@ -46,7 +46,7 @@ Combine os guias conforme a mudança. Ao criar uma seção, defina a intenção 
 
 ## Revisão de produção
 
-- Entregue um site estático sem manifesto de instalação, service worker ou botão de instalação. Teste a versão hospedada por HTTPS.
+- Preserve a PWA estática com manifesto relativo e service worker limitado à pasta do portfólio. Teste HTTPS, consulta offline, atualização do cache e download do currículo.
 - Não versione segredos. Se houver exposição, revogue e rotacione a credencial, investigue o uso e remova a origem do vazamento. Use HTTPS, rel="noopener" em links externos, textContent para texto dinâmico e validação de destinos. Revise a política de segurança de conteúdo ao mudar os scripts.
 - Descreva o tratamento real de dados. Sem rastreadores, dispense o banner. Se houver análise de uso no futuro, condicione o carregamento ao consentimento prévio, permita recusar e revogar e atualize a política.
 - Confira title, descrição, Open Graph, imagem, favicon e Person. Com o endereço de produção confirmado, alinhe canonical, og:url, og:image e sitemap.xml com o domínio definitivo. Não publique métricas sem medição.
