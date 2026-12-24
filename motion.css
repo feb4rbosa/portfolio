@@ -258,6 +258,10 @@ html[data-theme="light"] .ambient::after {
   backdrop-filter: blur(16px);
   box-shadow: 0 1px var(--line);
 }
+.compact.returning .toolbar {
+  backdrop-filter: none;
+  background: var(--bg);
+}
 .compact .brand {
   transform: scale(0.91);
 }

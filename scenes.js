@@ -6,6 +6,17 @@
   const wire = document.querySelector("#wire"),
     pulse = document.querySelector("#pulse");
   const toTop = document.querySelector("#to-top");
+  toTop.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (phone.matches || stopped()) return;
+    root.classList.add("returning");
+    const reset = () => root.classList.remove("returning");
+    if ("onscrollend" in document) {
+      document.addEventListener("scrollend", reset, { once: true });
+    } else {
+      setTimeout(reset, 1600);
+    }
+  });
   const bar = document.querySelector("#reading");
   const stage = document.querySelector("main");
   const clamp = (n) => Math.max(0, Math.min(1, n));
