@@ -59,7 +59,17 @@ function toggleTheme() {
 }
 themeButton.onclick = () => {
   skip();
-  if (!document.startViewTransition || stopped()) return toggleTheme();
+  if (stopped()) return toggleTheme();
+  if (!phone.matches) {
+    // Animate the control without capturing two full-page snapshots.
+    themeButton.animate(
+      { transform: ["scale(.9) rotate(-20deg)", "none"] },
+      { duration: 260, easing: "ease-out" },
+    );
+    requestAnimationFrame(() => setTimeout(toggleTheme, 0));
+    return;
+  }
+  if (!document.startViewTransition) return toggleTheme();
   document.startViewTransition(toggleTheme);
 };
 const motion = document.getElementById("motion");
