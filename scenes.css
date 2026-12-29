@@ -1064,6 +1064,13 @@ body:has(dialog[open]) {
   .bottom-line details p {
     padding-inline-end: max(0px, 58px - var(--pad));
   }
+  .bottom-line .copyright {
+    display: block;
+    /* 44px button, 7px inset and 7px clearance on each side for centering. */
+    max-width: calc(100vw - 116px);
+    margin-inline: auto;
+    text-wrap: balance;
+  }
   #to-top {
     right: 7px;
   }

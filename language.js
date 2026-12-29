@@ -85,7 +85,7 @@ const locale = (() => {
     returnHome: { en: "← Back to home", es: "← Volver al inicio" },
     language: { en: "Language", es: "Idioma" },
     pause: { "pt-BR": "Pausar animações", en: "Pause animations", es: "Pausar animaciones" },
-    resume: { "pt-BR": "Retomar animações", en: "Resume animations", es: "Reanudar animaciones" },
+    resumeAnimations: { "pt-BR": "Retomar animações", en: "Resume animations", es: "Reanudar animaciones" },
     pauseTools: { "pt-BR": "Pausar faixa de competências", en: "Pause skills ticker", es: "Pausar la lista de herramientas" },
     resumeTools: { "pt-BR": "Retomar faixa de competências", en: "Resume skills ticker", es: "Reanudar la lista de herramientas" },
     pauseServices: { "pt-BR": "Pausar faixa de serviços", en: "Pause services ticker", es: "Pausar la lista de servicios" },

@@ -317,7 +317,7 @@ function rand(i) {
   return n - Math.floor(n);
 }
 function labelMotion() {
-  motion.title = locale.text(paused ? "resume" : "pause");
+  motion.title = locale.text(paused ? "resumeAnimations" : "pause");
   motion.setAttribute("aria-label", motion.title);
 }
 document.addEventListener("portfolio:language", () => {
