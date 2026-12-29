@@ -194,6 +194,10 @@
   rail.classList.add("enhanced");
   controls.hidden = false;
   show(0);
+  document.addEventListener("portfolio:language", () => {
+    show(selected);
+    layout();
+  });
   back.onclick = () => show(selected - 1);
   next.onclick = () => show(selected + 1);
   document.querySelector(".work-inner").addEventListener("keydown", (event) => {
