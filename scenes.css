@@ -1107,3 +1107,11 @@ body:has(dialog[open]) {
     gap: 0.25rem;
   }
 }
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1.6rem;
+}
+.project-links .editor-link { gap: .6rem; }

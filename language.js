@@ -1,9 +1,15 @@
 "use strict";
 
-// Portuguese stays in the HTML so the site also works without JavaScript.
+// Shared by the static page generator and live controls.
 const locale = (() => {
   const messages = {
-    page: { en: "Felipe Barbosa Franceliano | Data analyst and digital product developer", es: "Felipe Barbosa Franceliano | Analista de datos y desarrollador de productos digitales" },
+    page: { en: "Felipe Barbosa Franceliano | Data Analyst and Web Developer", es: "Felipe Barbosa Franceliano | Analista de datos y desarrollador web" },
+    description: {
+      en: "Felipe Barbosa Franceliano’s portfolio. Explore my work in data analysis with Python, SQL and Power BI and the websites I build for businesses.",
+      es: "Portafolio de Felipe Barbosa Franceliano. Conoce mi trabajo en análisis de datos con Python, SQL y Power BI y los sitios web que desarrollo para negocios."
+    },
+    details: { en: "View services", es: "Ver servicios" },
+    read: { en: "Read case study", es: "Leer el caso" },
     homeLink: { en: "felipebarbosa. Home", es: "felipebarbosa. Inicio" },
     sections: { en: "Sections", es: "Secciones" },
     home: { en: "Home", es: "Inicio" },
@@ -70,9 +76,9 @@ const locale = (() => {
     viewPrev: { en: "View previous certificate", es: "Ver el certificado anterior" },
     viewNext: { en: "View next certificate", es: "Ver el siguiente certificado" },
     privacy: { en: "Privacy Policy and Terms of Use", es: "Política de privacidad y términos de uso" },
-    updated: { en: "Last updated on December 28, 2026", es: "Última actualización el 28/12/2026" },
+    updated: { en: "Last updated on December 29, 2026", es: "Última actualización el 29/12/2026" },
     policy: { en: "Privacy Policy", es: "Política de privacidad" },
-    storage: { en: "When you choose a theme or language, your browser saves that preference on your device using localStorage and applies it on future visits. This portfolio does not send your choices to a server.", es: "Cuando eliges un tema o un idioma, el navegador guarda esa preferencia en el almacenamiento local (localStorage) de tu dispositivo para aplicarla en futuras visitas. Este portafolio no envía tus preferencias a un servidor." },
+    storage: { en: "When you choose a theme or language, your browser saves that preference on your device using localStorage and applies it on future visits. The theme stays on your device. When you open an English or Spanish page, the URL sent to the hosting provider includes the language.", es: "Cuando eliges un tema o un idioma, el navegador guarda esa preferencia en el almacenamiento local (localStorage) de tu dispositivo para aplicarla en futuras visitas. El tema se guarda en tu dispositivo. Al abrir una página en inglés o español, la dirección enviada al proveedor de alojamiento incluye el idioma." },
     clearPreferences: { en: "You can change your preferences in the menu or remove them by clearing this site’s data in your browser. If storage is blocked, your choices apply only until you reload the page.", es: "Puedes cambiar tus preferencias en el menú o eliminarlas borrando los datos de este sitio en el navegador. Si el almacenamiento está bloqueado, tus elecciones solo se mantienen hasta que recargues la página." },
     tracking: { en: "This portfolio uses no tracking cookies, visitor analytics or contact forms and has no database of its own.", es: "Este portafolio no usa cookies de seguimiento, herramientas de análisis de visitas ni formularios de contacto, y no tiene una base de datos propia." },
     terms: { en: "Terms of Use", es: "Términos de uso" },
@@ -97,25 +103,33 @@ const locale = (() => {
     center: { "pt-BR": "Centralizar", en: "Center", es: "Centrar" },
   };
 
+  if (typeof document === "undefined") {
+    module.exports = messages;
+    return;
+  }
+
   const storageKey = "portfolio.language";
-  const buttons = document.querySelectorAll(".languages button");
+  const links = [...document.querySelectorAll(".languages a")];
+  const root = new URL(".", document.currentScript.src);
+  const initial = document.documentElement.lang;
   let language = "pt-BR";
   const bindings = [];
 
   // Bind only the label itself. Keep nested SVGs, links and animated spans alive.
-  for (const name of ["text", "aria-label", "title", "alt"]) {
+  for (const name of ["text", "aria-label", "title", "alt", "content"]) {
     const attr = "data-i18n-" + name;
     for (const el of document.querySelectorAll("[" + attr + "]")) {
       const key = el.getAttribute(attr);
+      const pt = el.getAttribute("data-pt-" + name);
       if (name === "text") {
         const node = [...el.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.data.trim());
         const original = node.data;
         bindings.push(() => {
-          node.data = original.replace(original.trim(), () => messages[key][language] ?? original.trim());
+          node.data = original.replace(original.trim(), () => messages[key][language] ?? pt ?? original.trim());
         });
       } else {
         const original = el.getAttribute(name);
-        bindings.push(() => el.setAttribute(name, messages[key][language] ?? original));
+        bindings.push(() => el.setAttribute(name, messages[key][language] ?? pt ?? original));
       }
     }
   }
@@ -125,18 +139,50 @@ const locale = (() => {
     language = value;
     document.documentElement.lang = language;
     for (const update of bindings) update();
-    for (const button of buttons)
-      button.setAttribute("aria-pressed", String(button.lang === language));
+    if (!links.length) return; // The 404 page has no language routes.
+    for (const link of links)
+      link.setAttribute("aria-current", String(link.lang === language));
+    const target = new URL(language === "pt-BR" ? "./" : language + "/", root);
+    const canonical = document.querySelector('link[rel="alternate"][hreflang="' + language + '"]').href;
+    document.querySelector('link[rel="canonical"]').href = canonical;
+    document.querySelector('[property="og:url"]').content = canonical;
+    document.querySelector('[property="og:locale"]').content =
+      { "pt-BR": "pt_BR", en: "en_US", es: "es_ES" }[language];
+    const schema = document.querySelector('script[type="application/ld+json"]');
+    const graph = JSON.parse(schema.textContent);
+    const page = graph["@graph"].find(item => item["@type"] === "ProfilePage");
+    Object.assign(page, { url: canonical, inLanguage: language, name: document.title });
+    const person = graph["@graph"].find(item => item["@type"] === "Person");
+    person.jobTitle = messages.role[language]
+      ? messages.role[language] + " " + messages.products[language]
+      : "Analista de dados e desenvolvedor de produtos digitais";
+    schema.textContent = JSON.stringify(graph);
+    if (location.pathname !== target.pathname && /^https?:$/.test(location.protocol)) {
+      history.replaceState(history.state, "", target.pathname + location.search + location.hash);
+    }
     document.dispatchEvent(new Event("portfolio:language"));
   }
 
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      apply(button.lang);
+  // Keep the film, scroll and focus intact when swapping language in place.
+  // Resolve shared files before changing the document's directory.
+  if (links.length) {
+    for (const link of links) link.href = new URL(link.getAttribute("href"), location.href).href;
+    const files = '[src*="assets/"], [href*="assets/"], source[srcset], link[rel="icon"]';
+    for (const el of document.querySelectorAll(files)) {
+      for (const attr of ["src", "href", "srcset"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, new URL(el.getAttribute(attr), location.href).href);
+      }
+    }
+  }
+  for (const link of links) {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      apply(link.lang);
       try {
         localStorage.setItem(storageKey, language);
       } catch {
-        // The current page still works when storage is blocked.
+        // The selected URL remains usable without storage.
       }
     });
   }
@@ -144,10 +190,9 @@ const locale = (() => {
   try {
     saved = localStorage.getItem(storageKey);
   } catch {
-    // Keep the Portuguese HTML default.
+    // Keep the static language.
   }
-  if (saved) apply(saved);
-  const group = document.querySelector(".languages");
-  if (group) group.hidden = false;
+  language = initial;
+  if (initial === "pt-BR" && saved && saved !== initial) apply(saved);
   return { text: key => messages[key][language] };
 })();
