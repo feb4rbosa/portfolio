@@ -52,11 +52,12 @@ function labelTheme() {
   themeButton.title = locale.text(themes[document.documentElement.dataset.theme].next);
   themeButton.setAttribute("aria-label", themeButton.title);
 }
-function toggleTheme() {
+const themeKey = "portfolio.theme";
+function applyTheme(name) {
   const root = document.documentElement;
   const previous = themes[root.dataset.theme];
-  root.dataset.theme = previous.next;
-  const { poster, color } = themes[previous.next];
+  root.dataset.theme = name;
+  const { poster, color } = themes[name];
   if (poster !== previous.poster) {
     scene.querySelector("source").srcset = posters[poster][1];
     scene.querySelector("img").src = posters[poster][0];
@@ -64,7 +65,22 @@ function toggleTheme() {
   document.querySelector('meta[name="theme-color"]').content = color;
   labelTheme();
 }
-labelTheme();
+function toggleTheme() {
+  const next = themes[document.documentElement.dataset.theme].next;
+  applyTheme(next);
+  try {
+    localStorage.setItem(themeKey, next);
+  } catch {
+    // Keep the selected theme for this page if storage is blocked.
+  }
+}
+let savedTheme;
+try {
+  savedTheme = localStorage.getItem(themeKey);
+} catch {
+  // Use the default theme when browser storage is unavailable.
+}
+applyTheme(Object.hasOwn(themes, savedTheme) ? savedTheme : "dark");
 themeButton.onclick = () => {
   skip();
   if (stopped()) return toggleTheme();
