@@ -43,20 +43,28 @@ const posters = {
 };
 const themeButton = document.getElementById("theme");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-function toggleTheme() {
-  const light = document.documentElement.dataset.theme === "dark";
-  document.documentElement.dataset.theme = light ? "light" : "dark";
-  const mode = light ? "day" : "frame";
-  scene.querySelector("source").srcset = posters[mode][1];
-  scene.querySelector("img").src = posters[mode][0];
-  themeButton.setAttribute(
-    "aria-label",
-    light ? "Ativar tema escuro" : "Ativar tema claro",
-  );
-  document.querySelector('meta[name="theme-color"]').content = light
-    ? "#e5effa"
-    : "#050b18";
+const themes = {
+  dark: { next: "light", color: "#050b18", poster: "frame" },
+  light: { next: "reading", color: "#e5effa", poster: "day" },
+  reading: { next: "dark", color: "#F6F3EC", poster: "day" },
+};
+function labelTheme() {
+  themeButton.title = locale.text(themes[document.documentElement.dataset.theme].next);
+  themeButton.setAttribute("aria-label", themeButton.title);
 }
+function toggleTheme() {
+  const root = document.documentElement;
+  const previous = themes[root.dataset.theme];
+  root.dataset.theme = previous.next;
+  const { poster, color } = themes[previous.next];
+  if (poster !== previous.poster) {
+    scene.querySelector("source").srcset = posters[poster][1];
+    scene.querySelector("img").src = posters[poster][0];
+  }
+  document.querySelector('meta[name="theme-color"]').content = color;
+  labelTheme();
+}
+labelTheme();
 themeButton.onclick = () => {
   skip();
   if (stopped()) return toggleTheme();
@@ -95,7 +103,12 @@ function track(event) {
 }
 const mochi = document.getElementById("activate");
 const bands = document.querySelectorAll(".tools-band button");
+function labelBand(band) {
+  const action = band.getAttribute("aria-pressed") === "true" ? "resume" : "pause";
+  band.title = locale.text(action + (band.id === "tools-toggle" ? "Tools" : "Services"));
+}
 for (const band of bands) {
+  labelBand(band);
   band.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") band.dataset.hover = "";
   });
@@ -103,13 +116,7 @@ for (const band of bands) {
   band.onclick = () => {
     const hold = band.getAttribute("aria-pressed") !== "true";
     band.setAttribute("aria-pressed", String(hold));
-    band.setAttribute(
-      "title",
-      (hold ? "Retomar" : "Pausar") +
-        (band.id === "tools-toggle"
-          ? " faixa de competências"
-          : " faixa de serviços"),
-    );
+    labelBand(band);
   };
 }
 // A pointer target and an idle gesture never drive the face simultaneously.
@@ -293,6 +300,15 @@ function rand(i) {
   const n = Math.sin(i * 127.1 + 31.7) * 43758.5453;
   return n - Math.floor(n);
 }
+function labelMotion() {
+  motion.title = locale.text(paused ? "resume" : "pause");
+  motion.setAttribute("aria-label", motion.title);
+}
+document.addEventListener("portfolio:language", () => {
+  labelMotion();
+  labelTheme();
+  bands.forEach(labelBand);
+});
 function syncMotion() {
   cancelAnimationFrame(frame);
   frame = 0;
@@ -305,8 +321,7 @@ function syncMotion() {
   motion.hidden = reduced.matches;
   replayButton.disabled = mochi.disabled = stopped();
   for (const band of bands) band.disabled = stopped();
-  motion.title = paused ? "Retomar animações" : "Pausar animações";
-  motion.setAttribute("aria-label", motion.title);
+  labelMotion();
   motion
     .querySelector("path")
     .setAttribute(
@@ -511,7 +526,7 @@ function replay() {
   hero.classList.add("running");
   interrupt();
   const src =
-    document.documentElement.dataset.theme === "light"
+    document.documentElement.dataset.theme !== "dark"
       ? phone.matches
         ? "assets/daylight1.mp4"
         : "assets/daylight0.mp4"

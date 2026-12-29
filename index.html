@@ -15,7 +15,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8ElyvxMntJ83dgLy8Rcbpb/zFA9fQ3Dv5Vt25loUZo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#050b18" />
-    <title>
+    <title data-i18n-text="page">
       Felipe Barbosa Franceliano | Analista de dados e desenvolvedor de produtos
       digitais
     </title>
@@ -797,10 +797,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
   <link rel="stylesheet" href="scenes.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="preferences.css">
   </head>
   <body>
     <header class="toolbar">
-          <a
+          <a data-i18n-aria-label="homeLink"
             class="brand"
             href="#inicio"
             aria-label="felipebarbosa. Início"
@@ -826,16 +827,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               ><span class="brand-dot">.</span></span
             ></a
           >
-          <nav class="chapters" aria-label="Seções">
-      <a href="#inicio" aria-current="location">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#certificados">Certificados</a>
-      <a href="#contato">Contato</a>
+          <nav data-i18n-aria-label="sections" class="chapters" aria-label="Seções">
+      <a data-i18n-text="home" href="#inicio" aria-current="location">Início</a>
+      <a data-i18n-text="about" href="#sobre">Sobre</a>
+      <a data-i18n-text="projects" href="#projetos">Projetos</a>
+      <a data-i18n-text="certificates" href="#certificados">Certificados</a>
+      <a data-i18n-text="contact" href="#contato">Contato</a>
       <span aria-hidden="true"></span>
     </nav>
           <div class="header-actions">
-            <button
+            <div data-i18n-aria-label="language" class="languages" role="group" aria-label="Idioma" hidden>
+              <button type="button" lang="pt-BR" aria-label="PT, Português do Brasil" aria-pressed="true">PT</button>
+              <button type="button" lang="en" aria-label="EN, English" aria-pressed="false">EN</button>
+              <button type="button" lang="es" aria-label="ES, Español" aria-pressed="false">ES</button>
+            </div>
+            <button data-i18n-aria-label="replay" data-i18n-title="play"
               class="replay control"
               id="replay"
               aria-label="Reproduzir abertura novamente"
@@ -853,7 +859,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 /></svg
-              ><span>Rever abertura</span>
+              ><span data-i18n-text="watch">Rever abertura</span>
             </button>
             <button
               class="control motion"
@@ -894,6 +900,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               >
                 <path d="M20 15a8.5 8.5 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z" />
               </svg>
+              <svg class="book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+              </svg>
             </button>
           </div>
         </header>
@@ -922,24 +931,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <h1 class="launch name">
               <span>Felipe Barbosa</span> <span>Franceliano</span>
             </h1>
-            <p class="launch role">
+            <p data-i18n-text="role" class="launch role">
               Analista de dados e desenvolvedor de
               <span class="word-window">
-                <span style="--phase:0s">produtos digitais</span>
-                <span style="--phase:-12s" aria-hidden="true">sites</span>
-                <span style="--phase:-8s" aria-hidden="true">páginas</span>
-                <span style="--phase:-4s" aria-hidden="true">portfólios</span>
+                <span data-i18n-text="products" style="--phase:0s">produtos digitais</span>
+                <span data-i18n-text="web" style="--phase:-12s" aria-hidden="true">sites</span>
+                <span data-i18n-text="pages" style="--phase:-8s" aria-hidden="true">páginas</span>
+                <span data-i18n-text="portfolios" style="--phase:-4s" aria-hidden="true">portfólios</span>
               </span>
             </p>
             <div class="launch calls">
-              <a
+              <a data-i18n-text="linkedin"
                 class="primary"
                 href="https://linkedin.com/in/felipe-barbosa-franceliano"
                 target="_blank"
                 rel="noopener"
                 >Ver LinkedIn</a
               >
-              <a
+              <a data-i18n-text="talk"
                 class="secondary"
                 href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site."
                 target="_blank"
@@ -947,7 +956,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 >Falar sobre um projeto</a
               >
             </div>
-            <div
+            <div data-i18n-aria-label="social"
               role="group"
               class="launch social"
               aria-label="Redes sociais e contato"
@@ -1023,7 +1032,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                     d="M8.4 7.7c-.7.6-.9 1.2-.6 2 .8 2.7 2.7 4.6 5.4 5.5.8.3 1.7 0 2.5-.8l.3-.9-2.3-1.3-.9 1c-1.5-.7-2.7-1.8-3.3-3.3l.9-.9-1.1-2.1z"
                   /></svg
               ></a>
-              <a href="mailto:felipefranceliano@gmail.com" aria-label="E-mail"
+              <a data-i18n-aria-label="email" href="mailto:felipefranceliano@gmail.com" aria-label="E-mail"
                  rel="noopener noreferrer"><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
@@ -1037,7 +1046,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               ></a>
             </div>
           </div>
-          <div
+          <div data-i18n-aria-label="laptop"
             class="scene"
             id="scene"
             aria-label="Notebook iluminado com Mochi na barra da tela"
@@ -1051,7 +1060,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               </picture>
               <video muted playsinline aria-hidden="true" disablepictureinpicture></video>
               <div class="film-edge" aria-hidden="true"><div class="ambient"></div></div>
-<button id="emblem" type="button" aria-label="Tocar no fone do Mochi" hidden>
+<button data-i18n-aria-label="headphones" id="emblem" type="button" aria-label="Tocar no fone do Mochi" hidden>
 <svg viewBox="0 0 200 200" aria-hidden="true">
 <defs><linearGradient id="porcelain" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f2f6fa"/><stop offset="1" stop-color="#b3bdcc"/></linearGradient></defs>
 <g class="beat"><g class="breath"><rect x="39" y="65" width="122" height="93" rx="42" fill="url(#porcelain)"/>
@@ -1062,7 +1071,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <path class="accent-wave" d="M13 96Q5 112 13 128M187 96Q195 112 187 128"/>
 </g></svg></button>
               <span class="screen-core"></span>
-<button id="activate" class="mochi" aria-label="Brincar com Mochi" type="button">
+<button data-i18n-aria-label="mochi" id="activate" class="mochi" aria-label="Brincar com Mochi" type="button">
   <svg viewBox="0 0 180 120" aria-hidden="true">
     <g class="hop"><g class="head"><g class="sway">
       <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
@@ -1091,69 +1100,69 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section class="chapter bio" id="sobre" aria-labelledby="bio-heading" tabindex="-1">
   <div class="spread">
     <div class="identity">
-      <span class="ghost" aria-hidden="true">SOBRE</span>
-      <div class="portrait"><img src="assets/felipe.webp" alt="Retrato de Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
-      <h2 id="bio-heading"><span>Sobre mim</span></h2>
+      <span data-i18n-text="ghost" class="ghost" aria-hidden="true">SOBRE</span>
+      <div class="portrait"><img data-i18n-alt="portrait" src="assets/felipe.webp" alt="Retrato de Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
+      <h2 id="bio-heading"><span data-i18n-text="bio">Sobre mim</span></h2>
       <p class="place">Rio Grande da Serra, SP</p>
     </div>
     <div class="story">
-      <p>Sou Felipe Barbosa Franceliano, formado em Informática para Negócios pela FATEC Mauá. Trabalho com análise de dados e desenvolvo sites, páginas e portfólios para negócios.</p>
-      <p>Uso SQL e Python para juntar dados de fontes diferentes e corrigir inconsistências. No Excel e no Power BI, comparo períodos e detalho os indicadores para entender o que mudou e decidir onde agir primeiro.</p>
-      <p>Desenvolvo produtos web práticos com foco em experiência e agilidade, como o Checklist CCXP, que reúne mapa, brindes e roteiro do evento em um só lugar; o site da MaraMária, estruturado para converter a apresentação dos tratamentos em agendamentos diretos pelo WhatsApp; e o Zipy, um conversor inteligente de arquivos que processa documentos com rapidez e privacidade no navegador.</p>
-      <a class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano" rel="noopener noreferrer">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
+      <p data-i18n-text="intro">Sou Felipe Barbosa Franceliano, formado em Informática para Negócios pela FATEC Mauá. Trabalho com análise de dados e desenvolvo sites, páginas e portfólios para negócios.</p>
+      <p data-i18n-text="data">Uso SQL e Python para juntar dados de fontes diferentes e corrigir inconsistências. No Excel e no Power BI, comparo períodos e detalho os indicadores para entender o que mudou e decidir onde agir primeiro.</p>
+      <p data-i18n-text="work">Desenvolvo produtos web práticos com foco em experiência e agilidade, como o Checklist CCXP, que reúne mapa, brindes e roteiro do evento em um só lugar; o site da MaraMária, estruturado para converter a apresentação dos tratamentos em agendamentos diretos pelo WhatsApp; e o Zipy, um conversor inteligente de arquivos que processa documentos com rapidez e privacidade no navegador.</p>
+      <a data-i18n-text="profile" class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano" rel="noopener noreferrer">Meu perfil no LinkedIn <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
 <section class="chapter work" id="projetos" aria-labelledby="work-heading" tabindex="-1">
   <div class="work-inner">
     <div class="work-top">
-      <h2 id="work-heading"><i aria-hidden="true">Projetos</i><span>Projetos</span></h2>
+      <h2 id="work-heading"><i data-i18n-text="projects" aria-hidden="true">Projetos</i><span data-i18n-text="projects">Projetos</span></h2>
       <div class="pager" hidden>
         <output aria-atomic="true"></output>
-        <button type="button" aria-label="Projeto anterior" aria-controls="rail">←</button>
-        <button type="button" aria-label="Próximo projeto" aria-controls="rail">→</button>
+        <button data-i18n-aria-label="previousProject" type="button" aria-label="Projeto anterior" aria-controls="rail">←</button>
+        <button data-i18n-aria-label="nextProject" type="button" aria-label="Próximo projeto" aria-controls="rail">→</button>
       </div>
     </div>
-    <div id="rail" tabindex="0" role="group" aria-label="Projetos em destaque">
+    <div data-i18n-aria-label="featured" id="rail" tabindex="0" role="group" aria-label="Projetos em destaque">
       <article>
-        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/ccxp.webp" alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa"></div>
-        <div class="caption"><p class="status">Publicado</p><h3>Checklist CCXP</h3>
-          <p>Você escolhe o dia do evento, monta seu roteiro e consulta o mapa oficial e os pontos de distribuição de brindes. Dá para instalar o checklist no celular.</p>
-          <a class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/" rel="noopener noreferrer">Abrir o checklist <span aria-hidden="true">↗</span></a>
+        <div class="shot"><img data-i18n-alt="ccxpAlt" width="1280" height="800" loading="lazy" src="assets/ccxp.webp" alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa"></div>
+        <div class="caption"><p data-i18n-text="live" class="status">Publicado</p><h3>Checklist CCXP</h3>
+          <p data-i18n-text="ccxp">Você escolhe o dia do evento, monta seu roteiro e consulta o mapa oficial e os pontos de distribuição de brindes. Dá para instalar o checklist no celular.</p>
+          <a data-i18n-text="openList" class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/" rel="noopener noreferrer">Abrir o checklist <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
-        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/zipy.webp" alt="Tela do Zipy com seleção de formatos e área para soltar arquivos"></div>
-        <div class="caption"><p class="status">Publicado</p><h3>Zipy</h3>
-          <p>Arraste ou cole um arquivo para converter Word em PDF ou Excel em CSV. Você também pode juntar vários PDFs em um só documento.</p>
-          <a class="editor-link" href="https://zipyapp.lovable.app/" rel="noopener noreferrer">Abrir o Zipy <span aria-hidden="true">↗</span></a>
+        <div class="shot"><img data-i18n-alt="zipyAlt" width="1280" height="800" loading="lazy" src="assets/zipy.webp" alt="Tela do Zipy com seleção de formatos e área para soltar arquivos"></div>
+        <div class="caption"><p data-i18n-text="live" class="status">Publicado</p><h3>Zipy</h3>
+          <p data-i18n-text="zipy">Arraste ou cole um arquivo para converter Word em PDF ou Excel em CSV. Você também pode juntar vários PDFs em um só documento.</p>
+          <a data-i18n-text="openZipy" class="editor-link" href="https://zipyapp.lovable.app/" rel="noopener noreferrer">Abrir o Zipy <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
-        <div class="shot"><img width="1280" height="800" loading="lazy" src="assets/maramaria.webp" alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento"></div>
-        <div class="caption"><p class="status">Publicado</p><h3>MaraMária</h3>
-          <p>Fiz o site da MaraMária para que as pessoas possam conhecer cada tipo de massagem e marcar um horário direto pelo WhatsApp.</p>
-          <a class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta" rel="noopener noreferrer">Visitar o site <span aria-hidden="true">↗</span></a>
+        <div class="shot"><img data-i18n-alt="maraAlt" width="1280" height="800" loading="lazy" src="assets/maramaria.webp" alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento"></div>
+        <div class="caption"><p data-i18n-text="live" class="status">Publicado</p><h3>MaraMária</h3>
+          <p data-i18n-text="mara">Fiz o site da MaraMária para que as pessoas possam conhecer cada tipo de massagem e marcar um horário direto pelo WhatsApp.</p>
+          <a data-i18n-text="visit" class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta" rel="noopener noreferrer">Visitar o site <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article>
         <div class="blueprint" aria-hidden="true">BI</div>
-        <div class="caption"><p class="status">Em construção</p><h3>Dashboard Analytics</h3>
-          <p>Estou desenvolvendo um painel para pequenas e médias empresas acompanharem seus indicadores. Uso Python e Pandas para tratar os dados, Plotly para os gráficos e Streamlit para a interface.</p>
+        <div class="caption"><p data-i18n-text="progress" class="status">Em construção</p><h3>Dashboard Analytics</h3>
+          <p data-i18n-text="dashboard">Estou desenvolvendo um painel para pequenas e médias empresas acompanharem seus indicadores. Uso Python e Pandas para tratar os dados, Plotly para os gráficos e Streamlit para a interface.</p>
         </div>
       </article>
     </div>
-    <a class="editor-link inquiry" href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site." target="_blank" rel="noopener noreferrer">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+    <a data-i18n-text="inquiry" class="editor-link inquiry" href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site." target="_blank" rel="noopener noreferrer">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 <section class="chapter training" id="certificados" aria-labelledby="training-heading" tabindex="-1">
  <div class="archive">
   <div class="work-top">
-    <h2 id="training-heading"><i aria-hidden="true">Certificados</i><span>Certificados</span></h2>
+    <h2 id="training-heading"><i data-i18n-text="certificates" aria-hidden="true">Certificados</i><span data-i18n-text="certificates">Certificados</span></h2>
     <div class="pager cert-controls" hidden>
      <output aria-live="polite"></output>
-     <button aria-controls="fan" aria-label="Certificado anterior">←</button>
-     <button aria-controls="fan" aria-label="Próximo certificado">→</button>
+     <button data-i18n-aria-label="previousCert" aria-controls="fan" aria-label="Certificado anterior">←</button>
+     <button data-i18n-aria-label="nextCert" aria-controls="fan" aria-label="Próximo certificado">→</button>
     </div>
   </div>
   <div id="fan"><a href="assets/cursos/dados.webp" data-provider="Santander" data-course="Introdução à Ciência de Dados"><img src="assets/cursos/dados.webp" alt="Introdução à Ciência de Dados, Santander" width="1280" height="960" loading="lazy" decoding="async"></a>
@@ -1168,22 +1177,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a href="assets/cursos/sebrae.svg" data-provider="Sebrae · 3 horas" data-course="Qualidade no Atendimento ao Cliente"><img src="assets/cursos/sebrae.svg" alt="Qualidade no Atendimento ao Cliente, Sebrae, 3 horas" width="1280" height="960" loading="lazy" decoding="async"></a></div>
   <div class="legend" hidden>
    <div aria-live="polite"><strong></strong><span></span></div>
-   <button class="editor-link" id="zoom">Ampliar <span aria-hidden="true">⤢</span></button>
+   <button data-i18n-text="zoom" class="editor-link" id="zoom">Ampliar <span aria-hidden="true">⤢</span></button>
   </div>
  </div>
 </section>
 <div class="tools-band services">
 <button id="services-toggle" type="button" aria-pressed="false" title="Pausar faixa de serviços">
-<span class="tools-track"><span><span>Sites</span> <span>Páginas</span> <span>Portfólios</span> <span>Dashboards</span> <span>Relatórios</span> <span>Automação</span> <span>Análise de dados</span></span><span aria-hidden="true"><span>Sites</span> <span>Páginas</span> <span>Portfólios</span> <span>Dashboards</span> <span>Relatórios</span> <span>Automação</span> <span>Análise de dados</span></span></span>
+<span class="tools-track"><span><span data-i18n-text="sites">Sites</span> <span data-i18n-text="pageService">Páginas</span> <span data-i18n-text="portfolioService">Portfólios</span> <span data-i18n-text="dashboards">Dashboards</span> <span data-i18n-text="reports">Relatórios</span> <span data-i18n-text="automation">Automação</span> <span data-i18n-text="analysis">Análise de dados</span></span><span aria-hidden="true"><span data-i18n-text="sites">Sites</span> <span data-i18n-text="pageService">Páginas</span> <span data-i18n-text="portfolioService">Portfólios</span> <span data-i18n-text="dashboards">Dashboards</span> <span data-i18n-text="reports">Relatórios</span> <span data-i18n-text="automation">Automação</span> <span data-i18n-text="analysis">Análise de dados</span></span></span>
 </button>
 </div>
 <section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
  <div class="archive">
-  <h2 id="reach-heading"><i aria-hidden="true">Contato</i><span>Contato</span></h2>
+  <h2 id="reach-heading"><i data-i18n-text="contact" aria-hidden="true">Contato</i><span data-i18n-text="contact">Contato</span></h2>
   <div class="channels">
     <a href="https://www.linkedin.com/in/felipe-barbosa-franceliano/" rel="noopener noreferrer">
-      <strong>Vagas em análise de dados</strong>
-      <span><svg
+      <strong data-i18n-text="jobs">Vagas em análise de dados</strong>
+      <span data-i18n-text="network"><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="currentColor"
@@ -1193,8 +1202,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   /></svg>Falar pelo LinkedIn</span><b aria-hidden="true">↗</b>
     </a>
     <a href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20ou%20produto%20digital." target="_blank" rel="noopener noreferrer">
-      <strong>Sites, páginas e portfólios</strong>
-      <span><svg
+      <strong data-i18n-text="services">Sites, páginas e portfólios</strong>
+      <span data-i18n-text="quote"><svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1211,8 +1220,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                   /></svg>Pedir orçamento pelo WhatsApp</span><b aria-hidden="true">↗</b>
     </a>
     <a href="assets/curriculo-felipe-franceliano.pdf" download="Felipe-Franceliano-Analista-de-Dados.pdf">
-      <strong>Currículo em PDF</strong>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <strong data-i18n-text="resume">Currículo em PDF</strong>
+      <span data-i18n-text="download"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
         <path d="M5 2h10l5 5v15H5zM15 2v6h5M8 12h9M8 16h7"/>
       </svg>Baixar currículo</span><b aria-hidden="true">↓</b>
     </a>
@@ -1222,27 +1231,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </div>
 </section>
-<a id="to-top" href="#inicio" aria-label="Voltar ao início" title="Voltar ao início" hidden>
+<a data-i18n-aria-label="top" data-i18n-title="top" id="to-top" href="#inicio" aria-label="Voltar ao início" title="Voltar ao início" hidden>
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 20V4M5 11l7-7 7 7"/>
   </svg>
 </a>
 </main>
 <dialog id="viewer" aria-labelledby="doc-title">
- <header><h2 id="doc-title" aria-live="polite"></h2><form method="dialog"><button aria-label="Fechar certificado" autofocus>×</button></form></header>
+ <header><h2 id="doc-title" aria-live="polite"></h2><form method="dialog"><button data-i18n-aria-label="close" aria-label="Fechar certificado" autofocus>×</button></form></header>
  <img alt="">
- <div class="pager"><button aria-label="Ver certificado anterior">←</button><output></output><button aria-label="Ver próximo certificado">→</button></div>
+ <div class="pager"><button data-i18n-aria-label="viewPrev" aria-label="Ver certificado anterior">←</button><output></output><button data-i18n-aria-label="viewNext" aria-label="Ver próximo certificado">→</button></div>
 </dialog>
     <footer class="bottom-line">
-      <details><summary>Privacidade e termos de uso</summary>
- <p>Este portfólio não define cookies, não usa ferramentas de análise e não tem formulário de contato. O tema e as animações voltam ao padrão quando você recarrega a página.</p>
- <p>O GitHub Pages registra o endereço IP de quem visita o site para fins de segurança. Sites externos, como LinkedIn e WhatsApp, têm suas próprias políticas. Se você me enviar uma mensagem, usarei os dados enviados para responder ao seu contato.</p>
- <p>Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para <a href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>.</p>
+      <details><summary data-i18n-text="privacy">Privacidade e termos de uso</summary>
+ <p data-i18n-text="storage">Este portfólio não define cookies, não usa ferramentas de análise e não tem formulário de contato. Se você escolher um idioma, o navegador salva essa preferência localmente. O tema e as animações voltam ao padrão quando você recarrega a página.</p>
+ <p data-i18n-text="hosting">O GitHub Pages registra o endereço IP de quem visita o site para fins de segurança. Sites externos, como LinkedIn e WhatsApp, têm suas próprias políticas. Se você me enviar uma mensagem, usarei os dados enviados para responder ao seu contato.</p>
+ <p data-i18n-text="rights">Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para <a href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>.</p>
  </details>
- <span class="copyright"
+ <span data-i18n-text="copyright" class="copyright"
         >© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados.</span
       >
     </footer>
+  <script src="language.js"></script>
   <script src="camera.js"></script>
   <script src="opening.js"></script>
   <script src="scenes.js"></script>

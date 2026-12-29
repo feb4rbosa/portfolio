@@ -10,6 +10,31 @@
     origin = null;
   const count = cards.length;
   const zoom = document.querySelector("#zoom");
+  // Translate captions only. The original documents stay intact.
+  const courses = {
+    "Introdução à Ciência de Dados": { en: "Introduction to Data Science", es: "Introducción a la ciencia de datos" },
+    "Python Essentials 1": { es: "Fundamentos de Python 1" },
+    "JavaScript Essentials 1": { es: "Fundamentos de JavaScript 1" },
+    "JavaScript Essentials 2": { es: "Fundamentos de JavaScript 2" },
+    "Endpoint Security": { es: "Seguridad de endpoints" },
+    "GitHub Foundations": { es: "Fundamentos de GitHub" },
+    "Intermediate Git": { es: "Git intermedio" },
+    "Imersão Agentes IA": { en: "AI Agents Workshop", es: "Taller de agentes de IA" },
+    "Intensivão de Claude": { en: "Claude Intensive Course", es: "Curso intensivo de Claude" },
+    "Qualidade no Atendimento ao Cliente": { en: "Customer Service Quality", es: "Calidad en la atención al cliente" },
+  };
+  const originals = cards.map(card => ({ ...card.dataset }));
+  function translateCourses() {
+    const lang = document.documentElement.lang;
+    cards.forEach((card, i) => {
+      const { course, provider } = originals[i];
+      card.dataset.course = courses[course]?.[lang] ?? course;
+      card.dataset.provider = lang === "en" ? provider.replace("3 horas", "3 hours") : provider;
+      card.querySelector("img").alt = card.dataset.course + ", " + card.dataset.provider;
+    });
+    select(index);
+  }
+  document.addEventListener("portfolio:language", translateCourses);
   function select(n) {
     index = (n + count) % count;
     cards.forEach((a, i) => {
@@ -29,7 +54,7 @@
       a.inert = Math.abs(d) > 2;
       a.setAttribute(
         "aria-label",
-        (d === 0 ? "Ampliar " : "Centralizar ") + a.dataset.course,
+        locale.text(d === 0 ? "enlarge" : "center") + " " + a.dataset.course,
       );
     });
     const item = cards[index],
@@ -115,7 +140,7 @@
       else select(target);
     };
   }
-  select(0);
+  translateCourses();
   fan.classList.add("cylinder");
   controls.hidden = count === 1;
   legend.hidden = false;

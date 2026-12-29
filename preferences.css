@@ -1,0 +1,100 @@
+.languages:not([hidden]) {
+  display: flex;
+  align-items: center;
+}
+.languages button {
+  position: relative;
+  min-width: 32px;
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: .76rem;
+  font-weight: 600;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+.languages button + button::before {
+  content: "";
+  position: absolute;
+  inset: 32% auto 32% 0;
+  border-left: 1px solid var(--line);
+}
+.languages button:hover,
+.languages button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.languages button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .38em;
+}
+.languages button:focus-visible { outline-offset: -2px; }
+
+/* Reserve space for the translated navigation before collapsing to two rows. */
+@media (min-width: 1051px) and (max-width: 1320px) {
+  .toolbar .replay span { display: none; }
+  .toolbar .replay { width: 41px; padding: 0; }
+  .toolbar .header-actions { gap: 2px; }
+  .toolbar .chapters a { padding-inline: 8px; }
+}
+@media (max-width: 420px) {
+  .toolbar .header-actions .control { width: 32px; }
+  .languages button { min-width: 27px; padding-inline: 3px; }
+  .toolbar .chapters a { font-size: clamp(.72rem, 3.25vw, .85rem); padding-inline: 2px; }
+}
+@media (max-width: 360px) {
+  .toolbar .brand { gap: 4px; font-size: .86rem; }
+  .toolbar .header-actions .control { width: 29px; }
+  .languages button { min-width: 25px; }
+}
+
+#theme .book, [data-theme="light"] #theme .moon,
+[data-theme="reading"] #theme .sun { display: none; }
+[data-theme="light"] #theme .book,
+[data-theme="reading"] #theme .moon { display: block; }
+
+html[data-theme="reading"] {
+  color-scheme: light;
+  --bg: #F6F3EC;
+  --bg2: #f0ede6;
+  --text: #141E30;
+  --muted: #314058;
+  --line: rgb(20 30 48 / 20%);
+  --accent: #0757c9;
+  --blue: #105ed5;
+  --button: #14345f;
+  --buttonText: #fff;
+  --metal: #738096;
+  --glow: #498af2;
+  --header: #faf8f3;
+  --edge: #71879c;
+  --light: #125fcc;
+  --wash: #dce4ee;
+  --depth: #eeece6;
+}
+[data-theme="reading"] .ambient { background: var(--bg); }
+[data-theme="reading"] .ambient::after { background: none; }
+[data-theme="reading"] .texture { opacity: .015; }
+[data-theme="reading"] #traces { opacity: .26; }
+[data-theme="reading"] #snow span { color: rgb(55 112 164 / 30%); }
+[data-theme="reading"] .running :is(.role, .name) { text-shadow: none; }
+[data-theme="reading"] .word-window { color: var(--accent); }
+[data-theme="reading"] .portrait::after { border-color: var(--light); }
+html[data-theme="reading"] .bolt { filter: drop-shadow(0 1px 1px #141e3033); }
+
+/* Fade the ice background into paper while keeping the notebook and beams in color. */
+[data-theme="reading"] .film :is(img, video) {
+  --fade: ellipse 38% 65% at var(--cx) var(--cy);
+  mask-image:
+    radial-gradient(var(--fade), black 56%, transparent 100%),
+    linear-gradient(transparent, black 12% 88%, transparent),
+    linear-gradient(90deg, transparent, black 6% 96%, transparent);
+  mask-composite: intersect;
+}
+[data-theme="reading"] .film video {
+  --fade: ellipse 64% 66% at 56% 50%;
+}
+@media (max-width: 850px) {
+  [data-theme="reading"] .film :is(img, video) {
+    --fade: ellipse 70% 52% at 50% 45%;
+  }
+}
