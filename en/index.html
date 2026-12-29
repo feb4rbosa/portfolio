@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="google-site-verification" content="06nnX5FLXe3oTWRpqJ837rfzbWU4Ut_nEjr_xN0ohj0" />
+    <style>html.loading-scene .experience, html.loading-scene .thread { visibility: hidden }</style>
+    <script>
+      document.documentElement.classList.add("loading-scene");
+      setTimeout(() => document.documentElement.classList.remove("loading-scene"), 2500);
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8ElyvxMntJ83dgLy8Rcbpb/zFA9fQ3Dv5Vt25loUZo0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#050b18" />
+    <!-- SEO -->
+    <title data-i18n-text="page" data-pt-text="Felipe Barbosa Franceliano | Analista de Dados e Desenvolvedor Web">Felipe Barbosa Franceliano | Data Analyst and Web Developer</title>
+    <meta name="description" data-i18n-content="description" data-pt-content="Portfólio de Felipe Barbosa Franceliano, analista de dados e desenvolvedor web. Conheça meu trabalho com Python, SQL, Power BI e criação de sites para negócios." content="Felipe Barbosa Franceliano’s portfolio. Explore my work in data analysis with Python, SQL and Power BI and the websites I build for businesses.">
+    <link rel="canonical" href="https://feb4rbosa.github.io/portfolio/en/">
+    <link rel="alternate" hreflang="pt-BR" href="https://feb4rbosa.github.io/portfolio/">
+    <link rel="alternate" hreflang="en" href="https://feb4rbosa.github.io/portfolio/en/">
+    <link rel="alternate" hreflang="es" href="https://feb4rbosa.github.io/portfolio/es/">
+    <link rel="alternate" hreflang="x-default" href="https://feb4rbosa.github.io/portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://feb4rbosa.github.io/portfolio/en/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" data-i18n-content="page" data-pt-content="Felipe Barbosa Franceliano | Analista de Dados e Desenvolvedor Web" content="Felipe Barbosa Franceliano | Data Analyst and Web Developer">
+    <meta property="og:description" data-i18n-content="description" data-pt-content="Portfólio de Felipe Barbosa Franceliano, analista de dados e desenvolvedor web. Conheça meu trabalho com Python, SQL, Power BI e criação de sites para negócios." content="Felipe Barbosa Franceliano’s portfolio. Explore my work in data analysis with Python, SQL and Power BI and the websites I build for businesses.">
+    <meta property="og:image" content="https://feb4rbosa.github.io/portfolio/assets/compartilhar.jpg">
+    <meta property="og:image:alt" content="Felipe Barbosa Franceliano">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://feb4rbosa.github.io/portfolio/#website","url":"https://feb4rbosa.github.io/portfolio/","name":"Felipe Barbosa Franceliano","inLanguage":["pt-BR","en","es"]},{"@type":"Person","@id":"https://feb4rbosa.github.io/portfolio/#felipe","name":"Felipe Barbosa Franceliano","url":"https://feb4rbosa.github.io/portfolio/","image":"https://feb4rbosa.github.io/portfolio/assets/felipe.webp","alumniOf":{"@type":"CollegeOrUniversity","name":"FATEC Mauá"},"knowsAbout":["SQL","Python","Power BI","Excel","JavaScript"],"sameAs":["https://github.com/feb4rbosa","https://www.linkedin.com/in/felipe-barbosa-franceliano/","https://www.instagram.com/feb4rbosa/"],"jobTitle":"Data analyst and digital product developer"},{"@type":"ProfilePage","url":"https://feb4rbosa.github.io/portfolio/en/","name":"Felipe Barbosa Franceliano | Data Analyst and Web Developer","inLanguage":"en","isPartOf":{"@id":"https://feb4rbosa.github.io/portfolio/#website"},"author":{"@id":"https://feb4rbosa.github.io/portfolio/#felipe"},"mainEntity":{"@id":"https://feb4rbosa.github.io/portfolio/#felipe"}}]}</script>
+    <!-- /SEO -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+    <style>
+      .scene {
+        height: auto;
+        aspect-ratio: 1.06;
+        max-height: none;
+        min-height: 0;
+        justify-self: center;
+        max-width: 80svh;
+        margin: 0;
+      }
+      @media (max-width: 850px) {
+        .scene {
+          max-width: 30rem;
+          aspect-ratio: 1.2;
+        }
+        .hero-copy {
+          margin-top: 1rem;
+        }
+      }
+      @keyframes dolly {
+        to {
+          translate: 0 -2.5vh;
+          scale: 1.045;
+        }
+      }
+      @keyframes drift {
+        to {
+          translate: 0 4vh;
+        }
+      }
+      @keyframes lift {
+        to {
+          translate: 0 -1vh;
+        }
+      }
+      @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .experience:not(.still) .scene {
+            animation: dolly linear both;
+            animation-timeline: scroll(root);
+          }
+          .experience:not(.still) .ambient {
+            animation: drift linear both;
+            animation-timeline: scroll(root);
+          }
+          .experience:not(.still) .hero-copy {
+            animation: lift linear both;
+            animation-timeline: scroll(root);
+          }
+        }
+      }
+      ::view-transition-group(root) {
+        animation-duration: 0.28s;
+      }
+      .still *,
+      .still *::after,
+      .still *::before {
+        animation: none !important;
+        transition: none !important;
+      }
+      .still #snow {
+        visibility: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+        #replay,
+        #snow {
+          display: none;
+        }
+      }
+      #traces {
+        transition: transform 360ms cubic-bezier(.22,.61,.36,1);
+      }
+      @media (max-width: 850px) {
+        #traces {
+          height: 55%;
+          mask-image: linear-gradient(black 70%, transparent);
+        }
+      }
+    </style>
+
+    <style>
+      :root {
+        --pad: clamp(1.25rem, 5.8vw, 7rem);
+      }
+      :root {
+        font-family: Portfolio, Inter, "Segoe UI", Arial, sans-serif;
+        color-scheme: dark;
+        --bg: #050a16;
+        --bg2: #081225;
+        --text: #eff5ff;
+        --muted: #9aacbf;
+        --line: rgba(166, 204, 255, 0.16);
+        --accent: #70c6ff;
+        --blue: #227cff;
+        --button: #deedff;
+        --buttonText: #071324;
+        --metal: #404e64;
+        --glow: #116cf4;
+        --header: #0c1524;
+        --edge: #b7d9fc;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 5px;
+      }
+      button {
+        cursor: pointer;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+      [data-theme="light"] {
+        color-scheme: light;
+        --bg: #e5effa;
+        --bg2: #f6faff;
+        --text: #12283d;
+        --muted: #46607b;
+        --line: rgba(31, 69, 107, 0.17);
+        --accent: #145ec7;
+        --blue: #1766da;
+        --button: #10386c;
+        --buttonText: #fff;
+        --metal: #778ca3;
+        --glow: #579dff;
+        --header: #f0f6ff;
+        --edge: #7d9db9;
+      }
+      .toolbar {
+        z-index: 10;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 1800px;
+        padding: 27px clamp(24px, 5vw, 90px);
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        white-space: nowrap;
+      }
+      .brand-muted {
+        color: var(--muted);
+        font-weight: 550;
+      }
+      .brand-dot {
+        color: var(--accent);
+      }
+      .bolt {
+        width: 23px;
+        height: 34px;
+        overflow: visible;
+        filter: drop-shadow(0 0 4px #ffbd2480);
+      }
+      .bolt-aura {animation: breathe 4.8s ease-in-out infinite}
+      .current {stroke-dasharray: 20 160;animation: charge 4.8s ease-in-out infinite}
+      .arcs {animation: sparks 4.8s ease-out infinite;opacity:0}
+      @keyframes breathe {0%,100%{opacity:.26}50%{opacity:.74}}
+      @keyframes charge {0%,22%{stroke-dashoffset:22}58%,100%{stroke-dashoffset:-145}}
+      @keyframes sparks {
+        0%,31%,60%,100%{opacity:0;stroke-dashoffset:46}
+        39%{opacity:.9;stroke-dashoffset:20}
+        52%{opacity:.25;stroke-dashoffset:0}
+      }
+      .header-actions {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .control {
+        border: 1px solid var(--line);
+        background: transparent;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        height: 41px;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          color 0.2s;
+        color: var(--muted);
+      }
+      .control:hover {
+        color: var(--text);
+        border-color: var(--accent);
+        background: var(--header);
+      }
+      .replay {
+        padding: 0 15px;
+        font-size: 13px;
+      }
+      .theme {
+        width: 41px;
+      }
+      .moon {
+        display: none;
+      }
+      [data-theme="light"] .sun {
+        display: none;
+      }
+      [data-theme="light"] .moon {
+        display: block;
+      }
+      .calls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .calls a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 7px;
+        padding: 15px 18px;
+        min-height: 52px;
+        font-weight: 650;
+        font-size: 14px;
+        transition:
+          background 0.2s,
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .calls a:hover {
+        transform: translateY(-2px);
+      }
+      .primary {
+        background: var(--button);
+        color: var(--buttonText);
+        box-shadow: 0 6px 32px #2580ff24;
+      }
+      .primary:hover {
+        background: var(--accent);
+      }
+      .secondary {
+        border: 1px solid var(--line);
+        color: var(--text);
+        background: rgba(89, 141, 221, 0.06);
+      }
+      .secondary:hover {
+        border-color: var(--accent);
+      }
+      .social {
+        display: flex;
+        gap: 10px;
+        margin-top: 31px;
+      }
+      .social a {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        transition:
+          color 0.2s,
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .social a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .social svg {
+        width: 19px;
+        height: 19px;
+      }
+      html[data-theme="dark"] {
+        --bg: #030811;
+        --text: #f3f7ff;
+        --accent: #85cfff;
+        --muted: #b7c8df;
+        --pad: clamp(1.25rem, 5.8vw, 7rem);
+      }
+      @supports (color: oklch(80% 0.1 233)) {
+        :root {
+          --accent: oklch(83% 0.11 235);
+        }
+        [data-theme="light"] {
+          --accent: oklch(44% 0.15 256);
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sequence {
+        min-height: 118svh;
+      }
+      .experience {
+        position: sticky;
+        top: 0;
+        isolation: isolate;
+        overflow: clip;
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: 1fr;
+        background: var(--bg);
+      }
+      .ambient,
+      .texture,
+      #traces,
+      #snow {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .ambient {
+        z-index: -3;
+        background:
+          radial-gradient(ellipse at 80% 58%, #005be855, transparent 45%),
+          linear-gradient(
+            119deg,
+            transparent 43%,
+            #428fff15 62%,
+            transparent 75%
+          ),
+          radial-gradient(ellipse at 73% 0, #16426f85, transparent 50%);
+      }
+      .ambient:after {
+        content: "";
+        position: absolute;
+        inset: 68% 0 0;
+        background:
+          radial-gradient(ellipse at 75% 25%, #197af83b, transparent 42%),
+          linear-gradient(transparent, var(--bg));
+      }
+      .texture {
+        opacity: 0.036;
+        z-index: -2;
+      }
+      #traces {
+        z-index: -1;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 0.65;
+        mask-image: linear-gradient(90deg, transparent 3%, black 50%, black);
+      }
+      #snow {
+        z-index: 5;
+      }
+      .toolbar,
+      .hero {
+        width: 100%;
+        max-width: 1820px;
+        margin-inline: auto;
+        padding-inline: var(--pad);
+      }
+      .toolbar {
+        padding-block: clamp(16px, 3.4vh, 40px);
+      }
+      .control {
+        border: 0;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+      .motion,
+      .theme {
+        width: 42px;
+      }
+      .control:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 48% 52%;
+        align-items: center;
+        padding-block: 1rem clamp(2rem, 9vh, 8rem);
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 6;
+        container-type: inline-size;
+      }
+      .name {
+        font:
+          600 16.65cqw/0.9 Barlow,
+          Impact,
+          sans-serif;
+        letter-spacing: -0.034em;
+        text-transform: uppercase;
+        margin: 0 0 1.6rem;
+      }
+      .name > span {
+        display: block;
+      }
+      .name > span + span {
+        font-size: 1.18em;
+        color: var(--accent);
+      }
+      .role {
+        font-size: clamp(1.2rem, 4.3cqw, 2.1rem);
+        line-height: 1.32;
+        letter-spacing: -0.028em;
+        margin: 0 0 1.65rem;
+        text-wrap: balance;
+      }
+      .word-window {
+        display: grid;
+        overflow: clip;
+        color: #4ca3ff;
+        font-weight: 650;
+      }
+      [data-theme="light"] .word-window {color: #0857d2}
+      .word-window span {
+        grid-area: 1 / 1;
+        opacity: 0;
+      }
+      .word-window span:first-child {opacity: 1}
+      @media (prefers-reduced-motion: no-preference) {
+        .experience:not(.running,.still) .word-window span {
+          animation: rotate-word 16s cubic-bezier(.32,.02,.22,1) infinite;
+          animation-delay: var(--phase);
+        }
+      }
+      @keyframes rotate-word {
+        0%,21% {transform: translateY(0); opacity:1}
+        25%,95% {transform: translateY(-75%); opacity:0}
+        96% {transform: translateY(75%); opacity:0}
+        100% {transform: translateY(0); opacity:1}
+      }
+      .calls a {
+        font-size: 0.95rem;
+        border-radius: 5px;
+        padding-inline: 1.35rem;
+      }
+      .primary {
+        background: #105de5;
+        color: white;
+        box-shadow: none;
+      }
+      .primary:hover {
+        background: #084bb7;
+      }
+      .secondary {
+        background: transparent;
+        border-color: var(--muted);
+      }
+      .social {
+        margin: 1.5rem 0 0 -10px;
+        gap: 0.6rem;
+      }
+      .social a {
+        border: none;
+        width: 42px;
+        height: 42px;
+      }
+      .social svg {
+        width: 22px;
+        height: 22px;
+      }
+      .bottom-line {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        padding: 2rem 1rem;
+        line-height: 1.45;
+      }
+      @container (max-width:29rem) {
+        .calls {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+        .calls a {
+          padding: 0.75rem 0.4rem;
+          text-align: center;
+          font-size: 0.875rem;
+        }
+        .calls svg {
+          display: none;
+        }
+      }
+      @media (max-width: 850px) {
+        .sequence {
+          min-height: auto;
+        }
+        .experience {
+          position: relative;
+        }
+        .hero {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding-block: 0 2rem;
+        }
+        .hero-copy,
+        .scene {
+          width: 100%;
+          max-width: 31rem;
+        }
+        .scene {
+          order: -1;
+        }
+        .name {
+          margin-bottom: 1.15rem;
+        }
+        .role {
+          margin-bottom: 1.25rem;
+        }
+        .social {
+          margin-top: 1rem;
+        }
+        .replay {
+          width: 40px;
+          padding: 0;
+        }
+        .replay span {
+          display: none;
+        }
+        .header-actions {
+          gap: 0;
+        }
+        .toolbar {
+          padding-block: 0.8rem;
+        }
+        .brand {
+          font-size: 1.07rem;
+          gap: 6px;
+        }
+        .bolt {
+          width: 19px;
+          height: 26px;
+        }
+      }
+      @media (max-width: 360px) {
+        .toolbar {
+          padding-inline: 12px;
+        }
+        .brand {
+          font-size: 1rem;
+        }
+      }
+      @media (max-height: 680px) {
+        .experience {
+          position: relative;
+        }
+        .sequence {
+          min-height: auto;
+        }
+      }
+      html[data-theme="light"] .ambient {
+        background:
+          radial-gradient(ellipse at 78% 55%, #91bdf2, transparent 52%),
+          linear-gradient(120deg, #f7fbff, #dcecff);
+      }
+      html[data-theme="light"] .primary {
+        color: white;
+      }
+      html[data-theme="light"] .texture {
+        opacity: 0.022;
+      }
+      html[data-theme="light"] .ambient:after {
+        opacity: 0.38;
+      }
+      #snow {
+        overflow: hidden;
+      }
+      #snow span {
+        will-change: transform;
+        position: absolute;
+        top: -24px;
+        color: #e8f7ff;
+        font-family: "DejaVu Sans", sans-serif;
+        animation: fall linear infinite;
+      }
+      #snow span:nth-child(even) {
+        color: #a7deff;
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(32px, calc(100svh + 72px), 0) rotate(460deg);
+        }
+      }
+      .texture {
+        z-index: -2;
+        opacity: 0.036;
+      }
+      @media (max-width: 850px) {
+        .experience #traces {
+          height: 52%;
+          mask-image: linear-gradient(black 65%, transparent);
+        }
+      }
+      @media (max-width: 360px) {
+        .calls a {
+          font-size: 0.85rem;
+        }
+      }
+
+    </style>
+    <link rel="stylesheet" href="../barlow.css">
+  <link rel="stylesheet" href="../scenes.css">
+  <link rel="stylesheet" href="../motion.css">
+  <link rel="stylesheet" href="../preferences.css">
+  </head>
+  <body>
+    <header class="toolbar">
+          <a data-i18n-aria-label="homeLink" data-pt-aria-label="felipebarbosa. Início"
+            class="brand"
+            href="#inicio"
+            aria-label="felipebarbosa. Home"
+            ><svg class="bolt" viewBox="0 0 60 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="energy" x2=".86" y2="1">
+                  <stop stop-color="#ffe481"/><stop offset=".26" stop-color="#ffbd12"/>
+                  <stop offset=".5" stop-color="#fff387"/><stop offset=".64" stop-color="#ffb700"/><stop offset="1" stop-color="#ffe68c"/>
+                </linearGradient>
+                <path id="strike" d="M49 1 4 56H29L11 99 56 44H31Z"/>
+              </defs>
+              <use href="#strike" fill="#ffb400" class="bolt-aura" stroke="#ffbc23" stroke-width="5" stroke-linejoin="round"/>
+              <use href="#strike" fill="url(#energy)" stroke="#ffdc59" stroke-width="2"/>
+              <path d="M49 1 17 50H43L11 99 56 44H31Z" fill="#ad5700" opacity=".33"/>
+              <g fill="none" stroke-linecap="round">
+                <path class="current" d="M47 5 17 50H43L13 95" stroke="#fffde1" stroke-width="4"/>
+                <path d="M47 5 17 50H43L13 95" stroke="#fffbd3" stroke-width="1.5"/>
+                <path class="arcs" d="M23 38 12 30 9 32 -2 19 -7 20 -13 12 M44 48 53 54 57 51 66 62 M19 59 7 68 1 66 -9 79" stroke="#ffda54" stroke-width="1.9" stroke-dasharray="46"/>
+              </g>
+            </svg
+            ><span
+              >felipe<span class="brand-muted">barbosa</span
+              ><span class="brand-dot">.</span></span
+            ></a
+          >
+          <nav data-i18n-aria-label="sections" data-pt-aria-label="Seções" class="chapters" aria-label="Sections">
+      <a data-i18n-text="home" data-pt-text="Início" href="#inicio" aria-current="location">Home</a>
+      <a data-i18n-text="about" data-pt-text="Sobre" href="#sobre">About</a>
+      <a data-i18n-text="projects" data-pt-text="Projetos" href="#projetos">Projects</a>
+      <a data-i18n-text="certificates" data-pt-text="Certificados" href="#certificados">Certificates</a>
+      <a data-i18n-text="contact" data-pt-text="Contato" href="#contato">Contact</a>
+      <span aria-hidden="true"></span>
+    </nav>
+          <div class="header-actions">
+            <div data-i18n-aria-label="language" data-pt-aria-label="Idioma" class="languages" role="group" aria-label="Language">
+              <a href="../" lang="pt-BR" aria-label="PT, Português do Brasil" aria-current="false">PT</a>
+              <a href="../en/" lang="en" aria-label="EN, English" aria-current="true">EN</a>
+              <a href="../es/" lang="es" aria-label="ES, Español" aria-current="false">ES</a>
+            </div>
+            <button data-i18n-aria-label="replay" data-pt-aria-label="Reproduzir abertura novamente" data-i18n-title="play" data-pt-title="Reproduzir abertura"
+              class="replay control"
+              id="replay"
+              aria-label="Replay intro"
+              title="Play intro"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path
+                  d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              ><span data-i18n-text="watch" data-pt-text="Rever abertura">Replay intro</span>
+            </button>
+            <button
+              class="control motion"
+              id="motion"
+              aria-label="Pausar animações"
+              title="Pausar animações"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            </button>
+            <button
+              class="theme control"
+              id="theme"
+              aria-label="Ativar tema claro"
+              title="Alternar tema"
+            >
+              <svg
+                aria-hidden="true"
+                class="sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+                /></svg
+              ><svg
+                aria-hidden="true"
+                class="moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <path d="M20 15a8.5 8.5 0 0 1-11-11A8.5 8.5 0 1 0 20 15Z" />
+              </svg>
+              <svg class="book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+    <div id="reading" aria-hidden="true"></div>
+    <main>
+    <svg class="thread" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="spark"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+      <path id="wire"/><use href="#wire" stroke-width="6" opacity=".1"/>
+      <g id="pulse"><circle r="25" fill="url(#spark)"/><circle r="4" fill="white" stroke="currentColor"/></g>
+    </svg>
+    <div class="sequence" id="inicio" tabindex="-1">
+      <div class="experience">
+        <div class="ambient" aria-hidden="true"></div>
+        <canvas id="grain" width="160" height="160" hidden></canvas>
+        <div class="texture" aria-hidden="true"></div>
+        <svg
+          id="traces"
+          viewBox="0 0 1000 600"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <div id="snow" aria-hidden="true"></div>
+
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 class="launch name">
+              <span>Felipe Barbosa</span> <span>Franceliano</span>
+            </h1>
+            <p data-i18n-text="role" data-pt-text="Analista de dados e desenvolvedor de" class="launch role">
+              Data analyst and developer of
+              <span class="word-window">
+                <span data-i18n-text="products" data-pt-text="produtos digitais" style="--phase:0s">digital products</span>
+                <span data-i18n-text="web" data-pt-text="sites" style="--phase:-12s" aria-hidden="true">websites</span>
+                <span data-i18n-text="pages" data-pt-text="páginas" style="--phase:-8s" aria-hidden="true">web pages</span>
+                <span data-i18n-text="portfolios" data-pt-text="portfólios" style="--phase:-4s" aria-hidden="true">portfolios</span>
+              </span>
+            </p>
+            <div class="launch calls">
+              <a data-i18n-text="linkedin" data-pt-text="Ver LinkedIn"
+                class="primary"
+                href="https://linkedin.com/in/felipe-barbosa-franceliano"
+                target="_blank"
+                rel="noopener"
+                >View LinkedIn</a
+              >
+              <a data-i18n-text="talk" data-pt-text="Falar sobre um projeto"
+                class="secondary"
+                href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site."
+                target="_blank"
+                rel="noopener noreferrer"
+                >Discuss a project</a
+              >
+            </div>
+            <div data-i18n-aria-label="social" data-pt-aria-label="Redes sociais e contato"
+              role="group"
+              class="launch social"
+              aria-label="Social links and contact"
+            >
+              <a
+                href="https://github.com/feb4rbosa"
+                aria-label="GitHub"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M12 1.6a10.4 10.4 0 0 0-3.29 20.27c.52.1.71-.22.71-.5v-1.96c-2.9.63-3.51-1.23-3.51-1.23-.47-1.21-1.16-1.53-1.16-1.53-.95-.65.07-.64.07-.64 1.05.08 1.6 1.08 1.6 1.08.93 1.6 2.43 1.14 3.03.87.09-.68.36-1.14.66-1.4-2.32-.27-4.75-1.16-4.75-5.15 0-1.14.41-2.07 1.07-2.8-.11-.27-.47-1.33.1-2.76 0 0 .87-.28 2.86 1.07a9.94 9.94 0 0 1 5.21 0c1.99-1.35 2.86-1.07 2.86-1.07.57 1.43.21 2.49.1 2.76.67.73 1.07 1.66 1.07 2.8 0 4-2.43 4.87-4.76 5.13.37.32.7.95.7 1.93v2.9c0 .28.19.6.72.49A10.4 10.4 0 0 0 12 1.6Z"
+                  /></svg
+              ></a>
+              <a
+                href="https://linkedin.com/in/felipe-barbosa-franceliano"
+                aria-label="LinkedIn"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M5.3 7.7a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.5 9h3.6v11.5H3.5zm5.9 0h3.45v1.57h.05a3.78 3.78 0 0 1 3.4-1.87c3.64 0 4.31 2.4 4.31 5.52v6.28H17v-5.56c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.66H9.4z"
+                  /></svg
+              ></a>
+              <a
+                href="https://instagram.com/feb4rbosa"
+                aria-label="Instagram"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.6"
+                    cy="6.7"
+                    r=".8"
+                    fill="currentColor"
+                    stroke="none"
+                  /></svg
+              ></a>
+              <a
+                href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site."
+                aria-label="WhatsApp"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.7 11.8a8.7 8.7 0 0 1-12.8 7.7L3 21l1.5-4.7A8.7 8.7 0 1 1 20.7 11.8Z"
+                  />
+                  <path
+                    d="M8.4 7.7c-.7.6-.9 1.2-.6 2 .8 2.7 2.7 4.6 5.4 5.5.8.3 1.7 0 2.5-.8l.3-.9-2.3-1.3-.9 1c-1.5-.7-2.7-1.8-3.3-3.3l.9-.9-1.1-2.1z"
+                  /></svg
+              ></a>
+              <a data-i18n-aria-label="email" data-pt-aria-label="E-mail" href="mailto:felipefranceliano@gmail.com" aria-label="Email"
+                 rel="noopener noreferrer"><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3.2" y="5.6" width="17.6" height="12.8" rx="2" />
+                  <path d="m4 7 8 6 8-6" /></svg
+              ></a>
+            </div>
+          </div>
+          <div data-i18n-aria-label="laptop" data-pt-aria-label="Notebook iluminado com Mochi na barra da tela"
+            class="scene"
+            id="scene"
+            aria-label="Backlit laptop with Mochi in the top bezel"
+            role="group"
+          >
+
+            <div class="film">
+              <picture>
+                <source media="(max-width: 850px)" srcset="../assets/frame1.webp">
+                <img src="../assets/frame0.webp" alt="" fetchpriority="high">
+              </picture>
+              <video muted playsinline aria-hidden="true" disablepictureinpicture></video>
+              <div class="film-edge" aria-hidden="true"><div class="ambient"></div></div>
+<button data-i18n-aria-label="headphones" data-pt-aria-label="Tocar no fone do Mochi" id="emblem" type="button" aria-label="Tap Mochi’s headphones" hidden>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="porcelain" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f2f6fa"/><stop offset="1" stop-color="#b3bdcc"/></linearGradient></defs>
+<g class="beat"><g class="breath"><rect x="39" y="65" width="122" height="93" rx="42" fill="url(#porcelain)"/>
+<g class="look"><g class="wink"><ellipse cx="82" cy="109" rx="6" ry="7"/><ellipse cx="122" cy="109" rx="6" ry="7"/></g></g>
+<g class="headphones"><path transform="translate(0 -2)" class="arch" d="M35 106C30 4 170 4 165 106" stroke="#626c79" stroke-width="13" fill="none"/><path class="arch" d="M35 106C30 4 170 4 165 106" stroke="#050609" stroke-width="13" fill="none"/><rect class="cup" x="23" y="86" width="27" height="55" rx="14" fill="#060709" stroke="#434953" stroke-width="2"/><rect class="cup" x="150" y="86" width="27" height="55" rx="14" fill="#060709" stroke="#434953" stroke-width="2"/></g></g></g>
+<g stroke="#67e4ff" stroke-width="4" stroke-linecap="round" fill="none">
+<path class="echo" d="M13 96Q5 112 13 128M187 96Q195 112 187 128"/>
+<path class="accent-wave" d="M13 96Q5 112 13 128M187 96Q195 112 187 128"/>
+</g></svg></button>
+              <span class="screen-core"></span>
+<button data-i18n-aria-label="mochi" data-pt-aria-label="Brincar com Mochi" id="activate" class="mochi" aria-label="Play with Mochi" type="button">
+  <svg viewBox="0 0 180 120" aria-hidden="true">
+    <g class="hop"><g class="head"><g class="sway">
+      <path fill="white" d="M23 59C23 19 40 9 86 9C135 9 157 16 157 59C157 101 142 111 90 111C40 111 23 102 23 59Z"/>
+      <g class="features"><g class="eyes" fill="#080808">
+        <ellipse cx="73" cy="55" rx="7" ry="8"/>
+        <ellipse cx="119" cy="55" rx="7" ry="8"/>
+      </g>
+      <ellipse class="yawn" cx="96" cy="78" rx="8" ry="10" fill="#080808"/>
+      </g>
+    </g></g></g>
+    <path class="twinkle" fill="#ffdc66" d="M158 7l3 14 12 3-12 3-3 14-3-14-12-3 12-3z"/>
+  </svg>
+</button>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+<div class="tools-band">
+  <button id="tools-toggle" type="button" aria-pressed="false" title="Pausar faixa de competências">
+    <span class="tools-track"><span><span>Python</span> <span>SQL</span> <span>Power BI</span> <span>Excel</span> <span>JavaScript</span> <span>Git</span> <span>GitHub</span> <span>Jira</span></span><span aria-hidden="true"><span>Python</span> <span>SQL</span> <span>Power BI</span> <span>Excel</span> <span>JavaScript</span> <span>Git</span> <span>GitHub</span> <span>Jira</span></span></span>
+  </button>
+</div>
+<section class="chapter bio" id="sobre" aria-labelledby="bio-heading" tabindex="-1">
+  <div class="spread">
+    <div class="identity">
+      <span data-i18n-text="ghost" data-pt-text="SOBRE" class="ghost" aria-hidden="true">ABOUT</span>
+      <div class="portrait"><img data-i18n-alt="portrait" data-pt-alt="Retrato de Felipe Barbosa Franceliano" src="../assets/felipe.webp" alt="Portrait of Felipe Barbosa Franceliano" width="768" height="1344" loading="lazy"></div>
+      <h2 id="bio-heading"><span data-i18n-text="bio" data-pt-text="Sobre mim">About me</span></h2>
+      <p class="place">Rio Grande da Serra, SP</p>
+    </div>
+    <div class="story">
+      <p data-i18n-text="intro" data-pt-text="Sou Felipe Barbosa Franceliano, formado em Informática para Negócios pela FATEC Mauá. Trabalho com análise de dados e desenvolvo sites, páginas e portfólios para negócios.">I’m Felipe Barbosa Franceliano. I have a degree in Business Informatics from FATEC Mauá. I analyze data and build websites, landing pages and portfolios for businesses.</p>
+      <p data-i18n-text="data" data-pt-text="Uso SQL e Python para juntar dados de fontes diferentes e corrigir inconsistências. No Excel e no Power BI, comparo períodos e detalho os indicadores para entender o que mudou e decidir onde agir primeiro.">I use SQL and Python to bring data together from different sources and fix inconsistencies. In Excel and Power BI, I compare time periods and break down key metrics to see what changed and where to focus first.</p>
+      <p data-i18n-text="work" data-pt-text="Desenvolvo produtos web práticos com foco em experiência e agilidade, como o Checklist CCXP, que reúne mapa, brindes e roteiro do evento em um só lugar; o site da MaraMária, estruturado para converter a apresentação dos tratamentos em agendamentos diretos pelo WhatsApp; e o Zipy, um conversor inteligente de arquivos que processa documentos com rapidez e privacidade no navegador.">I build web tools that make everyday tasks quicker and easier. Checklist CCXP brings the event map, giveaways and itinerary together in one place. On MaraMária’s website, visitors can read about each treatment and book directly through WhatsApp. Zipy converts files quickly and privately, right in the browser.</p>
+      <a data-i18n-text="profile" data-pt-text="Meu perfil no LinkedIn" class="editor-link" href="https://linkedin.com/in/felipe-barbosa-franceliano" rel="noopener noreferrer">My LinkedIn profile <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="chapter work" id="projetos" aria-labelledby="work-heading" tabindex="-1">
+  <div class="work-inner">
+    <div class="work-top">
+      <h2 id="work-heading"><i data-i18n-text="projects" data-pt-text="Projetos" aria-hidden="true">Projects</i><span data-i18n-text="projects" data-pt-text="Projetos">Projects</span></h2>
+      <div class="pager" hidden>
+        <output aria-atomic="true"></output>
+        <button data-i18n-aria-label="previousProject" data-pt-aria-label="Projeto anterior" type="button" aria-label="Previous project" aria-controls="rail">←</button>
+        <button data-i18n-aria-label="nextProject" data-pt-aria-label="Próximo projeto" type="button" aria-label="Next project" aria-controls="rail">→</button>
+      </div>
+    </div>
+    <div data-i18n-aria-label="featured" data-pt-aria-label="Projetos em destaque" id="rail" tabindex="0" role="group" aria-label="Featured projects">
+      <article>
+        <div class="shot"><img data-i18n-alt="ccxpAlt" data-pt-alt="Tela inicial do Checklist CCXP com menu para planejar o dia, consultar brindes e abrir o mapa" width="1280" height="800" loading="lazy" src="../assets/ccxp.webp" alt="Checklist CCXP home screen with links to plan the day, find giveaways and view the map"></div>
+        <div class="caption"><p data-i18n-text="live" data-pt-text="Publicado" class="status">Live</p><h3>Checklist CCXP</h3>
+          <p data-i18n-text="ccxp" data-pt-text="Você escolhe o dia do evento, monta seu roteiro e consulta o mapa oficial e os pontos de distribuição de brindes. Dá para instalar o checklist no celular.">Choose a day, plan your itinerary and check the official map for giveaway locations. You can also install the checklist on your phone.</p>
+          <div class="project-links">
+            <a data-i18n-text="openList" data-pt-text="Abrir o checklist" class="editor-link" href="https://feb4rbosa.github.io/checklist-ccxp/" rel="noopener noreferrer">Open checklist <span aria-hidden="true">↗</span></a>
+            <a class="editor-link" data-i18n-text="read" data-pt-text="Ler estudo de caso" href="projetos/checklist-ccxp/">Read case study <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="shot"><img data-i18n-alt="zipyAlt" data-pt-alt="Tela do Zipy com seleção de formatos e área para soltar arquivos" width="1280" height="800" loading="lazy" src="../assets/zipy.webp" alt="Zipy’s format selector and file drop area"></div>
+        <div class="caption"><p data-i18n-text="live" data-pt-text="Publicado" class="status">Live</p><h3>Zipy</h3>
+          <p data-i18n-text="zipy" data-pt-text="Arraste ou cole um arquivo para converter Word em PDF ou Excel em CSV. Você também pode juntar vários PDFs em um só documento.">Drag or paste a file to convert Word to PDF or Excel to CSV. You can also merge several PDFs into one document.</p>
+          <div class="project-links">
+            <a data-i18n-text="openZipy" data-pt-text="Abrir o Zipy" class="editor-link" href="https://zipyapp.lovable.app/" rel="noopener noreferrer">Open Zipy <span aria-hidden="true">↗</span></a>
+            <a class="editor-link" data-i18n-text="read" data-pt-text="Ler estudo de caso" href="projetos/zipy/">Read case study <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="shot"><img data-i18n-alt="maraAlt" data-pt-alt="Página da MaraMária com apresentação do tratamento e acesso ao agendamento" width="1280" height="800" loading="lazy" src="../assets/maramaria.webp" alt="MaraMária treatment page with a booking link"></div>
+        <div class="caption"><p data-i18n-text="live" data-pt-text="Publicado" class="status">Live</p><h3>MaraMária</h3>
+          <p data-i18n-text="mara" data-pt-text="Fiz o site da MaraMária para que as pessoas possam conhecer cada tipo de massagem e marcar um horário direto pelo WhatsApp.">I built MaraMária’s website so visitors can explore the different types of massage and book an appointment directly through WhatsApp.</p>
+          <div class="project-links">
+            <a data-i18n-text="visit" data-pt-text="Visitar o site" class="editor-link" href="https://carmomaramaria.wixsite.com/massoterapeuta" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a>
+            <a class="editor-link" data-i18n-text="read" data-pt-text="Ler estudo de caso" href="projetos/maramaria/">Read case study <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="blueprint" aria-hidden="true">BI</div>
+        <div class="caption"><p data-i18n-text="progress" data-pt-text="Em construção" class="status">In development</p><h3>Dashboard Analytics</h3>
+          <p data-i18n-text="dashboard" data-pt-text="Estou desenvolvendo um painel para pequenas e médias empresas acompanharem seus indicadores. Uso Python e Pandas para tratar os dados, Plotly para os gráficos e Streamlit para a interface.">I’m building a dashboard for small and medium-sized businesses to track key metrics. I use Python and Pandas to prepare the data, Plotly for charts and Streamlit for the interface.</p>
+        </div>
+      </article>
+    </div>
+    <div class="project-links inquiry"><a class="editor-link" data-i18n-text="details" data-pt-text="Ver serviços" href="servicos/">View services <span aria-hidden="true">→</span></a>
+    <a data-i18n-text="inquiry" data-pt-text="Conversar sobre um projeto" class="editor-link" href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20ou%20site." target="_blank" rel="noopener noreferrer">Let’s discuss a project <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+<section class="chapter training" id="certificados" aria-labelledby="training-heading" tabindex="-1">
+ <div class="archive">
+  <div class="work-top">
+    <h2 id="training-heading"><i data-i18n-text="certificates" data-pt-text="Certificados" aria-hidden="true">Certificates</i><span data-i18n-text="certificates" data-pt-text="Certificados">Certificates</span></h2>
+    <div class="pager cert-controls" hidden>
+     <output aria-live="polite"></output>
+     <button data-i18n-aria-label="previousCert" data-pt-aria-label="Certificado anterior" aria-controls="fan" aria-label="Previous certificate">←</button>
+     <button data-i18n-aria-label="nextCert" data-pt-aria-label="Próximo certificado" aria-controls="fan" aria-label="Next certificate">→</button>
+    </div>
+  </div>
+  <div id="fan"><a href="../assets/cursos/dados.webp" data-provider="Santander" data-course="Introdução à Ciência de Dados"><img src="../assets/cursos/dados.webp" alt="Introdução à Ciência de Dados, Santander" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/python.webp" data-provider="Cisco" data-course="Python Essentials 1"><img src="../assets/cursos/python.webp" alt="Python Essentials 1, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/js1.webp" data-provider="Cisco" data-course="JavaScript Essentials 1"><img src="../assets/cursos/js1.webp" alt="JavaScript Essentials 1, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/js2.webp" data-provider="Cisco" data-course="JavaScript Essentials 2"><img src="../assets/cursos/js2.webp" alt="JavaScript Essentials 2, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/endpoint.webp" data-provider="Cisco" data-course="Endpoint Security"><img src="../assets/cursos/endpoint.webp" alt="Endpoint Security, Cisco" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/github.webp" data-provider="DataCamp" data-course="GitHub Foundations"><img src="../assets/cursos/github.webp" alt="GitHub Foundations, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/git.webp" data-provider="DataCamp" data-course="Intermediate Git"><img src="../assets/cursos/git.webp" alt="Intermediate Git, DataCamp" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/ia.webp" data-provider="Hashtag" data-course="Imersão Agentes IA"><img src="../assets/cursos/ia.webp" alt="Imersão Agentes IA, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/claude.webp" data-provider="Hashtag" data-course="Intensivão de Claude"><img src="../assets/cursos/claude.webp" alt="Intensivão de Claude, Hashtag" width="1280" height="960" loading="lazy" decoding="async"></a>
+<a href="../assets/cursos/sebrae.svg" data-provider="Sebrae · 3 horas" data-course="Qualidade no Atendimento ao Cliente"><img src="../assets/cursos/sebrae.svg" alt="Qualidade no Atendimento ao Cliente, Sebrae, 3 horas" width="1280" height="960" loading="lazy" decoding="async"></a></div>
+  <div class="legend" hidden>
+   <div aria-live="polite"><strong></strong><span></span></div>
+   <button data-i18n-text="zoom" data-pt-text="Ampliar" class="editor-link" id="zoom">Enlarge <span aria-hidden="true">⤢</span></button>
+  </div>
+ </div>
+</section>
+<div class="tools-band services">
+<button id="services-toggle" type="button" aria-pressed="false" title="Pausar faixa de serviços">
+<span class="tools-track"><span><span data-i18n-text="sites" data-pt-text="Sites">Websites</span> <span data-i18n-text="pageService" data-pt-text="Páginas">Web pages</span> <span data-i18n-text="portfolioService" data-pt-text="Portfólios">Portfolios</span> <span data-i18n-text="dashboards" data-pt-text="Dashboards">Dashboards</span> <span data-i18n-text="reports" data-pt-text="Relatórios">Reports</span> <span data-i18n-text="automation" data-pt-text="Automação">Automation</span> <span data-i18n-text="analysis" data-pt-text="Análise de dados">Data analysis</span></span><span aria-hidden="true"><span data-i18n-text="sites" data-pt-text="Sites">Websites</span> <span data-i18n-text="pageService" data-pt-text="Páginas">Web pages</span> <span data-i18n-text="portfolioService" data-pt-text="Portfólios">Portfolios</span> <span data-i18n-text="dashboards" data-pt-text="Dashboards">Dashboards</span> <span data-i18n-text="reports" data-pt-text="Relatórios">Reports</span> <span data-i18n-text="automation" data-pt-text="Automação">Automation</span> <span data-i18n-text="analysis" data-pt-text="Análise de dados">Data analysis</span></span></span>
+</button>
+</div>
+<section class="chapter reach" id="contato" aria-labelledby="reach-heading" tabindex="-1">
+ <div class="archive">
+  <h2 id="reach-heading"><i data-i18n-text="contact" data-pt-text="Contato" aria-hidden="true">Contact</i><span data-i18n-text="contact" data-pt-text="Contato">Contact</span></h2>
+  <div class="channels">
+    <a href="https://www.linkedin.com/in/felipe-barbosa-franceliano/" rel="noopener noreferrer">
+      <strong data-i18n-text="jobs" data-pt-text="Vagas em análise de dados">Data analyst openings</strong>
+      <span data-i18n-text="network" data-pt-text="Falar pelo LinkedIn"><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M5.3 7.7a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.5 9h3.6v11.5H3.5zm5.9 0h3.45v1.57h.05a3.78 3.78 0 0 1 3.4-1.87c3.64 0 4.31 2.4 4.31 5.52v6.28H17v-5.56c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.66H9.4z"
+                  /></svg>Message me on LinkedIn</span><b aria-hidden="true">↗</b>
+    </a>
+    <a href="https://wa.me/5511959007251?text=Ol%C3%A1%2C%20Felipe!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20a%20cria%C3%A7%C3%A3o%20de%20um%20site%20ou%20produto%20digital." target="_blank" rel="noopener noreferrer">
+      <strong data-i18n-text="services" data-pt-text="Sites, páginas e portfólios">Websites, pages and portfolios</strong>
+      <span data-i18n-text="quote" data-pt-text="Pedir orçamento pelo WhatsApp"><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M20.7 11.8a8.7 8.7 0 0 1-12.8 7.7L3 21l1.5-4.7A8.7 8.7 0 1 1 20.7 11.8Z"
+                  />
+                  <path
+                    d="M8.4 7.7c-.7.6-.9 1.2-.6 2 .8 2.7 2.7 4.6 5.4 5.5.8.3 1.7 0 2.5-.8l.3-.9-2.3-1.3-.9 1c-1.5-.7-2.7-1.8-3.3-3.3l.9-.9-1.1-2.1z"
+                  /></svg>Get a quote on WhatsApp</span><b aria-hidden="true">↗</b>
+    </a>
+    <a href="../assets/curriculo-felipe-franceliano.pdf" download="Felipe-Franceliano-Analista-de-Dados.pdf">
+      <strong data-i18n-text="resume" data-pt-text="Currículo em PDF">Résumé (PDF)</strong>
+      <span data-i18n-text="download" data-pt-text="Baixar currículo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M5 2h10l5 5v15H5zM15 2v6h5M8 12h9M8 16h7"/>
+      </svg>Download résumé</span><b aria-hidden="true">↓</b>
+    </a>
+  </div>
+  <div class="signoff">
+    <a class="editor-link email" href="mailto:felipefranceliano@gmail.com" rel="noopener">felipefranceliano@gmail.com</a>
+  </div>
+ </div>
+</section>
+<a data-i18n-aria-label="top" data-pt-aria-label="Voltar ao início" data-i18n-title="top" data-pt-title="Voltar ao início" id="to-top" href="#inicio" aria-label="Back to top" title="Back to top" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 20V4M5 11l7-7 7 7"/>
+  </svg>
+</a>
+</main>
+<dialog id="viewer" aria-labelledby="doc-title">
+ <header><h2 id="doc-title" aria-live="polite"></h2><form method="dialog"><button data-i18n-aria-label="close" data-pt-aria-label="Fechar certificado" aria-label="Close certificate" autofocus>×</button></form></header>
+ <img alt="">
+ <div class="pager"><button data-i18n-aria-label="viewPrev" data-pt-aria-label="Ver certificado anterior" aria-label="View previous certificate">←</button><output></output><button data-i18n-aria-label="viewNext" data-pt-aria-label="Ver próximo certificado" aria-label="View next certificate">→</button></div>
+</dialog>
+    <footer class="bottom-line">
+      <details>
+        <summary data-i18n-text="privacy" data-pt-text="Política de Privacidade e Termos de Uso">Privacy Policy and Terms of Use</summary>
+        <p><time datetime="2026-12-29" data-i18n-text="updated" data-pt-text="Última atualização em 29/12/2026">Last updated on December 29, 2026</time></p>
+        <h2 data-i18n-text="policy" data-pt-text="Política de Privacidade">Privacy Policy</h2>
+        <p data-i18n-text="storage" data-pt-text="Quando você escolhe um tema ou idioma, o navegador salva essa preferência no armazenamento local (localStorage) do seu aparelho para aplicá-la nas próximas visitas. O tema fica no aparelho. Ao abrir uma página em inglês ou espanhol, o endereço enviado à hospedagem inclui o idioma.">When you choose a theme or language, your browser saves that preference on your device using localStorage and applies it on future visits. The theme stays on your device. When you open an English or Spanish page, the URL sent to the hosting provider includes the language.</p>
+        <p data-i18n-text="clearPreferences" data-pt-text="Você pode alterar suas escolhas no menu ou apagá-las limpando os dados deste site no navegador. Se o armazenamento estiver bloqueado, as escolhas valem apenas até você recarregar a página.">You can change your preferences in the menu or remove them by clearing this site’s data in your browser. If storage is blocked, your choices apply only until you reload the page.</p>
+        <p data-i18n-text="tracking" data-pt-text="Este portfólio não usa cookies de rastreamento, ferramentas de análise de visitas, formulários de contato nem banco de dados próprio.">This portfolio uses no tracking cookies, visitor analytics or contact forms and has no database of its own.</p>
+        <p data-i18n-text="hosting" data-pt-text="O GitHub Pages registra o endereço IP de quem visita o site para fins de segurança. Sites externos, como LinkedIn e WhatsApp, têm suas próprias políticas. Se você me enviar uma mensagem, usarei os dados enviados para responder ao seu contato.">GitHub Pages logs visitors’ IP addresses for security. External sites such as LinkedIn and WhatsApp have their own policies. If you message me, I’ll use the information you send to reply.</p>
+        <h2 data-i18n-text="terms" data-pt-text="Termos de Uso">Terms of Use</h2>
+        <p data-i18n-text="rights" data-pt-text="Os projetos e certificados são apresentados para consulta. As marcas e imagens pertencem aos respectivos titulares. Para solicitar autorização de uso ou tratar de privacidade, escreva para">Projects and certificates are available for viewing. Trademarks and images belong to their respective owners. For permission to reuse material or for privacy questions, email <a href="mailto:felipefranceliano@gmail.com" rel="noopener noreferrer">felipefranceliano@gmail.com</a>.</p>
+      </details>
+ <span data-i18n-text="copyright" data-pt-text="© 2026 Felipe Barbosa Franceliano. Todos os direitos reservados." class="copyright"
+        >© 2026 Felipe Barbosa Franceliano. All rights reserved.</span
+      >
+    </footer>
+  <script src="../language.js"></script>
+  <script src="../camera.js"></script>
+  <script src="../opening.js"></script>
+  <script src="../scenes.js"></script>
+  <script src="../certificates.js"></script>
+  </body>
+</html>

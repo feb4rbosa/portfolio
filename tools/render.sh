@@ -16,7 +16,7 @@ for m in 0 1; do
   render "$m" 329 | convert -size "${w}x720" -depth 8 rgb:- -quality 95 "assets/frame$m.webp"
   for variant in take daylight; do
     if [ "$variant" = daylight ]; then export DAY=1; else unset DAY; fi
-    render "$m" | ffmpeg -y -loglevel error -f rawvideo -s "${w}x$h" -r 60 -pix_fmt rgb24 -i - -c:v libx264 -pix_fmt yuv420p -preset medium -crf 21 -movflags +faststart "assets/$variant$m.mp4"
+    render "$m" | ffmpeg -y -loglevel error -f rawvideo -s "${w}x$h" -r 60 -pix_fmt rgb24 -i - -c:v libx264 -pix_fmt yuv420p -preset slow -crf 23 -movflags +faststart "assets/$variant$m.mp4"
   done
   unset DAY
 done

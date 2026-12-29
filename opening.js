@@ -37,9 +37,11 @@ const studio = createStudio(document.body);
 const hero = document.querySelector(".experience");
 const scene = document.getElementById("scene");
 
+const assetRoot = new URL("assets/", document.currentScript.src);
+const asset = file => new URL(file, assetRoot).href;
 const posters = {
-  day: ["assets/day0.webp", "assets/day1.webp"],
-  frame: ["assets/frame0.webp", "assets/frame1.webp"],
+  day: [asset("day0.webp"), asset("day1.webp")],
+  frame: [asset("frame0.webp"), asset("frame1.webp")],
 };
 const themeButton = document.getElementById("theme");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -544,11 +546,11 @@ function replay() {
   const src =
     document.documentElement.dataset.theme !== "dark"
       ? phone.matches
-        ? "assets/daylight1.mp4"
-        : "assets/daylight0.mp4"
+        ? asset("daylight1.mp4")
+        : asset("daylight0.mp4")
       : phone.matches
-        ? "assets/take1.mp4"
-        : "assets/take0.mp4";
+        ? asset("take1.mp4")
+        : asset("take0.mp4");
   film.preload = "auto";
   if (film.getAttribute("src") !== src) film.src = src;
   else film.currentTime = 0;
